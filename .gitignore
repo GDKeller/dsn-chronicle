@@ -25,6 +25,7 @@ ENV/
 data/dsn_timeseries.db
 
 # Timestamped exports and backups (ephemeral/generated)
+data/backup/
 data/spacecraft_rates_2026*.json
 data/spacecraft_rates_2026*.h
 data/spacecraft_rates.json
