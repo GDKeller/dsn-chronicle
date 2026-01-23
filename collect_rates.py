@@ -1,0 +1,1469 @@
+#!/usr/bin/env python3
+"""
+DSN Rate Collector
+Collects spacecraft data rates from NASA's Deep Space Network.
+Supports both live collection and parsing existing XML archives.
+"""
+
+import argparse
+import csv
+import glob
+import json
+import os
+import signal
+import sqlite3
+import sys
+import time
+import urllib.request
+import xml.etree.ElementTree as ET
+from dataclasses import dataclass, field
+from datetime import datetime, timezone
+from pathlib import Path
+from random import randint
+from typing import Optional
+
+
+# =============================================================================
+# Configuration
+# =============================================================================
+
+API_URL = "https://eyes.nasa.gov/dsn/data/dsn.xml"
+DEFAULT_ARCHIVE_DIR = "./xml_archive"
+DEFAULT_OUTPUT_DIR = "./data"
+DEFAULT_SPACECRAFT_NAMES = "./data/spacecraftNames.json"
+DEFAULT_DB_PATH = "./data/dsn_timeseries.db"
+POLL_INTERVAL = 5.0  # seconds between API requests
+
+
+# =============================================================================
+# Display Symbols
+# =============================================================================
+
+SYMBOLS = {
+    "location": "\u06DE",
+    "arrow_down": "\u2193",
+    "arrow_up": "\u2191",
+    "dish": ">",
+}
+
+# ANSI color codes
+COLORS = {
+    "reset": "\033[0m",
+    "bold": "\033[1m",
+    "dim": "\033[2m",
+    "red": "\033[31m",
+    "green": "\033[32m",
+    "yellow": "\033[33m",
+    "blue": "\033[34m",
+    "magenta": "\033[35m",
+    "cyan": "\033[36m",
+    "white": "\033[37m",
+    "bright_green": "\033[92m",
+    "bright_yellow": "\033[93m",
+    "bright_cyan": "\033[96m",
+}
+
+
+# =============================================================================
+# Data Classes
+# =============================================================================
+
+@dataclass
+class SpacecraftRates:
+    """Holds collected rate data for all spacecraft."""
+
+    up_rates: dict[str, set[float]] = field(default_factory=dict)
+    down_rates: dict[str, set[float]] = field(default_factory=dict)
+
+    def add_rate(self, spacecraft: str, rate: float, direction: str) -> None:
+        """Add a rate observation for a spacecraft."""
+        if direction == "up":
+            if spacecraft not in self.up_rates:
+                self.up_rates[spacecraft] = set()
+            self.up_rates[spacecraft].add(rate)
+        elif direction == "down":
+            if spacecraft not in self.down_rates:
+                self.down_rates[spacecraft] = set()
+            self.down_rates[spacecraft].add(rate)
+
+    def merge(self, other: "SpacecraftRates") -> None:
+        """Merge another SpacecraftRates into this one."""
+        for spacecraft, rates in other.up_rates.items():
+            if spacecraft not in self.up_rates:
+                self.up_rates[spacecraft] = set()
+            self.up_rates[spacecraft].update(rates)
+
+        for spacecraft, rates in other.down_rates.items():
+            if spacecraft not in self.down_rates:
+                self.down_rates[spacecraft] = set()
+            self.down_rates[spacecraft].update(rates)
+
+    def to_dict(self) -> dict:
+        """Convert to JSON-serializable dictionary with callsigns as primary keys."""
+        all_spacecraft = sorted(set(self.up_rates.keys()) | set(self.down_rates.keys()))
+
+        spacecraft_data = {}
+        for callsign in all_spacecraft:
+            spacecraft_data[callsign] = {
+                "up_rates": sorted(list(self.up_rates.get(callsign, set()))),
+                "down_rates": sorted(list(self.down_rates.get(callsign, set()))),
+            }
+
+        return {
+            "spacecraft": spacecraft_data,
+            "metadata": {
+                "generated_at": datetime.now(timezone.utc).isoformat(),
+                "spacecraft_count": len(all_spacecraft),
+                "total_up_observations": sum(len(v) for v in self.up_rates.values()),
+                "total_down_observations": sum(len(v) for v in self.down_rates.values()),
+            }
+        }
+
+    @classmethod
+    def from_dict(cls, data: dict) -> "SpacecraftRates":
+        """Load from a dictionary (e.g., from JSON)."""
+        rates = cls()
+
+        # Handle new format (callsigns as primary keys)
+        if "spacecraft" in data:
+            for callsign, rate_data in data["spacecraft"].items():
+                if rate_data.get("up_rates"):
+                    rates.up_rates[callsign] = set(rate_data["up_rates"])
+                if rate_data.get("down_rates"):
+                    rates.down_rates[callsign] = set(rate_data["down_rates"])
+        else:
+            # Handle old format for backwards compatibility
+            for spacecraft, rate_list in data.get("up_rates", {}).items():
+                rates.up_rates[spacecraft] = set(rate_list)
+            for spacecraft, rate_list in data.get("down_rates", {}).items():
+                rates.down_rates[spacecraft] = set(rate_list)
+
+        return rates
+
+
+# =============================================================================
+# Utility Functions
+# =============================================================================
+
+def load_spacecraft_names(filepath: str) -> dict[str, str]:
+    """Load spacecraft ID to name mapping."""
+    if os.path.exists(filepath):
+        with open(filepath, "r", encoding="utf-8") as f:
+            return json.load(f)
+    return {}
+
+
+def format_rate(rate: float) -> str:
+    """Format a data rate with appropriate units."""
+    if rate >= 1_000_000:
+        return f"{rate / 1_000_000:.2f} Mb/s"
+    elif rate >= 1_000:
+        return f"{rate / 1_000:.2f} kb/s"
+    else:
+        return f"{rate:.2f} b/s"
+
+
+def get_timestamped_filename(base_name: str, extension: str, output_dir: str) -> str:
+    """Generate a filename with timestamp to avoid overwrites."""
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    return os.path.join(output_dir, f"{base_name}_{timestamp}.{extension}")
+
+
+def clear_screen():
+    """Clear the terminal screen using ANSI escape codes."""
+    # ANSI escape: clear screen and move cursor to home position
+    print("\033[2J\033[H", end="", flush=True)
+
+
+# =============================================================================
+# SQLite Database Functions
+# =============================================================================
+
+def init_database(db_path: str) -> sqlite3.Connection:
+    """Initialize SQLite database and create schema if needed."""
+    os.makedirs(os.path.dirname(db_path) or ".", exist_ok=True)
+    conn = sqlite3.connect(db_path)
+    conn.executescript("""
+        CREATE TABLE IF NOT EXISTS observations (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            timestamp TEXT NOT NULL,
+            spacecraft TEXT NOT NULL,
+            direction TEXT NOT NULL CHECK (direction IN ('up', 'down')),
+            signal_type TEXT NOT NULL,
+            rate_bps REAL NOT NULL,
+            UNIQUE(timestamp, spacecraft, direction, signal_type, rate_bps)
+        );
+        CREATE INDEX IF NOT EXISTS idx_observations_timestamp ON observations(timestamp);
+        CREATE INDEX IF NOT EXISTS idx_observations_spacecraft ON observations(spacecraft);
+    """)
+    conn.commit()
+    return conn
+
+
+def insert_observations(conn: sqlite3.Connection, observations: list["TimeSeriesObservation"]) -> int:
+    """Insert observations into database. Returns count of new rows inserted."""
+    cursor = conn.cursor()
+    inserted = 0
+    for obs in observations:
+        cursor.execute("""
+            INSERT OR IGNORE INTO observations
+            (timestamp, spacecraft, direction, signal_type, rate_bps)
+            VALUES (?, ?, ?, ?, ?)
+        """, (
+            obs.timestamp.isoformat(),
+            obs.spacecraft,
+            obs.direction,
+            obs.signal_type,
+            obs.rate
+        ))
+        if cursor.rowcount > 0:
+            inserted += 1
+    conn.commit()
+    return inserted
+
+
+def get_db_stats(conn: sqlite3.Connection) -> dict:
+    """Get database statistics."""
+    cursor = conn.cursor()
+    cursor.execute("SELECT COUNT(*) FROM observations")
+    total = cursor.fetchone()[0]
+    cursor.execute("SELECT COUNT(DISTINCT timestamp) FROM observations")
+    snapshots = cursor.fetchone()[0]
+    cursor.execute("SELECT COUNT(DISTINCT spacecraft) FROM observations")
+    spacecraft = cursor.fetchone()[0]
+    return {"total": total, "snapshots": snapshots, "spacecraft": spacecraft}
+
+
+def get_unique_rates_from_db(conn: sqlite3.Connection) -> SpacecraftRates:
+    """Query database to get unique rates per spacecraft."""
+    rates = SpacecraftRates()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        SELECT DISTINCT spacecraft, direction, rate_bps
+        FROM observations
+        ORDER BY spacecraft, direction, rate_bps
+    """)
+
+    for spacecraft, direction, rate in cursor.fetchall():
+        rates.add_rate(spacecraft, rate, direction)
+
+    return rates
+
+
+def export_timeseries_from_db(conn: sqlite3.Connection, output_path: str) -> int:
+    """Export time-series data from database to CSV. Returns row count."""
+    cursor = conn.cursor()
+    cursor.execute("""
+        SELECT timestamp, spacecraft, direction, signal_type, rate_bps
+        FROM observations
+        ORDER BY timestamp, spacecraft
+    """)
+
+    os.makedirs(os.path.dirname(output_path) or ".", exist_ok=True)
+
+    count = 0
+    with open(output_path, "w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow(["timestamp", "spacecraft", "direction", "signal_type", "rate_bps"])
+        for row in cursor:
+            writer.writerow(row)
+            count += 1
+
+    return count
+
+
+# =============================================================================
+# XML Parsing
+# =============================================================================
+
+@dataclass
+class TimeSeriesObservation:
+    """A single rate observation with timestamp."""
+    timestamp: datetime
+    spacecraft: str
+    direction: str  # "up" or "down"
+    signal_type: str
+    rate: float
+
+
+def parse_xml_timeseries(content: bytes) -> list[TimeSeriesObservation]:
+    """Parse DSN XML and return timestamped observations."""
+    observations = []
+
+    try:
+        root = ET.fromstring(content)
+    except ET.ParseError:
+        return observations
+
+    # Get timestamp
+    timestamp_elem = root.find("timestamp")
+    if timestamp_elem is None or not timestamp_elem.text:
+        return observations
+
+    ts = int(timestamp_elem.text) // 1000
+    dt = datetime.fromtimestamp(ts, tz=timezone.utc)
+
+    for child in root:
+        if child.tag != "dish":
+            continue
+
+        for signal in child.findall("downSignal"):
+            spacecraft = signal.get("spacecraft")
+            data_rate = signal.get("dataRate")
+            signal_type = signal.get("signalType", "")
+
+            if spacecraft and data_rate and signal_type == "data":
+                try:
+                    rate = float(data_rate)
+                    if rate > 0:
+                        observations.append(TimeSeriesObservation(
+                            timestamp=dt,
+                            spacecraft=spacecraft,
+                            direction="down",
+                            signal_type=signal_type,
+                            rate=rate
+                        ))
+                except ValueError:
+                    pass
+
+        for signal in child.findall("upSignal"):
+            spacecraft = signal.get("spacecraft")
+            data_rate = signal.get("dataRate")
+            signal_type = signal.get("signalType", "")
+
+            if spacecraft and data_rate and signal_type == "data":
+                try:
+                    rate = float(data_rate)
+                    if rate > 0:
+                        observations.append(TimeSeriesObservation(
+                            timestamp=dt,
+                            spacecraft=spacecraft,
+                            direction="up",
+                            signal_type=signal_type,
+                            rate=rate
+                        ))
+                except ValueError:
+                    pass
+
+    return observations
+
+
+def parse_xml_content(content: bytes, debug: bool = False) -> SpacecraftRates:
+    """Parse DSN XML content and extract signal rates."""
+    rates = SpacecraftRates()
+
+    try:
+        root = ET.fromstring(content)
+    except ET.ParseError as e:
+        print(f"  XML parse error: {e}")
+        return rates
+
+    # Iterate same way as display - direct children of root
+    for child in root:
+        if child.tag != "dish":
+            continue
+
+        # Process downlink signals
+        for signal in child.findall("downSignal"):
+            spacecraft = signal.get("spacecraft")
+            data_rate = signal.get("dataRate")
+            signal_type = signal.get("signalType")
+
+            if debug:
+                print(f"  [DEBUG] down: sc={spacecraft}, rate={data_rate}, type={signal_type}")
+
+            # Only collect data signals with non-zero rates
+            if spacecraft and data_rate and signal_type == "data":
+                try:
+                    rate = float(data_rate)
+                    if rate > 0:
+                        rates.add_rate(spacecraft, rate, "down")
+                        if debug:
+                            print(f"  [DEBUG] -> COLLECTED down {spacecraft} {rate}")
+                except ValueError:
+                    pass
+
+        # Process uplink signals
+        for signal in child.findall("upSignal"):
+            spacecraft = signal.get("spacecraft")
+            data_rate = signal.get("dataRate")
+            signal_type = signal.get("signalType")
+
+            if debug:
+                print(f"  [DEBUG] up: sc={spacecraft}, rate={data_rate}, type={signal_type}")
+
+            # Only collect data signals with non-zero rates
+            if spacecraft and data_rate and signal_type == "data":
+                try:
+                    rate = float(data_rate)
+                    if rate > 0:
+                        rates.add_rate(spacecraft, rate, "up")
+                        if debug:
+                            print(f"  [DEBUG] -> COLLECTED up {spacecraft} {rate}")
+                except ValueError:
+                    pass
+
+    return rates
+
+
+def parse_xml_file(filepath: str) -> SpacecraftRates:
+    """Parse a single XML file."""
+    with open(filepath, "rb") as f:
+        return parse_xml_content(f.read())
+
+
+def get_terminal_width() -> int:
+    """Get terminal width, with fallback."""
+    try:
+        import shutil
+        return shutil.get_terminal_size().columns
+    except Exception:
+        return 120
+
+
+def format_dish_block(
+    dish,
+    spacecraft_names: dict[str, str],
+    max_width: int,
+    show_all: bool = False,
+    color: bool = False
+) -> list[str]:
+    """Format a single dish's data as a list of lines."""
+    lines = []
+    c = COLORS if color else {k: "" for k in COLORS}  # Empty strings if no color
+
+    dish_name = dish.attrib.get("name", "Unknown")
+
+    # Check ahead if this dish has any displayable signals
+    down_signals = dish.findall("downSignal")
+    up_signals = dish.findall("upSignal")
+
+    has_displayable = False
+    for signal in down_signals + up_signals:
+        signal_type = signal.get("signalType", "")
+        data_rate = signal.get("dataRate", "")
+        is_data = signal_type == "data"
+
+        if show_all or is_data:
+            if data_rate:
+                try:
+                    if float(data_rate) > 0:
+                        has_displayable = True
+                        break
+                except ValueError:
+                    pass
+
+    # Dim dish name if no displayable signals
+    if has_displayable:
+        lines.append(f"{c['bright_cyan']}{SYMBOLS['dish']} {dish_name}{c['reset']}")
+    else:
+        lines.append(f"{c['dim']}{SYMBOLS['dish']} {dish_name}{c['reset']}")
+
+    # Collect all signals grouped by spacecraft
+    down_signals = dish.findall("downSignal")
+    up_signals = dish.findall("upSignal")
+
+    # Get targets
+    targets = dish.findall("target")
+    target_ids = [t.attrib.get("name", "") for t in targets]
+
+    if not targets and not down_signals and not up_signals:
+        lines.append(f"  {c['dim']}(no target){c['reset']}")
+        return lines
+
+    # Group signals by spacecraft ID
+    signals_by_craft = {}
+
+    for signal in down_signals:
+        spacecraft_id = signal.get("spacecraft", "")
+        if spacecraft_id not in signals_by_craft:
+            signals_by_craft[spacecraft_id] = {"down": [], "up": []}
+        signals_by_craft[spacecraft_id]["down"].append(signal)
+
+    for signal in up_signals:
+        spacecraft_id = signal.get("spacecraft", "")
+        if spacecraft_id not in signals_by_craft:
+            signals_by_craft[spacecraft_id] = {"down": [], "up": []}
+        signals_by_craft[spacecraft_id]["up"].append(signal)
+
+    # Add targets that might not have signals
+    for tid in target_ids:
+        if tid and tid not in signals_by_craft:
+            signals_by_craft[tid] = {"down": [], "up": []}
+
+    if not signals_by_craft:
+        lines.append(f"  {c['dim']}(no target){c['reset']}")
+        return lines
+
+    has_any_data = False
+
+    # Display each spacecraft with its signals
+    for spacecraft_id, signals in signals_by_craft.items():
+        sc_name = spacecraft_names.get(spacecraft_id, spacecraft_id) if spacecraft_id else "(unknown)"
+
+        # Truncate long names
+        display_name = sc_name
+        if len(display_name) > max_width - 4:
+            display_name = display_name[:max_width - 7] + "..."
+
+        craft_lines = []
+
+        # Process down signals for this craft
+        for signal in signals["down"]:
+            signal_type = signal.get("signalType", "?")
+            data_rate = signal.get("dataRate", "")
+            is_data = signal_type == "data"
+
+            if is_data:
+                has_any_data = True
+
+            if not show_all and not is_data:
+                continue
+
+            rate_str = ""
+            if data_rate:
+                try:
+                    rate_val = float(data_rate)
+                    rate_str = format_rate(rate_val) if rate_val > 0 else ""
+                except ValueError:
+                    pass
+
+            # Skip signals without a rate unless show_all
+            if not rate_str and not show_all:
+                continue
+
+            arrow = f"{c['green']}{SYMBOLS['arrow_down']}{c['reset']}"
+            if is_data:
+                type_tag = f"{c['bright_green']}[data]{c['reset']}"
+            else:
+                type_tag = f"{c['dim']}[{signal_type[:4]}]{c['reset']}"
+
+            if rate_str:
+                craft_lines.append(f"    {arrow}{type_tag} {c['bright_yellow']}{rate_str}{c['reset']}")
+            else:
+                craft_lines.append(f"    {arrow}{type_tag}")
+
+        # Process up signals for this craft
+        for signal in signals["up"]:
+            signal_type = signal.get("signalType", "?")
+            data_rate = signal.get("dataRate", "")
+            is_data = signal_type == "data"
+
+            if is_data:
+                has_any_data = True
+
+            if not show_all and not is_data:
+                continue
+
+            rate_str = ""
+            if data_rate:
+                try:
+                    rate_val = float(data_rate)
+                    rate_str = format_rate(rate_val) if rate_val > 0 else ""
+                except ValueError:
+                    pass
+
+            # Skip signals without a rate unless show_all
+            if not rate_str and not show_all:
+                continue
+
+            arrow = f"{c['magenta']}{SYMBOLS['arrow_up']}{c['reset']}"
+            if is_data:
+                type_tag = f"{c['bright_green']}[data]{c['reset']}"
+            else:
+                type_tag = f"{c['dim']}[{signal_type[:4]}]{c['reset']}"
+
+            if rate_str:
+                craft_lines.append(f"    {arrow}{type_tag} {c['bright_yellow']}{rate_str}{c['reset']}")
+            else:
+                craft_lines.append(f"    {arrow}{type_tag}")
+
+        # Only show spacecraft if it has signals to display (or show_all)
+        if craft_lines or show_all:
+            lines.append(f"  {c['white']}{display_name}{c['reset']}")
+            lines.extend(craft_lines)
+            if not craft_lines:
+                lines.append(f"    {c['dim']}(no signals){c['reset']}")
+
+    # If nothing was shown
+    if len(lines) == 1:  # Only dish name
+        if not show_all and not has_any_data:
+            lines.append(f"  {c['dim']}(no data signals){c['reset']}")
+        else:
+            lines.append(f"  {c['dim']}(no signals){c['reset']}")
+
+    return lines
+
+
+def display_dsn_data_horizontal(
+    content: bytes,
+    spacecraft_names: dict[str, str],
+    show_all: bool = False,
+    color: bool = False
+) -> None:
+    """Display DSN data with stations side-by-side."""
+    c = COLORS if color else {k: "" for k in COLORS}
+
+    try:
+        root = ET.fromstring(content)
+    except ET.ParseError:
+        print("Failed to parse XML")
+        return
+
+    # Get timestamp
+    timestamp_elem = root.find("timestamp")
+    if timestamp_elem is not None and timestamp_elem.text:
+        ts = int(timestamp_elem.text) // 1000
+        dt = datetime.fromtimestamp(ts, tz=timezone.utc)
+        print(f"{c['dim']}Timestamp: {dt.strftime('%Y-%m-%d %H:%M:%S')} UTC{c['reset']}")
+    print()
+
+    # Collect station data
+    stations = {}
+    current_station = None
+
+    for child in root:
+        if child.tag == "station":
+            current_station = child.attrib.get("friendlyName", "Unknown")
+            stations[current_station] = []
+        elif child.tag == "dish" and current_station:
+            stations[current_station].append(child)
+
+    if not stations:
+        print("No station data available")
+        return
+
+    # Calculate column width
+    term_width = get_terminal_width()
+    num_stations = len(stations)
+    col_width = (term_width - (num_stations - 1) * 3) // num_stations  # 3 chars for " | " separator
+    col_width = max(col_width, 25)  # Minimum width
+
+    station_names = list(stations.keys())
+
+    # Print station headers
+    headers = []
+    for name in station_names:
+        # Shorten station names
+        short_name = name.replace("Goldstone", "GDSCC").replace("Canberra", "CDSCC").replace("Madrid", "MDSCC")
+        header = f"{c['bold']}{c['cyan']}{SYMBOLS['location']} {short_name}{c['reset']}"
+        headers.append(header.center(col_width + len(c['bold']) + len(c['cyan']) + len(c['reset'])))
+    print(" | ".join(headers))
+    print(f"{c['dim']}{'-' * term_width}{c['reset']}")
+
+    # Format each station's dishes into columns
+    station_columns = []
+    for name in station_names:
+        column_lines = []
+        for dish in stations[name]:
+            dish_lines = format_dish_block(dish, spacecraft_names, col_width, show_all, color)
+            column_lines.extend(dish_lines)
+            column_lines.append("")  # Empty line between dishes
+        station_columns.append(column_lines)
+
+    # Find max lines
+    max_lines = max(len(col) for col in station_columns) if station_columns else 0
+
+    # Pad columns to same length
+    for col in station_columns:
+        while len(col) < max_lines:
+            col.append("")
+
+    # Print side by side
+    for i in range(max_lines):
+        row_parts = []
+        for col in station_columns:
+            cell = col[i] if i < len(col) else ""
+            # Pad to column width (accounting for color codes)
+            visible_len = len(cell)
+            for code in COLORS.values():
+                visible_len -= cell.count(code) * len(code)
+            padding = col_width - visible_len
+            if padding > 0:
+                cell = cell + " " * padding
+            row_parts.append(cell)
+        print(" | ".join(row_parts))
+
+
+def display_dsn_data(
+    content: bytes,
+    spacecraft_names: dict[str, str],
+    horizontal: bool = False,
+    show_all: bool = False,
+    color: bool = False
+) -> None:
+    """Display DSN data in human-readable format."""
+    if horizontal:
+        display_dsn_data_horizontal(content, spacecraft_names, show_all, color)
+        return
+
+    c = COLORS if color else {k: "" for k in COLORS}
+
+    try:
+        root = ET.fromstring(content)
+    except ET.ParseError:
+        print("Failed to parse XML")
+        return
+
+    # Get timestamp
+    timestamp_elem = root.find("timestamp")
+    if timestamp_elem is not None and timestamp_elem.text:
+        ts = int(timestamp_elem.text) // 1000
+        dt = datetime.fromtimestamp(ts, tz=timezone.utc)
+        print(f"{c['dim']}Timestamp: {dt.strftime('%Y-%m-%d %H:%M:%S')} UTC{c['reset']}")
+    print()
+
+    line_char = "\u2501"
+    for child in root:
+        if child.tag == "station":
+            print()
+            print(f"{c['dim']}{line_char * 50}{c['reset']}")
+            print(f"{c['bold']}{c['cyan']}{SYMBOLS['location']} STATION: {child.attrib.get('friendlyName', 'Unknown')}{c['reset']}")
+            print(f"{c['dim']}{line_char * 50}{c['reset']}")
+
+        elif child.tag == "dish":
+            print()
+
+            # Collect signals grouped by spacecraft
+            down_signals = child.findall("downSignal")
+            up_signals = child.findall("upSignal")
+            targets = child.findall("target")
+            target_ids = [t.attrib.get("name", "") for t in targets]
+
+            # Check ahead if this dish has any displayable signals
+            has_displayable = False
+            for signal in down_signals + up_signals:
+                signal_type = signal.get("signalType", "")
+                data_rate = signal.get("dataRate", "")
+                is_data = signal_type == "data"
+
+                if show_all or is_data:
+                    if data_rate:
+                        try:
+                            if float(data_rate) > 0:
+                                has_displayable = True
+                                break
+                        except ValueError:
+                            pass
+
+            # Dim dish name if no displayable signals
+            dish_name = child.attrib.get('name', 'Unknown')
+            if has_displayable:
+                print(f"{c['bright_cyan']}{SYMBOLS['dish']} Dish: {dish_name}{c['reset']}")
+            else:
+                print(f"{c['dim']}{SYMBOLS['dish']} Dish: {dish_name}{c['reset']}")
+
+            if not targets and not down_signals and not up_signals:
+                print(f"   {c['dim']}(no target){c['reset']}")
+                continue
+
+            # Group signals by spacecraft ID
+            signals_by_craft = {}
+
+            for signal in down_signals:
+                spacecraft_id = signal.get("spacecraft", "")
+                if spacecraft_id not in signals_by_craft:
+                    signals_by_craft[spacecraft_id] = {"down": [], "up": []}
+                signals_by_craft[spacecraft_id]["down"].append(signal)
+
+            for signal in up_signals:
+                spacecraft_id = signal.get("spacecraft", "")
+                if spacecraft_id not in signals_by_craft:
+                    signals_by_craft[spacecraft_id] = {"down": [], "up": []}
+                signals_by_craft[spacecraft_id]["up"].append(signal)
+
+            # Add targets that might not have signals
+            for tid in target_ids:
+                if tid and tid not in signals_by_craft:
+                    signals_by_craft[tid] = {"down": [], "up": []}
+
+            if not signals_by_craft:
+                print(f"   {c['dim']}(no target){c['reset']}")
+                continue
+
+            has_any_data = False
+            shown_any = False
+
+            # Display each spacecraft with its signals
+            for spacecraft_id, signals in signals_by_craft.items():
+                sc_name = spacecraft_names.get(spacecraft_id, spacecraft_id) if spacecraft_id else "(unknown)"
+                craft_output = []
+
+                # Process down signals
+                for signal in signals["down"]:
+                    signal_type = signal.get("signalType", "?")
+                    data_rate = signal.get("dataRate", "")
+                    is_data = signal_type == "data"
+
+                    if is_data:
+                        has_any_data = True
+
+                    if not show_all and not is_data:
+                        continue
+
+                    rate_str = ""
+                    if data_rate:
+                        try:
+                            rate_val = float(data_rate)
+                            rate_str = format_rate(rate_val) if rate_val > 0 else ""
+                        except ValueError:
+                            pass
+
+                    # Skip signals without a rate unless show_all
+                    if not rate_str and not show_all:
+                        continue
+
+                    arrow = f"{c['green']}{SYMBOLS['arrow_down']}{c['reset']}"
+                    if is_data:
+                        type_tag = f"{c['bright_green']}[{signal_type}]{c['reset']}"
+                    else:
+                        type_tag = f"{c['dim']}[{signal_type}]{c['reset']}"
+
+                    if rate_str:
+                        craft_output.append(f"      {arrow}{type_tag} {c['bright_yellow']}{rate_str}{c['reset']}")
+                    else:
+                        craft_output.append(f"      {arrow}{type_tag}")
+
+                # Process up signals
+                for signal in signals["up"]:
+                    signal_type = signal.get("signalType", "?")
+                    data_rate = signal.get("dataRate", "")
+                    is_data = signal_type == "data"
+
+                    if is_data:
+                        has_any_data = True
+
+                    if not show_all and not is_data:
+                        continue
+
+                    rate_str = ""
+                    if data_rate:
+                        try:
+                            rate_val = float(data_rate)
+                            rate_str = format_rate(rate_val) if rate_val > 0 else ""
+                        except ValueError:
+                            pass
+
+                    # Skip signals without a rate unless show_all
+                    if not rate_str and not show_all:
+                        continue
+
+                    arrow = f"{c['magenta']}{SYMBOLS['arrow_up']}{c['reset']}"
+                    if is_data:
+                        type_tag = f"{c['bright_green']}[{signal_type}]{c['reset']}"
+                    else:
+                        type_tag = f"{c['dim']}[{signal_type}]{c['reset']}"
+
+                    if rate_str:
+                        craft_output.append(f"      {arrow}{type_tag} {c['bright_yellow']}{rate_str}{c['reset']}")
+                    else:
+                        craft_output.append(f"      {arrow}{type_tag}")
+
+                # Only show spacecraft if it has signals to display
+                if craft_output or show_all:
+                    print(f"   {c['white']}{sc_name}{c['reset']}")
+                    for line in craft_output:
+                        print(line)
+                    if not craft_output:
+                        print(f"      {c['dim']}(no signals){c['reset']}")
+                    shown_any = True
+
+            if not shown_any:
+                if not show_all and not has_any_data:
+                    print(f"   {c['dim']}(no data signals){c['reset']}")
+                else:
+                    print(f"   {c['dim']}(no signals){c['reset']}")
+
+            print(f"   {c['dim']}{'-' * 40}{c['reset']}")
+
+
+# =============================================================================
+# Archive Processing
+# =============================================================================
+
+def process_archive(archive_dir: str, limit: Optional[int] = None) -> SpacecraftRates:
+    """Process all XML files in the archive directory."""
+    xml_files = sorted(glob.glob(os.path.join(archive_dir, "*.xml")))
+    total_files = len(xml_files)
+
+    if total_files == 0:
+        print(f"No XML files found in {archive_dir}")
+        return SpacecraftRates()
+
+    if limit:
+        xml_files = xml_files[:limit]
+        print(f"Processing {limit} of {total_files} XML files...")
+    else:
+        print(f"Processing {total_files} XML files...")
+
+    all_rates = SpacecraftRates()
+
+    for i, filepath in enumerate(xml_files, 1):
+        file_rates = parse_xml_file(filepath)
+        all_rates.merge(file_rates)
+
+        if i % 1000 == 0 or i == len(xml_files):
+            up_count = sum(len(v) for v in all_rates.up_rates.values())
+            down_count = sum(len(v) for v in all_rates.down_rates.values())
+            print(f"  [{i}/{len(xml_files)}] {len(all_rates.up_rates)} spacecraft, "
+                  f"{up_count} up rates, {down_count} down rates")
+
+    return all_rates
+
+
+# =============================================================================
+# Live Collection
+# =============================================================================
+
+def fetch_dsn_data(quiet: bool = False) -> Optional[bytes]:
+    """Fetch current DSN data from NASA API."""
+    cache_buster = randint(1000000000, 9999999999)
+    url = f"{API_URL}?r={cache_buster}"
+
+    try:
+        with urllib.request.urlopen(url, timeout=10) as response:
+            return response.read()
+    except Exception as e:
+        if not quiet:
+            print(f"Fetch error: {e}")
+        return None
+
+
+def collect_live(
+    duration_minutes: Optional[int],
+    archive_dir: Optional[str],
+    spacecraft_names: dict[str, str],
+    quiet: bool = False,
+    horizontal: bool = False,
+    debug: bool = False,
+    show_all: bool = False,
+    color: bool = False,
+    db_conn: sqlite3.Connection = None
+) -> None:
+    """
+    Collect live DSN data to SQLite database.
+
+    Args:
+        duration_minutes: Duration in minutes, or None for infinite (until Ctrl+C)
+        archive_dir: Directory to save XML files, or None to skip archiving
+        spacecraft_names: Mapping of spacecraft IDs to names
+        quiet: If True, skip real-time display
+        horizontal: If True, display stations side-by-side
+        debug: If True, show debug info about signals
+        show_all: If True, show all signal types (not just data)
+        color: If True, enable colorized output
+        db_conn: SQLite connection for storing observations
+    """
+    if duration_minutes:
+        print(f"Collecting for {duration_minutes} minutes...")
+    else:
+        print("Collecting indefinitely (Ctrl+C to stop)...")
+
+    print(f"Polling every {POLL_INTERVAL} seconds")
+
+    if archive_dir:
+        os.makedirs(archive_dir, exist_ok=True)
+        print(f"Archiving XML to: {archive_dir}")
+
+    print()
+
+    start_time = time.time()
+    end_time = start_time + (duration_minutes * 60) if duration_minutes else None
+    request_count = 0
+    consecutive_failures = 0
+    running = True
+
+    def handle_interrupt(signum, frame):
+        nonlocal running
+        print("\n\nStopping collection...")
+        running = False
+
+    # Set up Ctrl+C handler
+    original_handler = signal.signal(signal.SIGINT, handle_interrupt)
+
+    try:
+        while running:
+            if end_time and time.time() >= end_time:
+                break
+
+            loop_start = time.time()
+            request_count += 1
+
+            content = fetch_dsn_data(quiet=quiet)
+
+            if content:
+                consecutive_failures = 0  # Reset on success
+
+                # Parse and store observations
+                observations = parse_xml_timeseries(content)
+                insert_observations(db_conn, observations)
+
+                # Display real-time data (non-quiet mode)
+                if not quiet:
+                    clear_screen()
+                    print("=" * 60)
+                    print("DSN Rate Collector - Live Mode")
+                    print("=" * 60)
+                    print(f"Request #{request_count} | Polling every {POLL_INTERVAL}s | Ctrl+C to stop")
+
+                    if end_time:
+                        remaining = int((end_time - time.time()) / 60)
+                        print(f"Time remaining: ~{remaining} min")
+
+                    stats = get_db_stats(db_conn)
+                    print(f"Database: {stats['snapshots']} snapshots, {stats['spacecraft']} spacecraft, {stats['total']} observations")
+
+                    if archive_dir:
+                        print(f"Archiving to: {archive_dir}")
+
+                    print()
+                    display_dsn_data(content, spacecraft_names, horizontal, show_all, color)
+
+                # Archive XML
+                if archive_dir:
+                    try:
+                        root = ET.fromstring(content)
+                        timestamp = root.find("timestamp")
+                        if timestamp is not None and timestamp.text:
+                            ts = int(timestamp.text) // 1000
+                            filepath = os.path.join(archive_dir, f"dsn_{ts}.xml")
+                            if not os.path.exists(filepath):
+                                with open(filepath, "wb") as f:
+                                    f.write(content)
+                    except Exception:
+                        pass
+
+                # Quiet mode: compact progress line
+                if quiet:
+                    elapsed = int(time.time() - start_time)
+                    elapsed_str = f"{elapsed // 60}m {elapsed % 60}s"
+                    stats = get_db_stats(db_conn)
+                    progress = f"\rCollecting... {elapsed_str} | Requests: {request_count} | Snapshots: {stats['snapshots']} | Spacecraft: {stats['spacecraft']} | DB rows: {stats['total']}"
+                    print(progress, end="", flush=True)
+
+            else:
+                # Fetch failed
+                consecutive_failures += 1
+                if not quiet:
+                    print(f"Fetch failed, retrying... (attempt {consecutive_failures})")
+                else:
+                    elapsed = int(time.time() - start_time)
+                    elapsed_str = f"{elapsed // 60}m {elapsed % 60}s"
+                    stats = get_db_stats(db_conn)
+                    # Show status with failure count, staying on same line
+                    progress = f"\r[!] Offline {elapsed_str} | {consecutive_failures} failures | Last good: {stats['snapshots']} snapshots, {stats['total']} rows"
+                    print(progress.ljust(100), end="", flush=True)
+
+            # Wait for next poll interval
+            if running:
+                elapsed = time.time() - loop_start
+                sleep_time = max(0, POLL_INTERVAL - elapsed)
+
+                if end_time:
+                    sleep_time = min(sleep_time, max(0, end_time - time.time()))
+
+                if sleep_time > 0:
+                    time.sleep(sleep_time)
+
+    finally:
+        signal.signal(signal.SIGINT, original_handler)
+
+    if quiet:
+        print()  # New line after progress
+
+    print(f"\nCollection complete. Made {request_count} requests.")
+
+
+# =============================================================================
+# Output Generation
+# =============================================================================
+
+def save_timeseries_csv(observations: list[TimeSeriesObservation], output_path: str) -> None:
+    """Save time-series observations to CSV file."""
+    os.makedirs(os.path.dirname(output_path) or ".", exist_ok=True)
+
+    with open(output_path, "w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow(["timestamp", "spacecraft", "direction", "signal_type", "rate_bps"])
+
+        for obs in observations:
+            writer.writerow([
+                obs.timestamp.isoformat(),
+                obs.spacecraft,
+                obs.direction,
+                obs.signal_type,
+                obs.rate
+            ])
+
+    print(f"Saved time-series CSV: {output_path} ({len(observations)} observations)")
+
+
+def save_json(rates: SpacecraftRates, output_path: str) -> None:
+    """Save rates to JSON file."""
+    os.makedirs(os.path.dirname(output_path) or ".", exist_ok=True)
+
+    with open(output_path, "w", encoding="utf-8") as f:
+        json.dump(rates.to_dict(), f, indent=2)
+
+    print(f"Saved JSON: {output_path}")
+
+
+def generate_cpp_header(rates: SpacecraftRates, output_path: str) -> None:
+    """Generate C++ header file with rate constants."""
+    os.makedirs(os.path.dirname(output_path) or ".", exist_ok=True)
+
+    all_spacecraft = sorted(set(rates.up_rates.keys()) | set(rates.down_rates.keys()))
+
+    lines = [
+        "// Auto-generated spacecraft rate data",
+        f"// Generated: {datetime.now(timezone.utc).isoformat()}",
+        "// Source: NASA Deep Space Network",
+        "",
+        "#pragma once",
+        "",
+        "#include <map>",
+        "#include <string>",
+        "#include <vector>",
+        "",
+        "namespace DSNRates {",
+        "",
+        "struct SpacecraftRate {",
+        "    std::vector<float> upRates;",
+        "    std::vector<float> downRates;",
+        "};",
+        "",
+        "inline std::map<std::string, SpacecraftRate> getPlaceholderRates() {",
+        "    return {",
+    ]
+
+    for i, spacecraft in enumerate(all_spacecraft):
+        up = sorted(rates.up_rates.get(spacecraft, set()))
+        down = sorted(rates.down_rates.get(spacecraft, set()))
+
+        # Format rate arrays (limit to reasonable size for header)
+        up_str = ", ".join(f"{r:.1f}f" for r in up[:20])
+        down_str = ", ".join(f"{r:.1f}f" for r in down[:20])
+
+        comma = "," if i < len(all_spacecraft) - 1 else ""
+        lines.append(f'        {{"{spacecraft}", {{{{{up_str}}}, {{{down_str}}}}}}}{comma}')
+
+    lines.extend([
+        "    };",
+        "}",
+        "",
+        "}  // namespace DSNRates",
+        "",
+    ])
+
+    with open(output_path, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines))
+
+    print(f"Saved C++ header: {output_path}")
+
+
+# =============================================================================
+# CLI
+# =============================================================================
+
+def cmd_live(args, spacecraft_names: dict[str, str]) -> None:
+    """Handle the 'live' subcommand."""
+    archive_dir = args.archive_dir if args.save_xml else None
+
+    # Always use SQLite
+    db_conn = init_database(args.db)
+
+    if args.quiet:
+        print("=" * 60)
+        print("DSN Rate Collector - Live Mode")
+        print("=" * 60)
+        print()
+    print(f"Database: {args.db}")
+
+    try:
+        collect_live(
+            duration_minutes=args.duration,
+            archive_dir=archive_dir,
+            spacecraft_names=spacecraft_names,
+            quiet=args.quiet,
+            horizontal=args.horizontal,
+            debug=args.debug,
+            show_all=args.all_signals,
+            color=args.color,
+            db_conn=db_conn
+        )
+    finally:
+        db_conn.close()
+
+    # Show final stats
+    db_conn = sqlite3.connect(args.db)
+    stats = get_db_stats(db_conn)
+    print()
+    print("=" * 60)
+    print("Collection Summary")
+    print("=" * 60)
+    print(f"Total observations: {stats['total']:,}")
+    print(f"Unique snapshots:   {stats['snapshots']:,}")
+    print(f"Unique spacecraft:  {stats['spacecraft']}")
+    db_conn.close()
+
+
+def cmd_export_rates(args) -> None:
+    """Handle the 'export-rates' subcommand - derive unique rates from DB."""
+    if not os.path.exists(args.db):
+        print(f"Error: Database not found: {args.db}")
+        sys.exit(1)
+
+    print("=" * 60)
+    print("DSN Rate Collector - Export Rates")
+    print("=" * 60)
+    print()
+    print(f"Database: {args.db}")
+
+    conn = sqlite3.connect(args.db)
+    rates = get_unique_rates_from_db(conn)
+
+    # Summary
+    all_spacecraft = set(rates.up_rates.keys()) | set(rates.down_rates.keys())
+    print(f"Spacecraft: {len(all_spacecraft)}")
+    print(f"Unique uplink rates: {sum(len(v) for v in rates.up_rates.values())}")
+    print(f"Unique downlink rates: {sum(len(v) for v in rates.down_rates.values())}")
+    print()
+
+    # Generate output files
+    os.makedirs(args.output_dir, exist_ok=True)
+    json_path = os.path.join(args.output_dir, "spacecraft_rates.json")
+    save_json(rates, json_path)
+
+    if not args.no_header:
+        header_path = os.path.join(args.output_dir, "spacecraft_rates.h")
+        generate_cpp_header(rates, header_path)
+
+    conn.close()
+    print("\nDone!")
+
+
+def cmd_export_csv(args) -> None:
+    """Handle the 'export-csv' subcommand - export time-series to CSV."""
+    if not os.path.exists(args.db):
+        print(f"Error: Database not found: {args.db}")
+        sys.exit(1)
+
+    print("=" * 60)
+    print("DSN Rate Collector - Export CSV")
+    print("=" * 60)
+    print()
+    print(f"Database: {args.db}")
+
+    conn = sqlite3.connect(args.db)
+
+    os.makedirs(args.output_dir, exist_ok=True)
+    csv_path = get_timestamped_filename("timeseries", "csv", args.output_dir)
+
+    count = export_timeseries_from_db(conn, csv_path)
+    print(f"Exported {count:,} observations to: {csv_path}")
+
+    conn.close()
+    print("\nDone!")
+
+
+def cmd_archive(args, spacecraft_names: dict[str, str]) -> None:
+    """Handle the 'archive' subcommand - process existing XML files into DB."""
+    print("=" * 60)
+    print("DSN Rate Collector - Archive Import")
+    print("=" * 60)
+    print()
+
+    db_conn = init_database(args.db)
+    print(f"Database: {args.db}")
+
+    xml_files = sorted(glob.glob(os.path.join(args.dir, "*.xml")))
+    total_files = len(xml_files)
+
+    if total_files == 0:
+        print(f"No XML files found in {args.dir}")
+        db_conn.close()
+        return
+
+    if args.limit:
+        xml_files = xml_files[:args.limit]
+        print(f"Processing {args.limit} of {total_files} XML files...")
+    else:
+        print(f"Processing {total_files} XML files...")
+
+    total_inserted = 0
+    for i, filepath in enumerate(xml_files, 1):
+        with open(filepath, "rb") as f:
+            content = f.read()
+        observations = parse_xml_timeseries(content)
+        inserted = insert_observations(db_conn, observations)
+        total_inserted += inserted
+
+        if i % 1000 == 0 or i == len(xml_files):
+            stats = get_db_stats(db_conn)
+            print(f"  [{i}/{len(xml_files)}] {stats['spacecraft']} spacecraft, "
+                  f"{stats['snapshots']} snapshots, {stats['total']} total obs")
+
+    db_conn.close()
+
+    print()
+    print(f"Imported {total_inserted:,} new observations")
+    print("\nDone!")
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        description="Collect spacecraft data rates from NASA Deep Space Network",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="""
+Examples:
+  %(prog)s live                           # Collect to SQLite (Ctrl+C to stop)
+  %(prog)s live -q                        # Quiet mode (progress only)
+  %(prog)s live --duration 60             # Collect for 60 minutes
+  %(prog)s live -H -c                     # Horizontal display + color
+  %(prog)s live --save-xml                # Also archive raw XML files
+
+  %(prog)s export-rates                   # Generate JSON/C++ from collected data
+  %(prog)s export-csv                     # Export time-series to CSV
+
+  %(prog)s archive                        # Import existing XML archive to DB
+  %(prog)s archive --limit 1000           # Import first 1000 XML files
+        """
+    )
+
+    subparsers = parser.add_subparsers(dest="command", required=True)
+
+    # Live subcommand
+    live_parser = subparsers.add_parser("live", help="Collect live DSN data to SQLite")
+    live_parser.add_argument(
+        "--duration", "-t",
+        type=int,
+        default=None,
+        help="Collection duration in minutes (omit for infinite)"
+    )
+    live_parser.add_argument(
+        "--db",
+        default=DEFAULT_DB_PATH,
+        help=f"SQLite database path (default: {DEFAULT_DB_PATH})"
+    )
+    live_parser.add_argument(
+        "--save-xml",
+        action="store_true",
+        help="Also save raw XML files to archive"
+    )
+    live_parser.add_argument(
+        "--archive-dir",
+        default=DEFAULT_ARCHIVE_DIR,
+        help=f"Directory for XML archive (default: {DEFAULT_ARCHIVE_DIR})"
+    )
+    live_parser.add_argument(
+        "--quiet", "-q",
+        action="store_true",
+        help="Skip real-time display, show progress only"
+    )
+    live_parser.add_argument(
+        "--horizontal", "-H",
+        action="store_true",
+        help="Display stations side-by-side (requires wide terminal)"
+    )
+    live_parser.add_argument(
+        "--debug",
+        action="store_true",
+        help="Show debug info about signals being parsed"
+    )
+    live_parser.add_argument(
+        "--all-signals", "-a",
+        action="store_true",
+        help="Show all signal types (default: only data signals)"
+    )
+    live_parser.add_argument(
+        "--color", "-c",
+        action="store_true",
+        help="Enable colorized output"
+    )
+    live_parser.add_argument(
+        "--spacecraft-names",
+        default=DEFAULT_SPACECRAFT_NAMES,
+        help=f"Spacecraft names JSON file (default: {DEFAULT_SPACECRAFT_NAMES})"
+    )
+
+    # Export rates subcommand
+    export_rates_parser = subparsers.add_parser(
+        "export-rates",
+        help="Export unique rates from DB to JSON/C++ header"
+    )
+    export_rates_parser.add_argument(
+        "--db",
+        default=DEFAULT_DB_PATH,
+        help=f"SQLite database path (default: {DEFAULT_DB_PATH})"
+    )
+    export_rates_parser.add_argument(
+        "--output-dir", "-o",
+        default=DEFAULT_OUTPUT_DIR,
+        help=f"Output directory (default: {DEFAULT_OUTPUT_DIR})"
+    )
+    export_rates_parser.add_argument(
+        "--no-header",
+        action="store_true",
+        help="Skip C++ header generation"
+    )
+
+    # Export CSV subcommand
+    export_csv_parser = subparsers.add_parser(
+        "export-csv",
+        help="Export time-series from DB to CSV"
+    )
+    export_csv_parser.add_argument(
+        "--db",
+        default=DEFAULT_DB_PATH,
+        help=f"SQLite database path (default: {DEFAULT_DB_PATH})"
+    )
+    export_csv_parser.add_argument(
+        "--output-dir", "-o",
+        default=DEFAULT_OUTPUT_DIR,
+        help=f"Output directory (default: {DEFAULT_OUTPUT_DIR})"
+    )
+
+    # Archive subcommand
+    archive_parser = subparsers.add_parser(
+        "archive",
+        help="Import existing XML archive into database"
+    )
+    archive_parser.add_argument(
+        "--dir", "-d",
+        default=DEFAULT_ARCHIVE_DIR,
+        help=f"Archive directory (default: {DEFAULT_ARCHIVE_DIR})"
+    )
+    archive_parser.add_argument(
+        "--db",
+        default=DEFAULT_DB_PATH,
+        help=f"SQLite database path (default: {DEFAULT_DB_PATH})"
+    )
+    archive_parser.add_argument(
+        "--limit", "-l",
+        type=int,
+        help="Limit number of files to process"
+    )
+    archive_parser.add_argument(
+        "--spacecraft-names",
+        default=DEFAULT_SPACECRAFT_NAMES,
+        help=f"Spacecraft names JSON file (default: {DEFAULT_SPACECRAFT_NAMES})"
+    )
+
+    args = parser.parse_args()
+
+    # Dispatch to command handlers
+    if args.command == "live":
+        spacecraft_names = load_spacecraft_names(args.spacecraft_names)
+        cmd_live(args, spacecraft_names)
+    elif args.command == "export-rates":
+        cmd_export_rates(args)
+    elif args.command == "export-csv":
+        cmd_export_csv(args)
+    elif args.command == "archive":
+        spacecraft_names = load_spacecraft_names(args.spacecraft_names)
+        cmd_archive(args, spacecraft_names)
+
+
+if __name__ == "__main__":
+    main()

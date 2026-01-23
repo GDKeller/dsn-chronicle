@@ -1,0 +1,125 @@
+callsign,display_name,full_name,agency,is_new,type
+ACE,ACE,Advanced Composition Explorer (ACE),NASA,no,spacecraft
+AGM1,Griffin Lander,Griffin Lander,Astrobotic/NASA,yes,spacecraft
+AIRS,AIRS,AIRS,NASA/JPL,yes,spacecraft
+B101,Blue Moon 1 SN1,Blue Moon Mark 1 SN1,Blue Origin/NASA,yes,spacecraft
+B102,Blue Moon 1 SN2,Blue Moon Mark 1 SN2,Blue Origin/NASA,yes,spacecraft
+BEPI,BepiColombo,Bepi Columbo,ESA/JAXA,yes,spacecraft
+BIOS,BioSentinel,BioSentinel (BIOS),NASA,no,spacecraft
+CAPS,CAPSTONE,Cislunar Autonomous Positioning System Technology Operations and Navigation Experiment (CAPSTONE),NASA,no,spacecraft
+CGO,Carruthers Obs,Global Lyman alpha Imagers of the Dynamic Exosphere (Carruthers Geocorona Observatory),NRL/NASA,yes,spacecraft
+CHDR,Chandra,Chandra X Ray Observatory,NASA,no,spacecraft
+CMA,Apophis Mission,Caltech Mission to Apophis (CMA),Caltech/NASA,yes,spacecraft
+DAVINCI,DAVINCI,DAVINCI,NASA/GSFC,yes,spacecraft
+DFLY,Dragonfly,Dragonfly,NASA/APL,yes,spacecraft
+DSCO,DSCOVR,Deep Space Climate Observatory (DSCOVR),NOAA/NASA,no,spacecraft
+EM2,Orion 2,Orion 2,NASA,no,spacecraft
+EM3,Orion 3,Orion 3,NASA,no,spacecraft
+EMM,Emirates Mars,Emirate Mars Mission (EMM),UAE/MBRSC,no,spacecraft
+ERO,Earth Return Orb,Earth Return Orbiter (ERO),ESA,yes,spacecraft
+ESCB,EscaPADE Blue,Escape and Plasma Acceleration and Dynamics Explorers (EscaPADE) Blue,UCB/NASA,yes,spacecraft
+ESCG,EscaPADE Gold,Escape and Plasma Acceleration and Dynamics Explorers (EscaPADE) Gold,UCB/NASA,yes,spacecraft
+EUCL,Euclid,Euclid,ESA,yes,spacecraft
+EURC,Europa Clipper,Europa Clipper (EURC),NASA/JPL,no,spacecraft
+EUS1,Explor Upper Stage,Exploration Upper Stage (EUS) 1,NASA,yes,spacecraft
+GWP,Lunar Gateway,Gateway (GWP),NASA,yes,spacecraft
+HERA,Hera,Hera,ESA,yes,spacecraft
+HST,Hubble,Hubble,NASA/ESA,yes,spacecraft
+HYB2,Hayabusa 2,Hayabusa 2 (HYB2),JAXA,no,spacecraft
+IM3,Intuitive Mach 3,Intuitive Machines 3 (PRISM),Intuitive Machines,yes,spacecraft
+IM4,Intuitive Mach 4,Intuitive Machines 4,Intuitive Machines,yes,spacecraft
+IMAP,IMAP,Interstellar Mapping and Acceleration Probe (IMAP),Princeton/NASA,yes,spacecraft
+INTG,INTEGRAL,International Gamma Ray Astrophysics Laboratory (INTEGRAL),ESA,yes,spacecraft
+JNO,Juno,Juno (JNO),NASA/JPL,no,spacecraft
+JUICE,JUICE,JUICE,ESA,yes,spacecraft
+JWST,JWST,James Webb Space Telescope (JWST),NASA/ESA/CSA,no,spacecraft
+KPLO,KPLO,Korea Pathfinder Lunar Orbiter (KPLO),KARI,no,spacecraft
+LEMS,Lunar Monitor Stn,Lunar Exploration Monitoring Station (LMA3),Lockheed/NASA,yes,spacecraft
+LEV1,Lunar Excur Veh,Lunar Excursion Vehicle (LEV1),JAXA,yes,spacecraft
+LRO,LRO,Lunar Reconnaisance Orbiter (LRO),NASA,no,spacecraft
+LTV,Lunar Terrain Veh,Lunar Terrain Vehicles (LTV),NASA,yes,spacecraft
+LUCY,Lucy,Lucy,NASA,no,spacecraft
+LUPX,LUPEX,Lunar Polar Exploration Mission (LUPEX),JAXA/ISRO,yes,spacecraft
+M01O,Mars Odyssey,Mars 01 Odyssey,NASA/JPL,no,spacecraft
+M20,Mars 2020,Mars 2020,NASA/JPL,no,spacecraft
+MAX,Multi Asteroid Exp,Multi Asteroid Explorer (MAX),DLR,yes,spacecraft
+MEX,Mars Express,Mars Express Orbiter (MEX),ESA,no,spacecraft
+MMS1,MMS 1,Magnetospheric MultiScale (MMS 1),NASA,no,spacecraft
+MMS2,MMS 2,Magnetospheric MultiScale (MMS 2),NASA,no,spacecraft
+MMS3,MMS 3,Magnetospheric MultiScale (MMS 3),NASA,no,spacecraft
+MMS4,MMS 4,Magnetospheric MultiScale (MMS 4),NASA,no,spacecraft
+MMX,Martian Moons Exp,Martian Moons eXploration (MMX),JAXA,yes,spacecraft
+MOM,Mars Orbiter,Mars Orbiter Mission (MOM) [inactive],ISRO,no,spacecraft
+MRO,MRO,Mars Reconnaissance Orbiter (MRO),NASA/JPL,no,spacecraft
+MSL,Curiosity,Mars Science Laboratory (MSL Curiosity),NASA/JPL,no,spacecraft
+MVN,MAVEN,Mars Atmosphere and Volatile EvolutioN (MAVEN),NASA,no,spacecraft
+NEOS,NEO Surveyor,Near Earth Object Surveyor,NASA/JPL,yes,spacecraft
+NHPC,New Horizons,New Horizon Pluto Charon (NHPC),NASA/APL,no,spacecraft
+ORACLE-P,Oracle P,Oracle P,NASA,yes,spacecraft
+ORX,OSIRIS APEX,Origins Spectral Interpretation Resource Identification Security Regolith Explorer (OSIRIS APEX ORX),NASA,no,spacecraft
+PLC,Akatsuki,Akatsuki/Planet C (PLC),JAXA,no,spacecraft
+PSYC,Psyche,Psyche (PSYC),NASA/JPL,no,spacecraft
+RFM,Rosalind Franklin,Rosalind Franklin,ESA,yes,spacecraft
+RLVM,Rocket Lab Venus,Rocket Lab Venus Mission,Rocket Lab,yes,spacecraft
+RST,Roman Telescope,Roman Space Telscope (RST),NASA/GSFC,yes,spacecraft
+SMAP,SMAP,Soil Moisture Active/Passive (SMAP),NASA/JPL,yes,spacecraft
+SOHO,SOHO,Solar and Heliospheric Observatory (SOHO),ESA/NASA,no,spacecraft
+SOLAR,SOLAR,Space Weather Observations at L1 to Advance Readiness (SOLAR),NASA,yes,spacecraft
+SOLO,Solar Orbiter,Solar Orbiter,ESA/NASA,yes,spacecraft
+SPP,Parker Solar Probe,Parker Solar Probe (PSP)(SPP),NASA/APL,no,spacecraft
+SRBB,SunRISE Bebop,Sun Radio Interferometer Space Experiment (SunRISE) Bebop,NASA/JPL,yes,spacecraft
+SRED,SunRISE Edward,Sun Radio Interferometer Space Experiment (SunRISE) Edward,NASA/JPL,yes,spacecraft
+SREI,SunRISE Ein,Sun Radio Interferometer Space Experiment (SunRISE) Ein,NASA/JPL,yes,spacecraft
+SRFY,SunRISE Faye,Sun Radio Interferometer Space Experiment (SunRISE) Faye,NASA/JPL,yes,spacecraft
+SRJT,SunRISE Jet,Sun Radio Interferometer Space Experiment (SunRISE) Jet,NASA/JPL,yes,spacecraft
+SRL,Sample Return Lndr,Sample Return Lander (SRL),NASA/JPL,yes,spacecraft
+SRSP,SunRISE Spike,Sun Radio Interferometer Space Experiment (SunRISE) Spike,NASA/JPL,yes,spacecraft
+STA,STEREO A,Solar TErrestrial RElations Observatory Ahead (STEREO A) (STA),NASA,no,spacecraft
+SX01,Starship Uncrewed,SpaceX Starship Lander Uncrewed,SpaceX/NASA,yes,spacecraft
+SX02,Starship Crewed,SpaceX Starship Lander Crewed,SpaceX/NASA,yes,spacecraft
+TD10,TDRS 10,TDRS 10,NASA,no,spacecraft
+TD11,TDRS 11,TDRS 11,NASA,no,spacecraft
+TD12,TDRS 12,TDRS 12,NASA,no,spacecraft
+TD13,TDRS 13,TDRS 13,NASA,no,spacecraft
+TDR6,TDRS 6,TDRS 6,NASA,no,spacecraft
+TDR7,TDRS 7,TDRS 7,NASA,no,spacecraft
+TDR8,TDRS 8,TDRS 8,NASA,no,spacecraft
+TDR9,TDRS 9,TDRS 9,NASA,no,spacecraft
+TESS,TESS,Transiting Exoplanet Survey Satellite (TESS),NASA,no,spacecraft
+TGO,ExoMars TGO,ExoMars Trace Gas Observatory (TGO),ESA,no,spacecraft
+THB,ARTEMIS B,Acceleration Reconnection Turbulence and Electrodynamics of Moons Interaction with the Sun (ARTEMIS THB),NASA,no,spacecraft
+THC,ARTEMIS C,Acceleration Reconnection Turbulence and Electrodynamics of Moons Interaction with the Sun (ARTEMIS THC),NASA,no,spacecraft
+VERITAS,VERITAS,VERITAS,NASA/JPL,yes,spacecraft
+VGR1,Voyager 1,Voyager 1,NASA/JPL,no,spacecraft
+VGR2,Voyager 2,Voyager 2,NASA/JPL,no,spacecraft
+VPR,VIPER,VIPER/Lunar Volatiles Science (LVS),NASA/ARC,yes,spacecraft
+WIND,Wind,Wind,NASA,no,spacecraft
+XMM,XMM Newton,X ray Multi Mirror Mission (XMM),ESA,no,spacecraft
+ATOT,n/a,Advanced Tracking and Observational Techniques,NASA/DSN,no,blacklist
+DSSR,n/a,DSN Solar System Radar,NASA/DSN,yes,blacklist
+EGS,n/a,European and Global VLBI Systems,ESA,no,blacklist
+GBRA,n/a,Ground Based Radio Astronomy,NASA/DSN,no,blacklist
+GSSR,n/a,Goldstone Solar System Radar,NASA/JPL,no,blacklist
+GVRT,n/a,Goldstone Apple Valley Radio Telescope,NASA/JPL,no,blacklist
+HCRA,n/a,Host Country Radio Astronomy,NASA/DSN,yes,blacklist
+RFC,n/a,Reference Frame Calibration,NASA/DSN,yes,blacklist
+SGP,n/a,Space Geodesy Program,NASA,no,blacklist
+ARGO,ArgoMoon,ArgoMoon,ASI,no,removed
+CH2,Chandrayaan 2,Chandrayaan 2,ISRO,no,removed
+CUE3,CU Earth Escape,CU Earth Escape Explorer,CU Boulder,no,removed
+CuSP,CuSP,CubeSat Observation of Solar Particles,SwRI,no,removed
+DART,DART,Double Asteroid Redirection Test (DART),NASA/APL,no,removed
+EM1,Artemis 1,Artemis 1,NASA,no,removed
+EQUL,EQUULEUS,EQUilibriUm Lunar Earth Spacecraft,JAXA,no,removed
+GAIA,Gaia,Gaia,ESA,no,removed
+GTL,Geotail,Geotail,JAXA/NASA,no,removed
+HMAP,Lunar H Mapper,Lunar Hydrogen Mapper,ASU,no,removed
+LFL,Lunar Flashlight,Lunar Flashlight,NASA/JPL,no,removed
+LICI,LICIA Cube,LICIA Cube,ASI,no,removed
+LND1,Lunar Node 1,Lunar Node 1,NASA,no,removed
+MLI,Morehead Lunar,Morehead Lunar Ice Cube,Morehead State,no,removed
+NEAS,NEA Scout,Near Earth Asteroid Scout,NASA/MSFC,no,removed
+NSYT,InSight,InSight,NASA/JPL,no,removed
+OMOT,OMOTENASHI,OMOTENASHI,JAXA,no,removed
+RSP,ExoMars Rover,ExoMars Rover (Rosalind Franklin),ESA,no,removed
+TM,TeamMiles,TeamMiles,Miles Space,no,removed

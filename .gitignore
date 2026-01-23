@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+ENV/
+
+# IDE / Editor
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# macOS
+.DS_Store
+
+# Claude Code
+.claude/
+
+# Database (large, generated from collected data)
+data/dsn_timeseries.db
+
+# Timestamped exports and backups (ephemeral/generated)
+data/spacecraft_rates_2026*.json
+data/spacecraft_rates_2026*.h
+data/spacecraft_rates.json
+data/spacecraft_rates.h
+data/timeseries_*.csv
+data/*_backup_*.json
+
+# PDF extraction output (can be regenerated)
+data/mission_pdf-to-json*.json
+data/mission_set/
+
+# Collected signal data
+data/xml_archive.json
