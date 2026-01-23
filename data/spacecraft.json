@@ -1,6 +1,5 @@
-[
-    {
-        "abbrev": "THB",
+{
+    "THB": {
         "friendlyName": "Acceleration, Reconnection, Turbulence and Electrodynamics of Moon's Interaction with the Sun (ARTEMIS; THB)",
         "centerOrAgency": "GSFC",
         "mim": "K. Yetter",
@@ -14,8 +13,7 @@
         "scheduler": "Greg Picard",
         "reference": "THB"
     },
-    {
-        "abbrev": "THC",
+    "THC": {
         "friendlyName": "Acceleration, Reconnection, Turbulence and Electrodynamics of Moon's Interaction with the Sun (ARTEMIS; THC)",
         "centerOrAgency": "GSFC",
         "mim": "K. Yetter",
@@ -29,8 +27,7 @@
         "scheduler": "Greg Picard",
         "reference": "THB"
     },
-    {
-        "abbrev": "ACE",
+    "ACE": {
         "friendlyName": "Advanced Composition Explorer (ACE)",
         "centerOrAgency": "GSFC",
         "mim": "S. Kwan",
@@ -44,8 +41,7 @@
         "scheduler": "A.Kniepkamp",
         "reference": ""
     },
-    {
-        "abbrev": "AIRS",
+    "AIRS": {
         "friendlyName": "AIRS",
         "centerOrAgency": "JPL",
         "mim": "N/A",
@@ -59,8 +55,7 @@
         "scheduler": "",
         "reference": ""
     },
-    {
-        "abbrev": "PLC",
+    "PLC": {
         "friendlyName": "Akatsuki/Planet-C (PLC)",
         "centerOrAgency": "JAXA",
         "mim": "K. Yetter",
@@ -74,8 +69,7 @@
         "scheduler": "R. Mitchell",
         "reference": ""
     },
-    {
-        "abbrev": "B101",
+    "B101": {
         "friendlyName": "Blue Moon Mark 1 SN1",
         "centerOrAgency": "Blue Origin",
         "mim": "C. Miyamoto",
@@ -89,8 +83,7 @@
         "scheduler": "",
         "reference": ""
     },
-    {
-        "abbrev": "B102",
+    "B102": {
         "friendlyName": "Blue Moon Mark 1 SN2",
         "centerOrAgency": "Blue Origin",
         "mim": "C. Miyamoto",
@@ -104,8 +97,7 @@
         "scheduler": "",
         "reference": ""
     },
-    {
-        "abbrev": "EM2",
+    "EM2": {
         "friendlyName": "Orion 2",
         "centerOrAgency": "JSC",
         "mim": "K. Harmon",
@@ -119,8 +111,7 @@
         "scheduler": "R. Cors",
         "reference": ""
     },
-    {
-        "abbrev": "EM3",
+    "EM3": {
         "friendlyName": "Orion 3",
         "centerOrAgency": "JSC",
         "mim": "K. Harmon",
@@ -134,8 +125,7 @@
         "scheduler": "R. Cors",
         "reference": ""
     },
-    {
-        "abbrev": "BEPI",
+    "BEPI": {
         "friendlyName": "Bepi-Columbo",
         "centerOrAgency": "ESA",
         "mim": "K. Buckmaster",
@@ -149,8 +139,7 @@
         "scheduler": "K. Peich",
         "reference": ""
     },
-    {
-        "abbrev": "BIOS",
+    "BIOS": {
         "friendlyName": "BioSentinel (BIOS)",
         "centerOrAgency": "ARC",
         "mim": "C. Miyamoto",
@@ -164,8 +153,7 @@
         "scheduler": "A. Spanier",
         "reference": ""
     },
-    {
-        "abbrev": "CMA",
+    "CMA": {
         "friendlyName": "Caltech Mission to Apophis (CMA)",
         "centerOrAgency": "Caltech",
         "mim": "T. Rosette",
@@ -179,8 +167,7 @@
         "scheduler": "",
         "reference": ""
     },
-    {
-        "abbrev": "CHDR",
+    "CHDR": {
         "friendlyName": "Chandra X-Ray Observatory",
         "centerOrAgency": "MSFC",
         "mim": "K. Yetter",
@@ -194,8 +181,7 @@
         "scheduler": "",
         "reference": ""
     },
-    {
-        "abbrev": "CAPS",
+    "CAPS": {
         "friendlyName": "Cislunar Autonomous Positioning System Technology Operations and Navigation Experiment (CAPSTONE)",
         "centerOrAgency": "Commercial",
         "mim": "S. Kwan",
@@ -209,8 +195,7 @@
         "scheduler": "D. Watson",
         "reference": ""
     },
-    {
-        "abbrev": "DAVINCI",
+    "DAVINCI": {
         "friendlyName": "DAVINCI",
         "centerOrAgency": "GSFC",
         "mim": "S. Asmar",
@@ -224,8 +209,7 @@
         "scheduler": "",
         "reference": ""
     },
-    {
-        "abbrev": "DSCO",
+    "DSCO": {
         "friendlyName": "Deep Space Climate Observatory (DSCOVR)",
         "centerOrAgency": "GSFC",
         "mim": "K. Buckmaster",
@@ -239,8 +223,7 @@
         "scheduler": "",
         "reference": ""
     },
-    {
-        "abbrev": "DFLY",
+    "DFLY": {
         "friendlyName": "Dragonfly",
         "centerOrAgency": "APL",
         "mim": "K. Yetter",
@@ -254,8 +237,7 @@
         "scheduler": "A.Kniepkamp",
         "reference": ""
     },
-    {
-        "abbrev": "ERO",
+    "ERO": {
         "friendlyName": "Earth Return Orbiter (ERO)",
         "centerOrAgency": "ESA",
         "mim": "K. Buckmaster",
@@ -269,8 +251,7 @@
         "scheduler": "",
         "reference": ""
     },
-    {
-        "abbrev": "EMM",
+    "EMM": {
         "friendlyName": "Emirate Mars Mission (EMM)",
         "centerOrAgency": "UAE",
         "mim": "S. Zadourian",
@@ -284,8 +265,7 @@
         "scheduler": "R. Mitchell",
         "reference": ""
     },
-    {
-        "abbrev": "ESCB",
+    "ESCB": {
         "friendlyName": "Escape and Plasma Acceleration and Dynamics Explorers (EscaPADE) Blue",
         "centerOrAgency": "MSFC/UC Berkley",
         "mim": "S. Kwan",
@@ -299,8 +279,7 @@
         "scheduler": "A. Quinain",
         "reference": "ESCB-ESCG"
     },
-    {
-        "abbrev": "ESCG",
+    "ESCG": {
         "friendlyName": "Escape and Plasma Acceleration and Dynamics Explorers (EscaPADE) Gold",
         "centerOrAgency": "MSFC/UC Berkley",
         "mim": "S. Kwan",
@@ -314,8 +293,7 @@
         "scheduler": "A. Quinain",
         "reference": "ESCB-ESCG"
     },
-    {
-        "abbrev": "EUCL",
+    "EUCL": {
         "friendlyName": "Euclid",
         "centerOrAgency": "ESA",
         "mim": "S. Asmar",
@@ -329,8 +307,7 @@
         "scheduler": "",
         "reference": ""
     },
-    {
-        "abbrev": "EURC",
+    "EURC": {
         "friendlyName": "Europa Clipper (EURC)",
         "centerOrAgency": "JPL",
         "mim": "K. Buckmaster",
@@ -344,8 +321,7 @@
         "scheduler": "M. Bugayong",
         "reference": ""
     },
-    {
-        "abbrev": "TGO",
+    "TGO": {
         "friendlyName": "ExoMars Trace Gas Observatory (TGO)",
         "centerOrAgency": "ESA",
         "mim": "K. Buckmaster",
@@ -359,8 +335,7 @@
         "scheduler": "E. Gonzalez",
         "reference": ""
     },
-    {
-        "abbrev": "EUS1",
+    "EUS1": {
         "friendlyName": "Exploration Upper Stage (EUS) 1",
         "centerOrAgency": "JSC",
         "mim": "K. Lee",
@@ -374,8 +349,7 @@
         "scheduler": "",
         "reference": ""
     },
-    {
-        "abbrev": "GWP",
+    "GWP": {
         "friendlyName": "Gateway (GWP)",
         "centerOrAgency": "JSC",
         "mim": "S. Kwan",
@@ -389,8 +363,7 @@
         "scheduler": "",
         "reference": ""
     },
-    {
-        "abbrev": "CGO",
+    "CGO": {
         "friendlyName": "Global Lyman-alpha Imagers of the Dynamic Exosphere (Carruthers Geocorona Observatory)",
         "centerOrAgency": "UCB",
         "mim": "T. Rosette",
@@ -404,8 +377,7 @@
         "scheduler": "",
         "reference": ""
     },
-    {
-        "abbrev": "AGM1",
+    "AGM1": {
         "friendlyName": "Griffin Lander",
         "centerOrAgency": "Astrobotic",
         "mim": "C. Miyamoto",
@@ -419,8 +391,7 @@
         "scheduler": "A. Spanier",
         "reference": ""
     },
-    {
-        "abbrev": "HYB2",
+    "HYB2": {
         "friendlyName": "Hayabusa-2 (HYB2)",
         "centerOrAgency": "JAXA",
         "mim": "K. Yetter",
@@ -434,8 +405,7 @@
         "scheduler": "",
         "reference": ""
     },
-    {
-        "abbrev": "HERA",
+    "HERA": {
         "friendlyName": "Hera",
         "centerOrAgency": "ESA",
         "mim": "K. Buckmaster",
@@ -449,8 +419,7 @@
         "scheduler": "",
         "reference": ""
     },
-    {
-        "abbrev": "HST",
+    "HST": {
         "friendlyName": "Hubble",
         "centerOrAgency": "GSFC",
         "mim": "N/A",
@@ -464,8 +433,7 @@
         "scheduler": "",
         "reference": ""
     },
-    {
-        "abbrev": "SX01",
+    "SX01": {
         "friendlyName": "SpaceX Starship Lander - Uncrewed",
         "centerOrAgency": "SpaceX",
         "mim": "C. Miyamoto",
@@ -479,8 +447,7 @@
         "scheduler": "",
         "reference": ""
     },
-    {
-        "abbrev": "SX02",
+    "SX02": {
         "friendlyName": "SpaceX Starship Lander - Crewed",
         "centerOrAgency": "SpaceX",
         "mim": "C. Miyamoto",
@@ -494,8 +461,7 @@
         "scheduler": "",
         "reference": ""
     },
-    {
-        "abbrev": "IMAP",
+    "IMAP": {
         "friendlyName": "Interstellar Mapping and Acceleration Probe (IMAP)",
         "centerOrAgency": "APL",
         "mim": "K. Harmon",
@@ -509,8 +475,7 @@
         "scheduler": "",
         "reference": ""
     },
-    {
-        "abbrev": "IM3",
+    "IM3": {
         "friendlyName": "Intuitive Machines 3 (PRISM)",
         "centerOrAgency": "Commercial",
         "mim": "T. Hofmann",
@@ -524,8 +489,7 @@
         "scheduler": "",
         "reference": ""
     },
-    {
-        "abbrev": "IM4",
+    "IM4": {
         "friendlyName": "Intuitive Machines 4",
         "centerOrAgency": "Commercial",
         "mim": "T. Hofmann",
@@ -539,8 +503,7 @@
         "scheduler": "",
         "reference": ""
     },
-    {
-        "abbrev": "JWST",
+    "JWST": {
         "friendlyName": "James Webb Space Telescope (JWST)",
         "centerOrAgency": "GSFC",
         "mim": "S. Kwan",
@@ -554,8 +517,7 @@
         "scheduler": "A. Spanier",
         "reference": ""
     },
-    {
-        "abbrev": "JNO",
+    "JNO": {
         "friendlyName": "Juno (JNO)",
         "centerOrAgency": "JPL",
         "mim": "A. Allbaugh",
@@ -569,8 +531,7 @@
         "scheduler": "C. Sorenson",
         "reference": ""
     },
-    {
-        "abbrev": "KPLO",
+    "KPLO": {
         "friendlyName": "Korea Pathfinder Lunar Orbiter (KPLO)",
         "centerOrAgency": "KARI",
         "mim": "S. Kwan",
@@ -584,8 +545,7 @@
         "scheduler": "D. Mueller-Leclerc",
         "reference": ""
     },
-    {
-        "abbrev": "LEMS",
+    "LEMS": {
         "friendlyName": "Lunar Exploration Monitoring Station (LMA3)",
         "centerOrAgency": "GSFC",
         "mim": "T. Rosette",
@@ -599,8 +559,7 @@
         "scheduler": "",
         "reference": ""
     },
-    {
-        "abbrev": "LUCY",
+    "LUCY": {
         "friendlyName": "Lucy",
         "centerOrAgency": "GSFC",
         "mim": "Z. Benecken",
@@ -614,8 +573,7 @@
         "scheduler": "D. Mueller-Leclerc",
         "reference": ""
     },
-    {
-        "abbrev": "LEV1",
+    "LEV1": {
         "friendlyName": "Lunar Excursion Vehicle (LEV1)",
         "centerOrAgency": "JAXA",
         "mim": "K. Yetter",
@@ -629,8 +587,7 @@
         "scheduler": "R. Cors",
         "reference": ""
     },
-    {
-        "abbrev": "LUPX",
+    "LUPX": {
         "friendlyName": "Lunar Polar Exploration Mission (LUPEX)",
         "centerOrAgency": "JAXA",
         "mim": "K. Yetter",
@@ -644,8 +601,7 @@
         "scheduler": "",
         "reference": ""
     },
-    {
-        "abbrev": "LRO",
+    "LRO": {
         "friendlyName": "Lunar Reconnaisance Orbiter (LRO)",
         "centerOrAgency": "GSFC",
         "mim": "K. Buckmaster",
@@ -659,8 +615,7 @@
         "scheduler": "",
         "reference": ""
     },
-    {
-        "abbrev": "LTV",
+    "LTV": {
         "friendlyName": "Lunar Terrain Vehicles (LTV)",
         "centerOrAgency": "CLPS",
         "mim": "S. Asmar",
@@ -674,8 +629,7 @@
         "scheduler": "",
         "reference": ""
     },
-    {
-        "abbrev": "MMS1",
+    "MMS1": {
         "friendlyName": "Magnetospheric MultiScale (MMS 1)",
         "centerOrAgency": "GSFC",
         "mim": "K. Buckmaster",
@@ -689,8 +643,7 @@
         "scheduler": "",
         "reference": "MMS"
     },
-    {
-        "abbrev": "MMS2",
+    "MMS2": {
         "friendlyName": "Magnetospheric MultiScale (MMS 2)",
         "centerOrAgency": "GSFC",
         "mim": "K. Buckmaster",
@@ -704,8 +657,7 @@
         "scheduler": "",
         "reference": "MMS"
     },
-    {
-        "abbrev": "MMS3",
+    "MMS3": {
         "friendlyName": "Magnetospheric MultiScale (MMS 3)",
         "centerOrAgency": "GSFC",
         "mim": "K. Buckmaster",
@@ -719,8 +671,7 @@
         "scheduler": "",
         "reference": "MMS"
     },
-    {
-        "abbrev": "MMS4",
+    "MMS4": {
         "friendlyName": "Magnetospheric MultiScale (MMS 4)",
         "centerOrAgency": "GSFC",
         "mim": "K. Buckmaster",
@@ -734,8 +685,7 @@
         "scheduler": "",
         "reference": "MMS"
     },
-    {
-        "abbrev": "M01O",
+    "M01O": {
         "friendlyName": "Mars '01 Odyssey",
         "centerOrAgency": "JPL",
         "mim": "A. Allbaugh",
@@ -749,8 +699,7 @@
         "scheduler": "E. Gonzalez",
         "reference": ""
     },
-    {
-        "abbrev": "M20",
+    "M20": {
         "friendlyName": "Mars 2020",
         "centerOrAgency": "JPL",
         "mim": "A. Allbaugh",
@@ -764,8 +713,7 @@
         "scheduler": "J. Moran",
         "reference": ""
     },
-    {
-        "abbrev": "MVN",
+    "MVN": {
         "friendlyName": "Mars Atmosphere and Volatile EvolutioN (MAVEN)",
         "centerOrAgency": "GSFC",
         "mim": "S. Waldherr",
@@ -779,8 +727,7 @@
         "scheduler": "D. Watson",
         "reference": ""
     },
-    {
-        "abbrev": "MEX",
+    "MEX": {
         "friendlyName": "Mars Express Orbiter (MEX)",
         "centerOrAgency": "ESA",
         "mim": "K. Buckmaster",
@@ -794,8 +741,7 @@
         "scheduler": "F. Sherrick",
         "reference": ""
     },
-    {
-        "abbrev": "MRO",
+    "MRO": {
         "friendlyName": "Mars Reconnaissance Orbiter (MRO)",
         "centerOrAgency": "JPL",
         "mim": "S. Waldherr",
@@ -809,8 +755,7 @@
         "scheduler": "J. Moran",
         "reference": ""
     },
-    {
-        "abbrev": "MSL",
+    "MSL": {
         "friendlyName": "Mars Science Laboratory (MSL Curiosity)",
         "centerOrAgency": "JPL",
         "mim": "A. Allbaugh",
@@ -824,8 +769,7 @@
         "scheduler": "A. Quinain",
         "reference": ""
     },
-    {
-        "abbrev": "MMX",
+    "MMX": {
         "friendlyName": "Martian Moons eXploration (MMX)",
         "centerOrAgency": "JAXA",
         "mim": "K. Yetter",
@@ -839,8 +783,7 @@
         "scheduler": "",
         "reference": ""
     },
-    {
-        "abbrev": "MAX",
+    "MAX": {
         "friendlyName": "Multi Asteroid Explorer (MAX)",
         "centerOrAgency": "UAE",
         "mim": "S. Zadourian",
@@ -854,8 +797,7 @@
         "scheduler": "",
         "reference": ""
     },
-    {
-        "abbrev": "NEOS",
+    "NEOS": {
         "friendlyName": "Near Earth Object Surveyor",
         "centerOrAgency": "JPL",
         "mim": "A. Allbaugh",
@@ -869,8 +811,7 @@
         "scheduler": "",
         "reference": ""
     },
-    {
-        "abbrev": "NHPC",
+    "NHPC": {
         "friendlyName": "New Horizon Pluto-Charon (NHPC)",
         "centerOrAgency": "APL",
         "mim": "K. Harmon",
@@ -884,8 +825,7 @@
         "scheduler": "J. Ludwig",
         "reference": ""
     },
-    {
-        "abbrev": "ORX",
+    "ORX": {
         "friendlyName": "Origins, Spectral Interpretation, Resource Identification, Security, Regolith Explorer (OSIRIS-APEX-ORX)",
         "centerOrAgency": "GSFC",
         "mim": "K. Buckmaster",
@@ -899,8 +839,7 @@
         "scheduler": "J. Ludwig",
         "reference": ""
     },
-    {
-        "abbrev": "SPP",
+    "SPP": {
         "friendlyName": "Parker Solar Probe (PSP)(SPP)",
         "centerOrAgency": "APL",
         "mim": "K. Harmon",
@@ -914,8 +853,7 @@
         "scheduler": "",
         "reference": "SPP/PSP"
     },
-    {
-        "abbrev": "PSYC",
+    "PSYC": {
         "friendlyName": "Psyche (PSYC)",
         "centerOrAgency": "JPL",
         "mim": "S. Waldherr",
@@ -929,8 +867,7 @@
         "scheduler": "M. Bugayong",
         "reference": ""
     },
-    {
-        "abbrev": "RLVM",
+    "RLVM": {
         "friendlyName": "Rocket Lab Venus Mission",
         "centerOrAgency": "Rocket Lab",
         "mim": "A. Allbaugh",
@@ -944,8 +881,7 @@
         "scheduler": "",
         "reference": ""
     },
-    {
-        "abbrev": "RST",
+    "RST": {
         "friendlyName": "Roman Space Telscope (RST)",
         "centerOrAgency": "GSFC",
         "mim": "S. Waldherr",
@@ -959,8 +895,7 @@
         "scheduler": "",
         "reference": ""
     },
-    {
-        "abbrev": "RFM",
+    "RFM": {
         "friendlyName": "Rosalind Franklin",
         "centerOrAgency": "ESA",
         "mim": "K. Buckmaster",
@@ -974,8 +909,7 @@
         "scheduler": "",
         "reference": "EXMC"
     },
-    {
-        "abbrev": "SRL",
+    "SRL": {
         "friendlyName": "Sample Return Lander (SRL)",
         "centerOrAgency": "JPL",
         "mim": "S. Kwan",
@@ -989,8 +923,7 @@
         "scheduler": "",
         "reference": ""
     },
-    {
-        "abbrev": "SMAP",
+    "SMAP": {
         "friendlyName": "Soil Moisture Active/Passive (SMAP)",
         "centerOrAgency": "JPL",
         "mim": "N/A",
@@ -1004,8 +937,7 @@
         "scheduler": "",
         "reference": ""
     },
-    {
-        "abbrev": "SOHO",
+    "SOHO": {
         "friendlyName": "Solar and Heliospheric Observatory (SOHO)",
         "centerOrAgency": "GSFC",
         "mim": "S. Kwan",
@@ -1019,8 +951,7 @@
         "scheduler": "",
         "reference": ""
     },
-    {
-        "abbrev": "STA",
+    "STA": {
         "friendlyName": "Solar TErrestrial RElations Observatory Ahead (STEREO-A;) (STA)",
         "centerOrAgency": "APL",
         "mim": "K. Harmon",
@@ -1034,8 +965,7 @@
         "scheduler": "",
         "reference": ""
     },
-    {
-        "abbrev": "SRBB",
+    "SRBB": {
         "friendlyName": "Sun Radio Interferometer Space Experiment (SunRISE) Bebop",
         "centerOrAgency": "JPL",
         "mim": "S. Waldherr",
@@ -1049,8 +979,7 @@
         "scheduler": "A. Spanier",
         "reference": "SunRise"
     },
-    {
-        "abbrev": "SRED",
+    "SRED": {
         "friendlyName": "Sun Radio Interferometer Space Experiment (SunRISE) Edward",
         "centerOrAgency": "JPL",
         "mim": "S. Waldherr",
@@ -1064,8 +993,7 @@
         "scheduler": "A. Spanier",
         "reference": "SunRise"
     },
-    {
-        "abbrev": "SREI",
+    "SREI": {
         "friendlyName": "Sun Radio Interferometer Space Experiment (SunRISE) Ein",
         "centerOrAgency": "JPL",
         "mim": "S. Waldherr",
@@ -1079,8 +1007,7 @@
         "scheduler": "A. Spanier",
         "reference": "SunRise"
     },
-    {
-        "abbrev": "SRFY",
+    "SRFY": {
         "friendlyName": "Sun Radio Interferometer Space Experiment (SunRISE) Faye",
         "centerOrAgency": "JPL",
         "mim": "S. Waldherr",
@@ -1094,8 +1021,7 @@
         "scheduler": "A. Spanier",
         "reference": "SunRise"
     },
-    {
-        "abbrev": "SRJT",
+    "SRJT": {
         "friendlyName": "Sun Radio Interferometer Space Experiment (SunRISE) Jet",
         "centerOrAgency": "JPL",
         "mim": "S. Waldherr",
@@ -1109,8 +1035,7 @@
         "scheduler": "A. Spanier",
         "reference": "SunRise"
     },
-    {
-        "abbrev": "SRSP",
+    "SRSP": {
         "friendlyName": "Sun Radio Interferometer Space Experiment (SunRISE) Spike",
         "centerOrAgency": "JPL",
         "mim": "S. Waldherr",
@@ -1124,8 +1049,7 @@
         "scheduler": "A. Spanier",
         "reference": "SunRise"
     },
-    {
-        "abbrev": "TESS",
+    "TESS": {
         "friendlyName": "Transiting Exoplanet Survey Satellite (TESS)",
         "centerOrAgency": "GSFC",
         "mim": "C. Miyamoto",
@@ -1139,8 +1063,7 @@
         "scheduler": "",
         "reference": ""
     },
-    {
-        "abbrev": "VERITAS",
+    "VERITAS": {
         "friendlyName": "VERITAS",
         "centerOrAgency": "JPL",
         "mim": "S. Asmar",
@@ -1154,8 +1077,7 @@
         "scheduler": "",
         "reference": ""
     },
-    {
-        "abbrev": "VGR1",
+    "VGR1": {
         "friendlyName": "Voyager 1",
         "centerOrAgency": "JPL",
         "mim": "S. Zadourian",
@@ -1169,8 +1091,7 @@
         "scheduler": "J. Saucedo",
         "reference": ""
     },
-    {
-        "abbrev": "VGR2",
+    "VGR2": {
         "friendlyName": "Voyager 2",
         "centerOrAgency": "JPL",
         "mim": "S. Zadourian",
@@ -1184,8 +1105,7 @@
         "scheduler": "J. Saucedo",
         "reference": ""
     },
-    {
-        "abbrev": "WIND",
+    "WIND": {
         "friendlyName": "Wind",
         "centerOrAgency": "GSFC",
         "mim": "S. Kwan",
@@ -1199,8 +1119,7 @@
         "scheduler": "",
         "reference": ""
     },
-    {
-        "abbrev": "XMM",
+    "XMM": {
         "friendlyName": "X-ray Multi-Mirror Mission (XMM)",
         "centerOrAgency": "ESA",
         "mim": "K. Buckmaster",
@@ -1214,8 +1133,7 @@
         "scheduler": "",
         "reference": ""
     },
-    {
-        "abbrev": "DSSR",
+    "DSSR": {
         "friendlyName": "DSN Solar System Radar (DSSR)",
         "centerOrAgency": "JPL",
         "mim": "S. Waldherr",
@@ -1229,8 +1147,7 @@
         "scheduler": "",
         "reference": ""
     },
-    {
-        "abbrev": "EGS",
+    "EGS": {
         "friendlyName": "European and Global VLBI Systems (EGS)",
         "centerOrAgency": "JPL",
         "mim": "S. Waldherr",
@@ -1244,8 +1161,7 @@
         "scheduler": "",
         "reference": ""
     },
-    {
-        "abbrev": "HCRA",
+    "HCRA": {
         "friendlyName": "Host Country Radio Astronomy (HCRA)",
         "centerOrAgency": "JPL",
         "mim": "S. Waldherr",
@@ -1259,8 +1175,7 @@
         "scheduler": "",
         "reference": ""
     },
-    {
-        "abbrev": "GBRA",
+    "GBRA": {
         "friendlyName": "Ground Based Radio Astronomy (GBRA)",
         "centerOrAgency": "JPL",
         "mim": "S. Waldherr",
@@ -1274,8 +1189,7 @@
         "scheduler": "",
         "reference": ""
     },
-    {
-        "abbrev": "GSSR",
+    "GSSR": {
         "friendlyName": "GSSR",
         "centerOrAgency": "JPL",
         "mim": "S. Waldherr",
@@ -1289,8 +1203,7 @@
         "scheduler": "D. Mueller-Leclerc",
         "reference": ""
     },
-    {
-        "abbrev": "RFC",
+    "RFC": {
         "friendlyName": "Reference Frame Calib. RFC",
         "centerOrAgency": "JPL",
         "mim": "S. Waldherr",
@@ -1304,8 +1217,7 @@
         "scheduler": "",
         "reference": ""
     },
-    {
-        "abbrev": "SGP",
+    "SGP": {
         "friendlyName": "Space Geodesy Program SGP",
         "centerOrAgency": "GSFC",
         "mim": "S. Waldherr",
@@ -1319,8 +1231,7 @@
         "scheduler": "",
         "reference": ""
     },
-    {
-        "abbrev": "TDR6",
+    "TDR6": {
         "friendlyName": "TDRS 6",
         "centerOrAgency": "GSFC",
         "mim": "S. Waldherr",
@@ -1334,8 +1245,7 @@
         "scheduler": "",
         "reference": "TDRS"
     },
-    {
-        "abbrev": "TDR7",
+    "TDR7": {
         "friendlyName": "TDRS 7",
         "centerOrAgency": "GSFC",
         "mim": "S. Waldherr",
@@ -1349,8 +1259,7 @@
         "scheduler": "",
         "reference": "TDRS"
     },
-    {
-        "abbrev": "TDR8",
+    "TDR8": {
         "friendlyName": "TDRS 8",
         "centerOrAgency": "GSFC",
         "mim": "S. Waldherr",
@@ -1364,8 +1273,7 @@
         "scheduler": "",
         "reference": "TDRS"
     },
-    {
-        "abbrev": "TDR9",
+    "TDR9": {
         "friendlyName": "TDRS 9",
         "centerOrAgency": "GSFC",
         "mim": "S. Waldherr",
@@ -1379,8 +1287,7 @@
         "scheduler": "",
         "reference": "TDRS"
     },
-    {
-        "abbrev": "TD10",
+    "TD10": {
         "friendlyName": "TDRS 10",
         "centerOrAgency": "GSFC",
         "mim": "S. Waldherr",
@@ -1394,8 +1301,7 @@
         "scheduler": "",
         "reference": "TDRS"
     },
-    {
-        "abbrev": "TD11",
+    "TD11": {
         "friendlyName": "TDRS 11",
         "centerOrAgency": "GSFC",
         "mim": "S. Waldherr",
@@ -1409,8 +1315,7 @@
         "scheduler": "",
         "reference": "TDRS"
     },
-    {
-        "abbrev": "TD12",
+    "TD12": {
         "friendlyName": "TDRS 12",
         "centerOrAgency": "GSFC",
         "mim": "S. Waldherr",
@@ -1424,8 +1329,7 @@
         "scheduler": "",
         "reference": "TDRS"
     },
-    {
-        "abbrev": "TD13",
+    "TD13": {
         "friendlyName": "TDRS 13",
         "centerOrAgency": "GSFC",
         "mim": "S. Waldherr",
@@ -1439,8 +1343,7 @@
         "scheduler": "",
         "reference": "TDRS"
     },
-    {
-        "abbrev": "INTG",
+    "INTG": {
         "friendlyName": "International Gamma-Ray Astrophysics Laboratory (INTEGRAL)",
         "centerOrAgency": "ESA",
         "mim": "K. Buckmaster",
@@ -1454,8 +1357,7 @@
         "scheduler": "",
         "reference": ""
     },
-    {
-        "abbrev": "JUICE",
+    "JUICE": {
         "friendlyName": "JUICE",
         "centerOrAgency": "ESA",
         "mim": "K. Buckmaster",
@@ -1469,8 +1371,7 @@
         "scheduler": "",
         "reference": ""
     },
-    {
-        "abbrev": "SOLO",
+    "SOLO": {
         "friendlyName": "Solar Orbiter",
         "centerOrAgency": "ESA",
         "mim": "K. Buckmaster",
@@ -1484,8 +1385,7 @@
         "scheduler": "",
         "reference": ""
     },
-    {
-        "abbrev": "MOM",
+    "MOM": {
         "friendlyName": "Mars Orbiter Mission (MOM) [inactive]",
         "centerOrAgency": "ISRO",
         "mim": "S. Kwan",
@@ -1499,8 +1399,7 @@
         "scheduler": "",
         "reference": ""
     },
-    {
-        "abbrev": "SOLAR",
+    "SOLAR": {
         "friendlyName": "Space Weather Observations at L1 to Advance Readiness (SOLAR)",
         "centerOrAgency": "GSFC-NOA",
         "mim": "T. Rosette",
@@ -1514,8 +1413,7 @@
         "scheduler": "",
         "reference": ""
     },
-    {
-        "abbrev": "ORACLE-P",
+    "ORACLE-P": {
         "friendlyName": "Oracle P",
         "centerOrAgency": "AFRL",
         "mim": "S. Waldherr",
@@ -1529,8 +1427,7 @@
         "scheduler": "",
         "reference": "ORACLE-P"
     },
-    {
-        "abbrev": "VPR",
+    "VPR": {
         "friendlyName": "VIPER/Lunar Volatiles Science(LVS)",
         "centerOrAgency": "ARC",
         "mim": "T.J. Hoffman",
@@ -1544,4 +1441,4 @@
         "scheduler": "",
         "reference": ""
     }
-]
+}
