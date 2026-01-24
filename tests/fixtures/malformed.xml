@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<dsn>
+    <timestamp>1706140800000</timestamp>
+    <dish name="DSS-14">
+        <downSignal spacecraft="VGR1" signalType="data" dataRate="not_a_number"/>
+    </dish>
+    <!-- Missing closing tag intentionally -->

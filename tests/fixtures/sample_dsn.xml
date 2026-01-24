@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<dsn>
+    <timestamp>1706140800000</timestamp>
+    <station friendlyName="Goldstone"/>
+    <dish name="DSS-14">
+        <downSignal spacecraft="VGR1" signalType="data" dataRate="160.0"/>
+        <downSignal spacecraft="VGR1" signalType="carrier" dataRate="0"/>
+        <upSignal spacecraft="VGR1" signalType="data" dataRate="16.0"/>
+    </dish>
+    <dish name="DSS-24">
+        <downSignal spacecraft="JWST" signalType="data" dataRate="28000000.0"/>
+        <target name="JWST"/>
+    </dish>
+    <station friendlyName="Canberra"/>
+    <dish name="DSS-43">
+        <downSignal spacecraft="VGR2" signalType="data" dataRate="160.0"/>
+    </dish>
+</dsn>

@@ -1,6 +1,6 @@
 ---
 type: task
-status: backlog
+status: done
 priority: 2
 created: 2026-01-24
 tags: [testing, python]

@@ -15,7 +15,7 @@ import sqlite3
 import sys
 import time
 import urllib.request
-import xml.etree.ElementTree as ET
+import defusedxml.ElementTree as ET
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
@@ -287,6 +287,34 @@ class TimeSeriesObservation:
     rate: float
 
 
+def extract_data_signals(dish_element, direction: str):
+    """
+    Extract valid data signals from a dish element.
+
+    Yields (spacecraft, rate) tuples for signals where:
+    - spacecraft ID is present
+    - dataRate is present and > 0
+    - signalType is "data"
+
+    Args:
+        dish_element: XML element representing a dish
+        direction: "down" for downSignal, "up" for upSignal
+    """
+    tag = "downSignal" if direction == "down" else "upSignal"
+    for signal in dish_element.findall(tag):
+        spacecraft = signal.get("spacecraft")
+        data_rate = signal.get("dataRate")
+        signal_type = signal.get("signalType", "")
+
+        if spacecraft and data_rate and signal_type == "data":
+            try:
+                rate = float(data_rate)
+                if rate > 0:
+                    yield spacecraft, rate
+            except ValueError:
+                continue
+
+
 def parse_xml_timeseries(content: bytes) -> list[TimeSeriesObservation]:
     """Parse DSN XML and return timestamped observations."""
     observations = []
@@ -308,43 +336,23 @@ def parse_xml_timeseries(content: bytes) -> list[TimeSeriesObservation]:
         if child.tag != "dish":
             continue
 
-        for signal in child.findall("downSignal"):
-            spacecraft = signal.get("spacecraft")
-            data_rate = signal.get("dataRate")
-            signal_type = signal.get("signalType", "")
+        for spacecraft, rate in extract_data_signals(child, "down"):
+            observations.append(TimeSeriesObservation(
+                timestamp=dt,
+                spacecraft=spacecraft,
+                direction="down",
+                signal_type="data",
+                rate=rate
+            ))
 
-            if spacecraft and data_rate and signal_type == "data":
-                try:
-                    rate = float(data_rate)
-                    if rate > 0:
-                        observations.append(TimeSeriesObservation(
-                            timestamp=dt,
-                            spacecraft=spacecraft,
-                            direction="down",
-                            signal_type=signal_type,
-                            rate=rate
-                        ))
-                except ValueError:
-                    pass
-
-        for signal in child.findall("upSignal"):
-            spacecraft = signal.get("spacecraft")
-            data_rate = signal.get("dataRate")
-            signal_type = signal.get("signalType", "")
-
-            if spacecraft and data_rate and signal_type == "data":
-                try:
-                    rate = float(data_rate)
-                    if rate > 0:
-                        observations.append(TimeSeriesObservation(
-                            timestamp=dt,
-                            spacecraft=spacecraft,
-                            direction="up",
-                            signal_type=signal_type,
-                            rate=rate
-                        ))
-                except ValueError:
-                    pass
+        for spacecraft, rate in extract_data_signals(child, "up"):
+            observations.append(TimeSeriesObservation(
+                timestamp=dt,
+                spacecraft=spacecraft,
+                direction="up",
+                signal_type="data",
+                rate=rate
+            ))
 
     return observations
 
@@ -364,45 +372,40 @@ def parse_xml_content(content: bytes, debug: bool = False) -> SpacecraftRates:
         if child.tag != "dish":
             continue
 
-        # Process downlink signals
-        for signal in child.findall("downSignal"):
-            spacecraft = signal.get("spacecraft")
-            data_rate = signal.get("dataRate")
-            signal_type = signal.get("signalType")
-
-            if debug:
+        if debug:
+            # Debug mode: verbose logging of all signals
+            for signal in child.findall("downSignal"):
+                spacecraft = signal.get("spacecraft")
+                data_rate = signal.get("dataRate")
+                signal_type = signal.get("signalType")
                 print(f"  [DEBUG] down: sc={spacecraft}, rate={data_rate}, type={signal_type}")
-
-            # Only collect data signals with non-zero rates
-            if spacecraft and data_rate and signal_type == "data":
-                try:
-                    rate = float(data_rate)
-                    if rate > 0:
-                        rates.add_rate(spacecraft, rate, "down")
-                        if debug:
+                if spacecraft and data_rate and signal_type == "data":
+                    try:
+                        rate = float(data_rate)
+                        if rate > 0:
+                            rates.add_rate(spacecraft, rate, "down")
                             print(f"  [DEBUG] -> COLLECTED down {spacecraft} {rate}")
-                except ValueError:
-                    pass
-
-        # Process uplink signals
-        for signal in child.findall("upSignal"):
-            spacecraft = signal.get("spacecraft")
-            data_rate = signal.get("dataRate")
-            signal_type = signal.get("signalType")
-
-            if debug:
+                    except ValueError:
+                        pass
+            for signal in child.findall("upSignal"):
+                spacecraft = signal.get("spacecraft")
+                data_rate = signal.get("dataRate")
+                signal_type = signal.get("signalType")
                 print(f"  [DEBUG] up: sc={spacecraft}, rate={data_rate}, type={signal_type}")
-
-            # Only collect data signals with non-zero rates
-            if spacecraft and data_rate and signal_type == "data":
-                try:
-                    rate = float(data_rate)
-                    if rate > 0:
-                        rates.add_rate(spacecraft, rate, "up")
-                        if debug:
+                if spacecraft and data_rate and signal_type == "data":
+                    try:
+                        rate = float(data_rate)
+                        if rate > 0:
+                            rates.add_rate(spacecraft, rate, "up")
                             print(f"  [DEBUG] -> COLLECTED up {spacecraft} {rate}")
-                except ValueError:
-                    pass
+                    except ValueError:
+                        pass
+        else:
+            # Normal mode: use shared helper
+            for spacecraft, rate in extract_data_signals(child, "down"):
+                rates.add_rate(spacecraft, rate, "down")
+            for spacecraft, rate in extract_data_signals(child, "up"):
+                rates.add_rate(spacecraft, rate, "up")
 
     return rates
 
@@ -879,39 +882,6 @@ def display_dsn_data(
 
 
 # =============================================================================
-# Archive Processing
-# =============================================================================
-
-def process_archive(archive_dir: str, limit: Optional[int] = None) -> SpacecraftRates:
-    """Process all XML files in the archive directory."""
-    xml_files = sorted(glob.glob(os.path.join(archive_dir, "*.xml")))
-    total_files = len(xml_files)
-
-    if total_files == 0:
-        print(f"No XML files found in {archive_dir}")
-        return SpacecraftRates()
-
-    if limit:
-        xml_files = xml_files[:limit]
-        print(f"Processing {limit} of {total_files} XML files...")
-    else:
-        print(f"Processing {total_files} XML files...")
-
-    all_rates = SpacecraftRates()
-
-    for i, filepath in enumerate(xml_files, 1):
-        file_rates = parse_xml_file(filepath)
-        all_rates.merge(file_rates)
-
-        if i % 1000 == 0 or i == len(xml_files):
-            up_count = sum(len(v) for v in all_rates.up_rates.values())
-            down_count = sum(len(v) for v in all_rates.down_rates.values())
-            print(f"  [{i}/{len(xml_files)}] {len(all_rates.up_rates)} spacecraft, "
-                  f"{up_count} up rates, {down_count} down rates")
-
-    return all_rates
-
-
 # =============================================================================
 # Live Collection
 # =============================================================================
@@ -1267,7 +1237,7 @@ def cmd_export_csv(args) -> None:
     print("\nDone!")
 
 
-def cmd_archive(args, spacecraft_names: dict[str, str]) -> None:
+def cmd_archive(args) -> None:
     """Handle the 'archive' subcommand - process existing XML files into DB."""
     print("=" * 60)
     print("DSN Rate Collector - Archive Import")
@@ -1444,11 +1414,6 @@ Examples:
         type=int,
         help="Limit number of files to process"
     )
-    archive_parser.add_argument(
-        "--spacecraft-names",
-        default=DEFAULT_SPACECRAFT_NAMES,
-        help=f"Spacecraft names JSON file (default: {DEFAULT_SPACECRAFT_NAMES})"
-    )
 
     args = parser.parse_args()
 
@@ -1461,8 +1426,7 @@ Examples:
     elif args.command == "export-csv":
         cmd_export_csv(args)
     elif args.command == "archive":
-        spacecraft_names = load_spacecraft_names(args.spacecraft_names)
-        cmd_archive(args, spacecraft_names)
+        cmd_archive(args)
 
 
 if __name__ == "__main__":
