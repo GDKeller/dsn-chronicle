@@ -9,13 +9,13 @@ tags: [refactor, python]
 
 ## Description
 
-The same signal extraction pattern is repeated 8+ times across multiple functions in `collect_rates.py`:
-- `parse_xml_timeseries()` (lines 311-347)
-- `parse_xml_content()` (lines 367-405)
-- `format_dish_block()` (lines 513-580)
-- `display_dsn_data()` (lines 793-861)
+The same signal extraction pattern is repeated across multiple functions in `collect_rates.py`:
+- `parse_xml_timeseries()` (line 290)
+- `parse_xml_content()` (line 352)
+- `format_dish_block()` (line 425)
+- `display_dsn_data()` (line 689)
 
-This results in ~120 lines of nearly identical code that should be consolidated.
+This results in duplicated code that should be consolidated into a shared helper.
 
 ## Acceptance Criteria
 

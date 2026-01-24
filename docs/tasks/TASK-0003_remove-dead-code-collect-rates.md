@@ -11,7 +11,7 @@ tags: [cleanup, python]
 
 The code review identified unused code that should be removed:
 
-1. **Unused function:** `process_archive()` (lines 885-912) is defined but never called. The `cmd_archive()` function (line 1270) performs its own processing loop.
+1. **Unused function:** `process_archive()` (line 885) is defined but never called. The `cmd_archive()` function performs its own processing loop.
 
 2. **Unused parameter:** `spacecraft_names` parameter in `cmd_archive()` (line 1270) is never used inside the function.
 

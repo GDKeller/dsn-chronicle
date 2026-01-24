@@ -34,18 +34,17 @@ The `collect_rates.py` script lacks unit tests. Core functions should have test 
 ## Test File Structure
 
 ```
-scripts/
-├── tests/
-│   ├── __init__.py
-│   ├── test_models.py           # SpacecraftRates tests
-│   ├── test_parser.py           # XML parsing tests
-│   ├── test_database.py         # SQLite operation tests
-│   ├── test_format.py           # format_rate() tests
-│   ├── fixtures/
-│   │   ├── sample_dsn.xml       # Valid XML sample
-│   │   ├── malformed.xml        # Invalid XML for error testing
-│   │   └── empty.xml            # Edge case
-│   └── conftest.py              # pytest fixtures
+tests/
+├── __init__.py
+├── test_collect_rates.py        # Main test file
+├── test_models.py               # SpacecraftRates tests
+├── test_parser.py               # XML parsing tests
+├── test_format.py               # format_rate() tests
+├── fixtures/
+│   ├── sample_dsn.xml           # Valid XML sample
+│   ├── malformed.xml            # Invalid XML for error testing
+│   └── empty.xml                # Edge case
+└── conftest.py                  # pytest fixtures
 ```
 
 ## Source
