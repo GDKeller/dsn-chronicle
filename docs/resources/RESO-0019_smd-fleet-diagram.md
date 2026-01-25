@@ -2,6 +2,7 @@
 type: resource
 status: inbox
 url: https://assets.science.nasa.gov/content/dam/science/cds/creative/smd-fleet/SMD_FLEET_OPERATING_CROSS-DIRECTORATE_DEC_2025_PRINT.jpg
+asset: assets/SMD_FLEET_OPERATING_CROSS-DIRECTORATE_DEC_2025_PRINT.jpg
 source_type: docs
 tags: [nasa, smd, fleet, visualization, spacecraft, spaceboard, reference]
 created: 2026-01-25
@@ -12,6 +13,10 @@ processed:
 
 NASA Science Mission Directorate fleet visualization showing all operating spacecraft across directorates.
 
+## Asset
+
+Local copy: [SMD_FLEET_OPERATING_CROSS-DIRECTORATE_DEC_2025_PRINT.jpg](assets/SMD_FLEET_OPERATING_CROSS-DIRECTORATE_DEC_2025_PRINT.jpg) (6.2 MB)
+
 ## Value
 
 - Visual reference of active NASA science missions
@@ -21,4 +26,4 @@ NASA Science Mission Directorate fleet visualization showing all operating space
 
 ## Notes
 
-Print-quality image asset. May be updated periodically - check for newer versions.
+Print-quality image asset. May be updated periodically - check source URL for newer versions.
