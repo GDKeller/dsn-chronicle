@@ -1,6 +1,6 @@
 ---
 type: resource
-reso_type: asset
+subtype: asset
 status: processed
 url: file://DSNMissionContactList_2026-January.pdf
 assets:

@@ -1,6 +1,6 @@
 ---
 type: resource
-reso_type: link
+subtype: link
 status: inbox
 url: https://ssd-api.jpl.nasa.gov/doc/mdesign.html
 source_type: api

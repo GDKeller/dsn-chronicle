@@ -1,6 +1,6 @@
 ---
 type: resource
-reso_type: link
+subtype: link
 status: inbox
 url: https://ladsweb.modaps.eosdis.nasa.gov/tools-and-services/#api-v2
 source_type: api

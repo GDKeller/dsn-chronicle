@@ -1,6 +1,6 @@
 ---
 type: resource
-reso_type: link
+subtype: link
 status: inbox
 url: https://api.nasa.gov/
 source_type: api

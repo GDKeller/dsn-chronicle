@@ -1,6 +1,6 @@
 ---
 type: resource
-reso_type: asset
+subtype: asset
 status: inbox
 url: https://assets.science.nasa.gov/content/dam/science/cds/creative/smd-fleet/SMD_FLEET_OPERATING_CROSS-DIRECTORATE_DEC_2025_PRINT.jpg
 assets:

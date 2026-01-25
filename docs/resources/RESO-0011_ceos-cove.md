@@ -1,6 +1,6 @@
 ---
 type: resource
-reso_type: link
+subtype: link
 status: inbox
 url: https://www.ceos-cove.org/en/
 source_type: tool

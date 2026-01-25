@@ -1,6 +1,6 @@
 ---
 type: resource
-reso_type: asset
+subtype: asset
 status: processed
 url: file://DSN_Current_Mission_Set_7-2020.pdf
 assets:

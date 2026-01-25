@@ -33,7 +33,7 @@ docs/resources/
 
 ```yaml
 type: resource
-reso_type: content | link | asset    # Primary subtype (required)
+subtype: content | link | asset    # Primary subtype (required)
 status: inbox | processing | processed
 url: https://example.com/source      # Primary source URL
 assets:                              # Optional array of local assets
@@ -45,7 +45,7 @@ assets:                              # Optional array of local assets
 
 **Asset RESO** (PDF document):
 ```yaml
-reso_type: asset
+subtype: asset
 url: https://example.com/document.pdf
 assets:
   - assets/document.pdf
@@ -53,7 +53,7 @@ assets:
 
 **Content RESO** (article with images):
 ```yaml
-reso_type: content
+subtype: content
 url: https://example.com/article
 assets:
   - assets/article-diagram.png
@@ -62,7 +62,7 @@ assets:
 
 **Link RESO** (API with landing page screenshot):
 ```yaml
-reso_type: link
+subtype: link
 url: https://api.example.com/
 assets:
   - assets/api-landing-screenshot.png
@@ -83,7 +83,7 @@ For content-type RESOs (articles), the markdown body should contain:
 
 ## Decisions
 
-- ✅ Add `reso_type: content | link | asset` to frontmatter (required)
+- ✅ Add `subtype: content | link | asset` to frontmatter (required)
 - ✅ Use `assets:` array for multiple files per RESO
 
 ## To Be Decided

@@ -1,6 +1,6 @@
 ---
 type: resource
-reso_type: asset
+subtype: asset
 status: inbox
 url: https://descanso.jpl.nasa.gov/performmetrics/stairstep.pdf
 assets:
