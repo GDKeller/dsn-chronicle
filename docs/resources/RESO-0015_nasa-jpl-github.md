@@ -1,5 +1,6 @@
 ---
 type: resource
+reso_type: link
 status: inbox
 url: https://github.com/nasa-jpl
 source_type: repo

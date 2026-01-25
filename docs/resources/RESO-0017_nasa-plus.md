@@ -1,5 +1,6 @@
 ---
 type: resource
+reso_type: link
 status: inbox
 url: https://plus.nasa.gov/
 source_type: docs

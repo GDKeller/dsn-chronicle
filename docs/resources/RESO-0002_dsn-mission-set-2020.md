@@ -1,7 +1,10 @@
 ---
 type: resource
+reso_type: asset
 status: processed
 url: file://DSN_Current_Mission_Set_7-2020.pdf
+assets:
+  - assets/DSN_Current_Mission_Set_7-2020.pdf
 source_type: docs
 created: 2026-01-21
 processed: 2026-01-21

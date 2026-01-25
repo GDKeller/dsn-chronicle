@@ -1,5 +1,6 @@
 ---
 type: resource
+reso_type: link
 status: inbox
 url: https://descanso.jpl.nasa.gov/monograph/mono.html
 source_type: docs

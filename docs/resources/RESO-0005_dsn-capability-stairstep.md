@@ -1,7 +1,10 @@
 ---
 type: resource
+reso_type: asset
 status: inbox
 url: https://descanso.jpl.nasa.gov/performmetrics/stairstep.pdf
+assets:
+  - assets/stairstep.pdf
 source_type: docs
 tags: [dsn, capability, performance, historical, jpl]
 created: 2026-01-24

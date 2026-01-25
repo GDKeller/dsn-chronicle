@@ -1,5 +1,6 @@
 ---
 type: resource
+reso_type: link
 status: inbox
 url: https://www.nasa.gov/nasa-open-source-development/
 source_type: docs

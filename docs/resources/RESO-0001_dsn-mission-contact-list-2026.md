@@ -1,7 +1,10 @@
 ---
 type: resource
+reso_type: asset
 status: processed
 url: file://DSNMissionContactList_2026-January.pdf
+assets:
+  - assets/DSNMissionContactList_2026-January.pdf
 source_type: docs
 created: 2026-01-21
 processed: 2026-01-21

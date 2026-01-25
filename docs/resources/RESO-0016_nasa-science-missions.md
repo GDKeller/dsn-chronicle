@@ -1,5 +1,6 @@
 ---
 type: resource
+reso_type: link
 status: inbox
 url: https://science.nasa.gov/science-missions/
 source_type: docs
