@@ -1440,5 +1440,19 @@
         "scheduleTeam": "",
         "scheduler": "",
         "reference": ""
+    },
+    "SWFO": {
+        "friendlyName": "Space Weather Follow On-Lagrange 1 (SWFO-L1)",
+        "centerOrAgency": "NOAA",
+        "mim": "",
+        "missionManager": "",
+        "programExec": "",
+        "nope": "",
+        "noa": "",
+        "level": "",
+        "pdse": "",
+        "scheduleTeam": "",
+        "scheduler": "",
+        "reference": "SWFO-L1"
     }
 }

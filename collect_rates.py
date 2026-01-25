@@ -10,6 +10,7 @@ import csv
 import glob
 import json
 import os
+import re
 import signal
 import sqlite3
 import sys
@@ -21,6 +22,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from random import randint
 from typing import Optional
+
+import wcwidth
 
 
 # =============================================================================
@@ -84,6 +87,8 @@ AGENCY_FLAGS = {
     "ISRO": "🇮🇳",
     "KARI": "🇰🇷",
     "UAE": "🇦🇪",
+    # US Government (non-NASA)
+    "NOAA": "🇺🇸",
     # Commercial (US-based)
     "Blue Origin": "🇺🇸",
     "SpaceX": "🇺🇸",
@@ -194,9 +199,9 @@ def load_spacecraft_data(filepath: str) -> dict[str, dict]:
 def get_spacecraft_flag(spacecraft_id: str, spacecraft_data: dict[str, dict]) -> str:
     """Get flag emoji for a spacecraft based on its agency."""
     if spacecraft_id not in spacecraft_data:
-        return ""
+        return "🏳️"  # Placeholder for unknown spacecraft
     agency = spacecraft_data[spacecraft_id].get("centerOrAgency", "")
-    return AGENCY_FLAGS.get(agency, "")
+    return AGENCY_FLAGS.get(agency, "🏳️")  # Placeholder for unmapped agency
 
 
 def format_rate(rate: float) -> str:
@@ -207,6 +212,38 @@ def format_rate(rate: float) -> str:
         return f"{rate / 1_000:.2f} kb/s"
     else:
         return f"{rate:.2f} b/s"
+
+
+# Regex to match ANSI escape sequences
+ANSI_ESCAPE_RE = re.compile(r'\x1b\[[0-9;]*m')
+
+
+def visible_width(text: str) -> int:
+    """Calculate the visible terminal width of a string.
+
+    Accounts for:
+    - ANSI escape codes (zero width)
+    - Wide characters (CJK, emoji) that take 2 columns
+    - Combining characters (zero width)
+    """
+    # Strip ANSI escape codes
+    stripped = ANSI_ESCAPE_RE.sub('', text)
+
+    # Calculate width using wcwidth
+    width = 0
+    for char in stripped:
+        w = wcwidth.wcwidth(char)
+        if w >= 0:  # -1 means non-printable
+            width += w
+    return width
+
+
+def pad_to_width(text: str, target_width: int) -> str:
+    """Pad a string to a target visible width."""
+    current_width = visible_width(text)
+    if current_width < target_width:
+        return text + " " * (target_width - current_width)
+    return text
 
 
 def get_timestamped_filename(base_name: str, extension: str, output_dir: str) -> str:
@@ -735,13 +772,8 @@ def display_dsn_data_horizontal(
         row_parts = []
         for col in station_columns:
             cell = col[i] if i < len(col) else ""
-            # Pad to column width (accounting for color codes)
-            visible_len = len(cell)
-            for code in COLORS.values():
-                visible_len -= cell.count(code) * len(code)
-            padding = col_width - visible_len
-            if padding > 0:
-                cell = cell + " " * padding
+            # Pad to column width (accounting for color codes and emoji width)
+            cell = pad_to_width(cell, col_width)
             row_parts.append(cell)
         print(" | ".join(row_parts))
 
