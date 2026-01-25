@@ -29,13 +29,43 @@ docs/resources/
 └── ...
 ```
 
-## RESO Metadata for Assets
-
-When a RESO has a downloaded asset, add frontmatter:
+## RESO Frontmatter
 
 ```yaml
-url: https://example.com/original-source.pdf   # Original source
-asset: assets/filename.pdf                      # Local path (relative to resources/)
+type: resource
+reso_type: content | link | asset    # Primary subtype (required)
+status: inbox | processing | processed
+url: https://example.com/source      # Primary source URL
+assets:                              # Optional array of local assets
+  - assets/filename.pdf
+  - assets/screenshot.png
+```
+
+### Examples
+
+**Asset RESO** (PDF document):
+```yaml
+reso_type: asset
+url: https://example.com/document.pdf
+assets:
+  - assets/document.pdf
+```
+
+**Content RESO** (article with images):
+```yaml
+reso_type: content
+url: https://example.com/article
+assets:
+  - assets/article-diagram.png
+  - assets/article-photo.jpg
+```
+
+**Link RESO** (API with landing page screenshot):
+```yaml
+reso_type: link
+url: https://api.example.com/
+assets:
+  - assets/api-landing-screenshot.png
 ```
 
 ## Existing PDFs
@@ -51,9 +81,12 @@ For content-type RESOs (articles), the markdown body should contain:
 - Source attribution
 - Date accessed
 
+## Decisions
+
+- ✅ Add `reso_type: content | link | asset` to frontmatter (required)
+- ✅ Use `assets:` array for multiple files per RESO
+
 ## To Be Decided
 
-- Should we add `reso_type: content | link | asset` to frontmatter?
 - Large asset handling (git LFS for files over X MB?)
 - Automated content refresh for articles?
-- Multiple assets per RESO: use `assets:` array instead of singular `asset:`?
