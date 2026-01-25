@@ -1,7 +1,7 @@
 ---
 id: TASK-0006
 title: Fix column alignment when flag emojis are displayed
-status: todo
+status: backlog
 created: 2026-01-24
 ---
 
