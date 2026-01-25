@@ -15,25 +15,26 @@ Make it immediately visible which country/agency operates each spacecraft commun
 
 ## Tasks
 
-- [x] [[TASK-0005]] - Add nation flag emojis to DSN live view *(done)*
-- [ ] [[TASK-0006]] - Fix column alignment when flag emojis are displayed
-- [ ] [[TASK-0007]] - Add placeholder flag for unmapped agencies
+- [x] [[TASK-0005]] - Add nation flag emojis to DSN live view
+- [x] [[TASK-0006]] - Fix column alignment when flag emojis are displayed
+- [x] [[TASK-0007]] - Add placeholder flag for unmapped agencies
 - [ ] [[TASK-0008]] - Support multi-nation collaboration flags
-- [ ] [[TASK-0009]] - Investigate SWFO callsign mapping
+- [x] [[TASK-0009]] - Investigate SWFO callsign mapping
 
 ## Completed Work
 
-- Added `AGENCY_FLAGS` constant mapping 22 agencies to flag emojis
+- Added `AGENCY_FLAGS` constant mapping 23 agencies to flag emojis (including NOAA)
 - Added `load_spacecraft_data()` and `get_spacecraft_flag()` helper functions
 - Updated display chain to pass spacecraft data through
 - Added `--spacecraft-data` CLI argument
-- 9 tests for flag functionality
+- Added 🏳️ placeholder for unknown/unmapped spacecraft
+- Added `visible_width()` and `pad_to_width()` for proper terminal width calculation
+- Added SWFO (Space Weather Follow-On) to spacecraft data
+- 18 tests for flag functionality and width calculation
 
 ## Known Issues
 
-- Column alignment breaks in Terminal.app due to emoji width (TASK-0006)
 - Flag emojis don't render in Tabby terminal (terminal limitation, not fixable)
-- Some spacecraft missing agency data show no flag (TASK-0007, TASK-0009)
 
 ## Branch
 

@@ -1,6 +1,6 @@
 ---
 type: task
-status: backlog
+status: done
 created: 2026-01-24
 tags: [data, spacecraft]
 ---
@@ -16,21 +16,22 @@ The SWFO spacecraft callsign appears in DSN live view but has no flag displayed,
 
 ## Tasks
 
-- [ ] Identify what SWFO is (Space Weather Follow-On?)
-- [ ] Check if SWFO exists in spacecraft data
-- [ ] Determine the operating agency
-- [ ] Add proper mapping if missing
-- [ ] Verify flag displays correctly after fix
+- [x] Identify what SWFO is (Space Weather Follow-On?)
+- [x] Check if SWFO exists in spacecraft data
+- [x] Determine the operating agency
+- [x] Add proper mapping if missing
+- [x] Verify flag displays correctly after fix
 
-## Research
+## Findings
 
-SWFO likely refers to the Space Weather Follow-On mission. Need to confirm:
-- Full mission name
-- Operating agency (likely NASA/NOAA)
-- Launch date and status
-- Correct callsign format
+**SWFO-L1 (Space Weather Follow On-Lagrange 1)** is a NOAA spacecraft launched September 24, 2025 aboard SpaceX Falcon 9. It monitors solar storms at the Sun-Earth L1 Lagrange point.
 
-## Files to Check
+- **Agency**: NOAA (National Oceanic and Atmospheric Administration)
+- **Status**: En route to L1, expected arrival January 2026
+- **Rideshare partners**: NASA IMAP, Carruthers Geocorona Observatory
 
-- Spacecraft data JSON file
-- `AGENCY_FLAGS` constant in `collect_rates.py`
+## Resolution
+
+1. Added SWFO entry to `data/spacecraft.json` with `centerOrAgency: "NOAA"`
+2. Added NOAA to `AGENCY_FLAGS` mapping in `collect_rates.py` (🇺🇸)
+3. Added test for NOAA agency flag

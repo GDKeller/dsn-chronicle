@@ -1,6 +1,6 @@
 ---
 type: task
-status: backlog
+status: done
 created: 2026-01-24
 tags: [ui, emoji, terminal]
 ---
@@ -19,16 +19,16 @@ Flag emojis are typically rendered as double-width characters in terminals that 
 
 ## Acceptance Criteria
 
-- [ ] Columns remain vertically aligned regardless of flag emoji presence
-- [ ] Works correctly in both Terminal.app (emoji-rendering) and Tabby (non-rendering)
-- [ ] No visual regression in either terminal
+- [x] Columns remain vertically aligned regardless of flag emoji presence
+- [x] Works correctly in both Terminal.app (emoji-rendering) and Tabby (non-rendering)
+- [x] No visual regression in either terminal
 
-## Possible Solutions
+## Solution
 
-1. **Use `wcwidth` library** - Calculate actual display width of strings including emoji
-2. **Pad based on display width** - Adjust padding calculations to account for emoji width
-3. **Fixed-width flag field** - Reserve consistent space for flag display area
+Used `wcwidth` library to calculate actual terminal display width:
 
-## Files to Investigate
-
-- `collect_rates.py` - `format_dish_block()` and display functions
+1. Added `visible_width()` function - calculates display width accounting for ANSI codes and emoji
+2. Added `pad_to_width()` function - pads strings to target visible width
+3. Updated `display_dsn_data_horizontal()` to use new width functions
+4. Added `wcwidth>=0.2.0` to requirements.txt
+5. Added 8 tests for width calculation functions

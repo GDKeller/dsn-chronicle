@@ -1,6 +1,6 @@
 ---
 type: task
-status: backlog
+status: done
 created: 2026-01-24
 tags: [ui, emoji]
 ---
@@ -17,10 +17,10 @@ Use 🏳️ (white flag) as a placeholder for spacecraft without a mapped agency
 
 ## Acceptance Criteria
 
-- [ ] Spacecraft without agency data display 🏳️ instead of empty string
-- [ ] Spacecraft with unmapped agencies display 🏳️
-- [ ] Column alignment remains consistent (coordinate with TASK-0006)
-- [ ] Add tests for placeholder behavior
+- [x] Spacecraft without agency data display 🏳️ instead of empty string
+- [x] Spacecraft with unmapped agencies display 🏳️
+- [x] Column alignment remains consistent (coordinate with TASK-0006)
+- [x] Add tests for placeholder behavior
 
 ## Implementation
 
