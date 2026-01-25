@@ -31,6 +31,7 @@ API_URL = "https://eyes.nasa.gov/dsn/data/dsn.xml"
 DEFAULT_ARCHIVE_DIR = "./xml_archive"
 DEFAULT_OUTPUT_DIR = "./data"
 DEFAULT_SPACECRAFT_NAMES = "./data/spacecraftNames.json"
+DEFAULT_SPACECRAFT_DATA = "./data/spacecraft.json"
 DEFAULT_DB_PATH = "./data/dsn_timeseries.db"
 POLL_INTERVAL = 5.0  # seconds between API requests
 
@@ -61,6 +62,35 @@ COLORS = {
     "bright_green": "\033[92m",
     "bright_yellow": "\033[93m",
     "bright_cyan": "\033[96m",
+}
+
+# Agency to flag emoji mapping
+AGENCY_FLAGS = {
+    # NASA centers
+    "JPL": "🇺🇸",
+    "GSFC": "🇺🇸",
+    "ARC": "🇺🇸",
+    "APL": "🇺🇸",
+    "MSFC": "🇺🇸",
+    "JSC": "🇺🇸",
+    "GSFC-NOA": "🇺🇸",
+    "AFRL": "🇺🇸",
+    "MSFC/UC Berkley": "🇺🇸",
+    "UCB": "🇺🇸",
+    "Caltech": "🇺🇸",
+    # International agencies
+    "ESA": "🇪🇺",
+    "JAXA": "🇯🇵",
+    "ISRO": "🇮🇳",
+    "KARI": "🇰🇷",
+    "UAE": "🇦🇪",
+    # Commercial (US-based)
+    "Blue Origin": "🇺🇸",
+    "SpaceX": "🇺🇸",
+    "Rocket Lab": "🇺🇸",
+    "Astrobotic": "🇺🇸",
+    "Commercial": "🇺🇸",
+    "CLPS": "🇺🇸",  # Commercial Lunar Payload Services
 }
 
 
@@ -151,6 +181,22 @@ def load_spacecraft_names(filepath: str) -> dict[str, str]:
         with open(filepath, "r", encoding="utf-8") as f:
             return json.load(f)
     return {}
+
+
+def load_spacecraft_data(filepath: str) -> dict[str, dict]:
+    """Load full spacecraft metadata including agency info."""
+    if os.path.exists(filepath):
+        with open(filepath, "r", encoding="utf-8") as f:
+            return json.load(f)
+    return {}
+
+
+def get_spacecraft_flag(spacecraft_id: str, spacecraft_data: dict[str, dict]) -> str:
+    """Get flag emoji for a spacecraft based on its agency."""
+    if spacecraft_id not in spacecraft_data:
+        return ""
+    agency = spacecraft_data[spacecraft_id].get("centerOrAgency", "")
+    return AGENCY_FLAGS.get(agency, "")
 
 
 def format_rate(rate: float) -> str:
@@ -430,9 +476,12 @@ def format_dish_block(
     spacecraft_names: dict[str, str],
     max_width: int,
     show_all: bool = False,
-    color: bool = False
+    color: bool = False,
+    spacecraft_data: dict[str, dict] = None
 ) -> list[str]:
     """Format a single dish's data as a list of lines."""
+    if spacecraft_data is None:
+        spacecraft_data = {}
     lines = []
     c = COLORS if color else {k: "" for k in COLORS}  # Empty strings if no color
 
@@ -504,11 +553,16 @@ def format_dish_block(
     # Display each spacecraft with its signals
     for spacecraft_id, signals in signals_by_craft.items():
         sc_name = spacecraft_names.get(spacecraft_id, spacecraft_id) if spacecraft_id else "(unknown)"
+        flag = get_spacecraft_flag(spacecraft_id, spacecraft_data) if spacecraft_id else ""
 
         # Truncate long names
         display_name = sc_name
         if len(display_name) > max_width - 4:
             display_name = display_name[:max_width - 7] + "..."
+
+        # Add flag before name if available
+        if flag:
+            display_name = f"{flag} {display_name}"
 
         craft_lines = []
 
@@ -603,9 +657,12 @@ def display_dsn_data_horizontal(
     content: bytes,
     spacecraft_names: dict[str, str],
     show_all: bool = False,
-    color: bool = False
+    color: bool = False,
+    spacecraft_data: dict[str, dict] = None
 ) -> None:
     """Display DSN data with stations side-by-side."""
+    if spacecraft_data is None:
+        spacecraft_data = {}
     c = COLORS if color else {k: "" for k in COLORS}
 
     try:
@@ -660,7 +717,7 @@ def display_dsn_data_horizontal(
     for name in station_names:
         column_lines = []
         for dish in stations[name]:
-            dish_lines = format_dish_block(dish, spacecraft_names, col_width, show_all, color)
+            dish_lines = format_dish_block(dish, spacecraft_names, col_width, show_all, color, spacecraft_data)
             column_lines.extend(dish_lines)
             column_lines.append("")  # Empty line between dishes
         station_columns.append(column_lines)
@@ -694,11 +751,14 @@ def display_dsn_data(
     spacecraft_names: dict[str, str],
     horizontal: bool = False,
     show_all: bool = False,
-    color: bool = False
+    color: bool = False,
+    spacecraft_data: dict[str, dict] = None
 ) -> None:
     """Display DSN data in human-readable format."""
+    if spacecraft_data is None:
+        spacecraft_data = {}
     if horizontal:
-        display_dsn_data_horizontal(content, spacecraft_names, show_all, color)
+        display_dsn_data_horizontal(content, spacecraft_names, show_all, color, spacecraft_data)
         return
 
     c = COLORS if color else {k: "" for k in COLORS}
@@ -791,6 +851,8 @@ def display_dsn_data(
             # Display each spacecraft with its signals
             for spacecraft_id, signals in signals_by_craft.items():
                 sc_name = spacecraft_names.get(spacecraft_id, spacecraft_id) if spacecraft_id else "(unknown)"
+                flag = get_spacecraft_flag(spacecraft_id, spacecraft_data) if spacecraft_id else ""
+                display_name = f"{flag} {sc_name}" if flag else sc_name
                 craft_output = []
 
                 # Process down signals
@@ -865,7 +927,7 @@ def display_dsn_data(
 
                 # Only show spacecraft if it has signals to display
                 if craft_output or show_all:
-                    print(f"   {c['white']}{sc_name}{c['reset']}")
+                    print(f"   {c['white']}{display_name}{c['reset']}")
                     for line in craft_output:
                         print(line)
                     if not craft_output:
@@ -909,7 +971,8 @@ def collect_live(
     debug: bool = False,
     show_all: bool = False,
     color: bool = False,
-    db_conn: sqlite3.Connection = None
+    db_conn: sqlite3.Connection = None,
+    spacecraft_data: dict[str, dict] = None
 ) -> None:
     """
     Collect live DSN data to SQLite database.
@@ -924,7 +987,10 @@ def collect_live(
         show_all: If True, show all signal types (not just data)
         color: If True, enable colorized output
         db_conn: SQLite connection for storing observations
+        spacecraft_data: Full spacecraft metadata including agency info for flags
     """
+    if spacecraft_data is None:
+        spacecraft_data = {}
     if duration_minutes:
         print(f"Collecting for {duration_minutes} minutes...")
     else:
@@ -988,7 +1054,7 @@ def collect_live(
                         print(f"Archiving to: {archive_dir}")
 
                     print()
-                    display_dsn_data(content, spacecraft_names, horizontal, show_all, color)
+                    display_dsn_data(content, spacecraft_names, horizontal, show_all, color, spacecraft_data)
 
                 # Archive XML
                 if archive_dir:
@@ -1136,8 +1202,10 @@ def generate_cpp_header(rates: SpacecraftRates, output_path: str) -> None:
 # CLI
 # =============================================================================
 
-def cmd_live(args, spacecraft_names: dict[str, str]) -> None:
+def cmd_live(args, spacecraft_names: dict[str, str], spacecraft_data: dict[str, dict] = None) -> None:
     """Handle the 'live' subcommand."""
+    if spacecraft_data is None:
+        spacecraft_data = {}
     archive_dir = args.archive_dir if args.save_xml else None
 
     # Always use SQLite
@@ -1160,7 +1228,8 @@ def cmd_live(args, spacecraft_names: dict[str, str]) -> None:
             debug=args.debug,
             show_all=args.all_signals,
             color=args.color,
-            db_conn=db_conn
+            db_conn=db_conn,
+            spacecraft_data=spacecraft_data
         )
     finally:
         db_conn.close()
@@ -1356,6 +1425,11 @@ Examples:
         default=DEFAULT_SPACECRAFT_NAMES,
         help=f"Spacecraft names JSON file (default: {DEFAULT_SPACECRAFT_NAMES})"
     )
+    live_parser.add_argument(
+        "--spacecraft-data",
+        default=DEFAULT_SPACECRAFT_DATA,
+        help=f"Spacecraft metadata JSON file (default: {DEFAULT_SPACECRAFT_DATA})"
+    )
 
     # Export rates subcommand
     export_rates_parser = subparsers.add_parser(
@@ -1420,7 +1494,8 @@ Examples:
     # Dispatch to command handlers
     if args.command == "live":
         spacecraft_names = load_spacecraft_names(args.spacecraft_names)
-        cmd_live(args, spacecraft_names)
+        spacecraft_data = load_spacecraft_data(args.spacecraft_data)
+        cmd_live(args, spacecraft_names, spacecraft_data)
     elif args.command == "export-rates":
         cmd_export_rates(args)
     elif args.command == "export-csv":

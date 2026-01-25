@@ -1,6 +1,6 @@
 ---
 type: task
-status: backlog
+status: done
 priority: 3
 created: 2026-01-24
 tags: [feature, ui, terminal]
