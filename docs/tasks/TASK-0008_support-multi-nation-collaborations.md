@@ -1,8 +1,8 @@
 ---
-id: TASK-0008
-title: Support multi-nation collaboration flags
+type: task
 status: backlog
 created: 2026-01-24
+tags: [ui, emoji, data]
 ---
 
 # TASK-0008: Support multi-nation collaboration flags

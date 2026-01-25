@@ -1,8 +1,8 @@
 ---
-id: TASK-0006
-title: Fix column alignment when flag emojis are displayed
+type: task
 status: backlog
 created: 2026-01-24
+tags: [ui, emoji, terminal]
 ---
 
 # TASK-0006: Fix column alignment when flag emojis are displayed

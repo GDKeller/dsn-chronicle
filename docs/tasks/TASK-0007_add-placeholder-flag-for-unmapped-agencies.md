@@ -1,8 +1,8 @@
 ---
-id: TASK-0007
-title: Add placeholder flag for unmapped agencies
+type: task
 status: backlog
 created: 2026-01-24
+tags: [ui, emoji]
 ---
 
 # TASK-0007: Add placeholder flag for unmapped agencies

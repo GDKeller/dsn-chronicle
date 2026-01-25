@@ -1,8 +1,8 @@
 ---
-id: TASK-0009
-title: Investigate SWFO callsign mapping
+type: task
 status: backlog
 created: 2026-01-24
+tags: [data, spacecraft]
 ---
 
 # TASK-0009: Investigate SWFO callsign mapping
