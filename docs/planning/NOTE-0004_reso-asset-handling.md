@@ -11,7 +11,7 @@ tags: [docs-system, reso, architecture]
 | Type | URL Points To | Handling |
 |------|---------------|----------|
 | **Content** | Article, blog post, text | Ingest content as markdown in RESO body |
-| **Reference** | Site, API, documentation, tools | Remote link only - no download |
+| **Link** | Site, API, documentation, tools | Remote link only - no download |
 | **Asset** | File (PDF, JPG, etc.) | Download to `docs/resources/assets/` |
 
 ## Directory Structure
