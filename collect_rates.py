@@ -197,11 +197,16 @@ def load_spacecraft_data(filepath: str) -> dict[str, dict]:
 
 
 def get_spacecraft_flag(spacecraft_id: str, spacecraft_data: dict[str, dict]) -> str:
-    """Get flag emoji for a spacecraft based on its agency."""
+    """Get flag emoji for a spacecraft based on its agency.
+
+    Returns flag with trailing space for consistent display width.
+    Flag emojis render inconsistently across terminals, so we normalize
+    by always including a space separator.
+    """
     if spacecraft_id not in spacecraft_data:
-        return "🏳️"  # Placeholder for unknown spacecraft
+        return "🏳️ "  # Placeholder for unknown spacecraft
     agency = spacecraft_data[spacecraft_id].get("centerOrAgency", "")
-    return AGENCY_FLAGS.get(agency, "🏳️")  # Placeholder for unmapped agency
+    return AGENCY_FLAGS.get(agency, "🏳️") + " "  # Consistent spacing
 
 
 def format_rate(rate: float) -> str:
@@ -597,9 +602,9 @@ def format_dish_block(
         if len(display_name) > max_width - 4:
             display_name = display_name[:max_width - 7] + "..."
 
-        # Add flag before name if available
+        # Add flag before name if available (flag includes trailing space)
         if flag:
-            display_name = f"{flag} {display_name}"
+            display_name = f"{flag}{display_name}"
 
         craft_lines = []
 
@@ -884,7 +889,7 @@ def display_dsn_data(
             for spacecraft_id, signals in signals_by_craft.items():
                 sc_name = spacecraft_names.get(spacecraft_id, spacecraft_id) if spacecraft_id else "(unknown)"
                 flag = get_spacecraft_flag(spacecraft_id, spacecraft_data) if spacecraft_id else ""
-                display_name = f"{flag} {sc_name}" if flag else sc_name
+                display_name = f"{flag}{sc_name}" if flag else sc_name
                 craft_output = []
 
                 # Process down signals

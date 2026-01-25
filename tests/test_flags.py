@@ -41,27 +41,27 @@ class TestGetSpacecraftFlag:
             "VGR1": {"centerOrAgency": "JPL"},
             "JUICE": {"centerOrAgency": "ESA"},
         }
-        assert get_spacecraft_flag("VGR1", spacecraft_data) == "🇺🇸"
-        assert get_spacecraft_flag("JUICE", spacecraft_data) == "🇪🇺"
+        assert get_spacecraft_flag("VGR1", spacecraft_data) == "🇺🇸 "
+        assert get_spacecraft_flag("JUICE", spacecraft_data) == "🇪🇺 "
 
     def test_returns_placeholder_for_unknown_spacecraft(self):
         """Test placeholder flag for unknown spacecraft ID."""
         spacecraft_data = {"VGR1": {"centerOrAgency": "JPL"}}
-        assert get_spacecraft_flag("UNKNOWN", spacecraft_data) == "🏳️"
+        assert get_spacecraft_flag("UNKNOWN", spacecraft_data) == "🏳️ "
 
     def test_returns_placeholder_for_unknown_agency(self):
         """Test placeholder flag for spacecraft with unknown agency."""
         spacecraft_data = {"TEST": {"centerOrAgency": "UNKNOWN_AGENCY"}}
-        assert get_spacecraft_flag("TEST", spacecraft_data) == "🏳️"
+        assert get_spacecraft_flag("TEST", spacecraft_data) == "🏳️ "
 
     def test_returns_placeholder_for_missing_agency_field(self):
         """Test placeholder flag when centerOrAgency field is missing."""
         spacecraft_data = {"TEST": {"friendlyName": "Test Spacecraft"}}
-        assert get_spacecraft_flag("TEST", spacecraft_data) == "🏳️"
+        assert get_spacecraft_flag("TEST", spacecraft_data) == "🏳️ "
 
     def test_returns_placeholder_for_empty_data(self):
         """Test placeholder flag when spacecraft_data is empty."""
-        assert get_spacecraft_flag("VGR1", {}) == "🏳️"
+        assert get_spacecraft_flag("VGR1", {}) == "🏳️ "
 
     def test_jaxa_spacecraft(self):
         """Test JAXA spacecraft get Japanese flag."""
@@ -69,8 +69,8 @@ class TestGetSpacecraftFlag:
             "PLC": {"centerOrAgency": "JAXA"},
             "HYB2": {"centerOrAgency": "JAXA"},
         }
-        assert get_spacecraft_flag("PLC", spacecraft_data) == "🇯🇵"
-        assert get_spacecraft_flag("HYB2", spacecraft_data) == "🇯🇵"
+        assert get_spacecraft_flag("PLC", spacecraft_data) == "🇯🇵 "
+        assert get_spacecraft_flag("HYB2", spacecraft_data) == "🇯🇵 "
 
 
 class TestVisibleWidth:
