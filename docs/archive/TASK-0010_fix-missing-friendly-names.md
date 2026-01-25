@@ -1,6 +1,6 @@
 ---
 type: task
-status: backlog
+status: done
 created: 2026-01-25
 tags: [data, spacecraft, display]
 ---
@@ -16,11 +16,17 @@ The following spacecraft callsigns are displaying without friendly names in the 
 
 ## Tasks
 
-- [ ] Check if these callsigns exist in spacecraftNames.json
-- [ ] Check if they exist in spacecraft.json
-- [ ] Identify the correct friendly names
-- [ ] Add missing mappings
-- [ ] Verify names display correctly
+- [x] Check if these callsigns exist in spacecraftNames.json
+- [x] Check if they exist in spacecraft.json
+- [x] Identify the correct friendly names
+- [x] Add missing mappings
+- [x] Verify names display correctly
+
+## Resolution
+
+The root cause was that `data/spacecraftNames.json` did not exist. The display code uses this file for callsign → friendly name lookups, falling back to the callsign itself when not found.
+
+Generated `spacecraftNames.json` from `spacecraft.json` with 104 name mappings.
 
 ## Expected Names
 
