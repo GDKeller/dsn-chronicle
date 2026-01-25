@@ -222,6 +222,21 @@ def format_rate(rate: float) -> str:
 # Regex to match ANSI escape sequences
 ANSI_ESCAPE_RE = re.compile(r'\x1b\[[0-9;]*m')
 
+# Regional indicator symbols (used in flag emoji)
+REGIONAL_INDICATOR_START = 0x1F1E6  # 🇦
+REGIONAL_INDICATOR_END = 0x1F1FF    # 🇿
+
+
+def get_terminal_type() -> str:
+    """Detect terminal emulator type."""
+    return os.environ.get("TERM_PROGRAM", "unknown")
+
+
+def is_flag_emoji_char(char: str) -> bool:
+    """Check if character is a regional indicator (flag component)."""
+    code = ord(char)
+    return REGIONAL_INDICATOR_START <= code <= REGIONAL_INDICATOR_END
+
 
 def visible_width(text: str) -> int:
     """Calculate the visible terminal width of a string.
@@ -230,16 +245,38 @@ def visible_width(text: str) -> int:
     - ANSI escape codes (zero width)
     - Wide characters (CJK, emoji) that take 2 columns
     - Combining characters (zero width)
+    - Terminal-specific flag emoji rendering
     """
     # Strip ANSI escape codes
     stripped = ANSI_ESCAPE_RE.sub('', text)
 
-    # Calculate width using wcwidth
+    terminal = get_terminal_type()
+
+    # Calculate width using wcwidth with terminal adjustments
     width = 0
-    for char in stripped:
+    i = 0
+    chars = list(stripped)
+    while i < len(chars):
+        char = chars[i]
+
+        # Handle flag emoji (regional indicator pairs)
+        if is_flag_emoji_char(char) and i + 1 < len(chars) and is_flag_emoji_char(chars[i + 1]):
+            # Flag emoji: two regional indicators form one glyph
+            if terminal == "Apple_Terminal":
+                # Terminal.app renders flags narrower than wcwidth expects
+                # Actual display is ~1.5-2 columns but we count 1 to compensate
+                width += 1
+            else:
+                # Tabby and others: regional indicators show as separate chars
+                width += 2
+            i += 2
+            continue
+
         w = wcwidth.wcwidth(char)
         if w >= 0:  # -1 means non-printable
             width += w
+        i += 1
+
     return width
 
 
