@@ -201,16 +201,17 @@ def load_countries_data(filepath: str = DEFAULT_COUNTRIES_DATA) -> dict[str, dic
     return {}
 
 
-def get_spacecraft_flag(spacecraft_id: str, spacecraft_data: dict[str, dict], use_text: bool = False) -> str:
-    """Get flag for a spacecraft based on its agency.
+def get_spacecraft_flag(spacecraft_id: str, spacecraft_data: dict[str, dict], use_text: bool = False, max_flags: int = 3) -> str:
+    """Get flag(s) for a spacecraft based on its agency/agencies.
 
     Args:
         spacecraft_id: The spacecraft callsign
         spacecraft_data: Dict mapping callsigns to spacecraft info
         use_text: If True, return bracketed country code instead of emoji
+        max_flags: Maximum number of flags to display for collaborations
 
     Returns:
-        Flag emoji or bracketed text code like [US] (without trailing space)
+        Flag emoji(s) or bracketed text code(s) like [US][JP] (without trailing space)
     """
     agencies_map = load_agencies_data()
     countries = load_countries_data()
@@ -219,27 +220,37 @@ def get_spacecraft_flag(spacecraft_id: str, spacecraft_data: dict[str, dict], us
     if spacecraft_id not in spacecraft_data:
         return unknown["text"] if use_text else unknown["emoji"]
 
-    # Get agency from spacecraft data (support both old and new schema)
     sc_info = spacecraft_data[spacecraft_id]
 
-    # New schema uses agencies array, old schema uses agency string
+    # Get agencies list (support both old and new schema)
     agencies_list = sc_info.get("agencies", [])
-    if agencies_list:
-        agency = agencies_list[0]  # Use first agency for flag
-    else:
+    if not agencies_list:
+        # Fallback to old schema
         agency = sc_info.get("agency", "") or sc_info.get("centerOrAgency", "")
+        agencies_list = [agency] if agency else []
 
-    # Look up country code from agency
-    agency_info = agencies_map.get(agency, {})
-    country_code = agency_info.get("country", "") if isinstance(agency_info, dict) else agency_info
-
-    if not country_code:
+    if not agencies_list:
         return unknown["text"] if use_text else unknown["emoji"]
 
-    # Look up country display info
-    country_info = countries.get(country_code, unknown)
+    # Collect unique country codes (preserve order, deduplicate)
+    seen_countries = []
+    for agency in agencies_list:
+        agency_info = agencies_map.get(agency, {})
+        country_code = agency_info.get("country", "") if isinstance(agency_info, dict) else agency_info
+        if country_code and country_code not in seen_countries:
+            seen_countries.append(country_code)
 
-    return country_info["text"] if use_text else country_info["emoji"]
+    if not seen_countries:
+        return unknown["text"] if use_text else unknown["emoji"]
+
+    # Limit to max_flags and build output
+    seen_countries = seen_countries[:max_flags]
+    flags = []
+    for country_code in seen_countries:
+        country_info = countries.get(country_code, unknown)
+        flags.append(country_info["text"] if use_text else country_info["emoji"])
+
+    return "".join(flags)
 
 
 def format_rate(rate: float) -> str:

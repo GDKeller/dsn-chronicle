@@ -1,7 +1,8 @@
 ---
 type: task
-status: backlog
+status: done
 created: 2026-01-24
+completed: 2026-01-29
 tags: [ui, emoji, data]
 ---
 
@@ -20,17 +21,26 @@ Some spacecraft are joint missions between multiple countries/agencies (e.g., US
 ## Acceptance Criteria
 
 - [x] Spacecraft data supports multiple agencies/nations
-- [ ] Multiple flags display for collaborative missions
-- [ ] Display remains readable (consider max 2-3 flags)
-- [ ] Column alignment handled appropriately
+- [x] Multiple flags display for collaborative missions
+- [x] Display remains readable (max 3 flags, configurable)
+- [x] Column alignment handled appropriately
 - [x] Fallback gracefully if collaboration data not available
 
-## Progress Notes
+## Implementation Notes
 
-**2026-01-29**: Data structure completed as part of [[TASK-0012]]:
-- `agencies` field is now an array in spacecraft.json
-- Examples: SOLAR has `["GSFC", "NOAA"]`, GTL has `["GSFC", "JAXA"]`
-- Currently only first agency's flag displays; UI work remains
+**2026-01-29**: Completed.
+
+Data structure (from [[TASK-0012]]):
+- `agencies` field is an array in spacecraft.json
+- Examples: SOLAR `["GSFC", "NOAA"]`, GTL `["GSFC", "JAXA"]`
+
+Display logic in `get_spacecraft_flag()`:
+- Collects unique country codes from all agencies (deduplicates)
+- SOLAR (GSFC+NOAA, both US) → 🇺🇸 (single flag)
+- GTL (GSFC+JAXA, US+JP) → 🇺🇸🇯🇵 (multi-flag)
+- LICI (APL+ASI, US+IT) → 🇺🇸🇮🇹 (multi-flag)
+- Text mode: `[US][JP]`
+- Max flags configurable (default 3)
 
 ## Implementation Considerations
 
