@@ -1,8 +1,9 @@
 ---
 type: task
-status: backlog
+status: done
 priority: 3
 created: 2026-01-26
+completed: 2026-01-29
 tags: [flags, data-model, refactor]
 ---
 
@@ -54,11 +55,20 @@ COUNTRY_FLAGS = {
 
 ## Acceptance Criteria
 
-- [ ] Create AGENCY_COUNTRIES mapping
-- [ ] Create COUNTRY_FLAGS mapping
-- [ ] Refactor get_spacecraft_flag() to use two-level lookup
-- [ ] Maintain backward compatibility
-- [ ] Update tests
+- [x] Create AGENCY_COUNTRIES mapping → `data/agencies.json`
+- [x] Create COUNTRY_FLAGS mapping → `data/countries.json`
+- [x] Refactor get_spacecraft_flag() to use two-level lookup
+- [x] Maintain backward compatibility
+- [ ] Update tests (deferred)
+
+## Implementation Notes
+
+Completed 2026-01-29. Data extracted to JSON files:
+- `data/agencies.json` - agency → {name, country, type, parent}
+- `data/countries.json` - country → {name, emoji, text}
+- Added "unknown" entry for fallback display
+
+See [[REFE-0005]] for full documentation.
 
 ## Related
 

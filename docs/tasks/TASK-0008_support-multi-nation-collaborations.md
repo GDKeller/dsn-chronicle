@@ -19,11 +19,18 @@ Some spacecraft are joint missions between multiple countries/agencies (e.g., US
 
 ## Acceptance Criteria
 
-- [ ] Spacecraft data supports multiple agencies/nations
+- [x] Spacecraft data supports multiple agencies/nations
 - [ ] Multiple flags display for collaborative missions
 - [ ] Display remains readable (consider max 2-3 flags)
 - [ ] Column alignment handled appropriately
-- [ ] Fallback gracefully if collaboration data not available
+- [x] Fallback gracefully if collaboration data not available
+
+## Progress Notes
+
+**2026-01-29**: Data structure completed as part of [[TASK-0012]]:
+- `agencies` field is now an array in spacecraft.json
+- Examples: SOLAR has `["GSFC", "NOAA"]`, GTL has `["GSFC", "JAXA"]`
+- Currently only first agency's flag displays; UI work remains
 
 ## Implementation Considerations
 
