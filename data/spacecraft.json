@@ -137,7 +137,7 @@
     "displayName": "ESCB",
     "agencies": [
       "MSFC",
-      "UC Berkley"
+      "UCB"
     ]
   },
   "ESCG": {
@@ -145,7 +145,7 @@
     "displayName": "ESCG",
     "agencies": [
       "MSFC",
-      "UC Berkley"
+      "UCB"
     ]
   },
   "EUCL": {
@@ -705,7 +705,8 @@
     "fullName": "Space Weather Observations at L1 to Advance Readiness (SOLAR)",
     "displayName": "SOLAR",
     "agencies": [
-      "GSFC-NOA"
+      "GSFC",
+      "NOAA"
     ]
   },
   "ORACLE-P": {

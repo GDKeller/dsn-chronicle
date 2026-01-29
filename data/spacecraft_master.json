@@ -462,7 +462,7 @@
     "displayName": "ESCB",
     "agencies": [
       "MSFC",
-      "UC Berkley"
+      "UCB"
     ],
     "status": "active",
     "launchDate": null,
@@ -478,7 +478,7 @@
     "displayName": "ESCG",
     "agencies": [
       "MSFC",
-      "UC Berkley"
+      "UCB"
     ],
     "status": "active",
     "launchDate": null,
@@ -1499,7 +1499,8 @@
     "fullName": "Space Weather Observations at L1 to Advance Readiness (SOLAR)",
     "displayName": "SOLAR",
     "agencies": [
-      "GSFC-NOA"
+      "GSFC",
+      "NOAA"
     ],
     "status": "active",
     "launchDate": null,

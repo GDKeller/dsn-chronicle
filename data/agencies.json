@@ -1,110 +1,128 @@
 {
   "AFRL": {
     "name": "Air Force Research Laboratory",
-    "country": "US"
+    "country": "US",
+    "type": "government"
   },
   "APL": {
     "name": "Johns Hopkins Applied Physics Laboratory",
-    "country": "US"
+    "country": "US",
+    "type": "university"
   },
   "ARC": {
     "name": "Ames Research Center",
-    "country": "US"
+    "country": "US",
+    "type": "space_agency",
+    "parent": "NASA"
   },
   "ASI": {
     "name": "Agenzia Spaziale Italiana",
-    "country": "IT"
+    "country": "IT",
+    "type": "space_agency"
   },
   "ASU Tempe": {
     "name": "Arizona State University",
-    "country": "US"
+    "country": "US",
+    "type": "university"
   },
   "Astrobotic": {
     "name": "Astrobotic Technology",
-    "country": "US"
+    "country": "US",
+    "type": "commercial"
   },
   "Blue Origin": {
     "name": "Blue Origin",
-    "country": "US"
+    "country": "US",
+    "type": "commercial"
   },
   "Caltech": {
     "name": "California Institute of Technology",
-    "country": "US"
+    "country": "US",
+    "type": "university"
   },
   "CLPS": {
     "name": "Commercial Lunar Payload Services",
-    "country": "US"
+    "country": "US",
+    "type": "commercial",
+    "parent": "NASA"
   },
   "Commercial": {
-    "name": "Commercial",
-    "country": "US"
+    "name": "Commercial (unspecified)",
+    "country": "US",
+    "type": "commercial"
   },
   "ESA": {
     "name": "European Space Agency",
-    "country": "EU"
+    "country": "EU",
+    "type": "space_agency"
   },
   "GSFC": {
     "name": "Goddard Space Flight Center",
-    "country": "US"
-  },
-  "GSFC-NOA": {
-    "name": "Goddard Space Flight Center / NOAA",
-    "country": "US"
+    "country": "US",
+    "type": "space_agency",
+    "parent": "NASA"
   },
   "ISRO": {
     "name": "Indian Space Research Organisation",
-    "country": "IN"
+    "country": "IN",
+    "type": "space_agency"
   },
   "JAXA": {
     "name": "Japan Aerospace Exploration Agency",
-    "country": "JP"
+    "country": "JP",
+    "type": "space_agency"
   },
   "JPL": {
     "name": "Jet Propulsion Laboratory",
-    "country": "US"
+    "country": "US",
+    "type": "space_agency",
+    "parent": "NASA"
   },
   "JSC": {
     "name": "Johnson Space Center",
-    "country": "US"
+    "country": "US",
+    "type": "space_agency",
+    "parent": "NASA"
   },
   "KARI": {
     "name": "Korea Aerospace Research Institute",
-    "country": "KR"
+    "country": "KR",
+    "type": "space_agency"
   },
   "MSFC": {
     "name": "Marshall Space Flight Center",
-    "country": "US"
-  },
-  "MSFC/UC Berkley": {
-    "name": "Marshall Space Flight Center / UC Berkeley",
-    "country": "US"
+    "country": "US",
+    "type": "space_agency",
+    "parent": "NASA"
   },
   "MSU": {
     "name": "Montana State University",
-    "country": "US"
+    "country": "US",
+    "type": "university"
   },
   "NOAA": {
     "name": "National Oceanic and Atmospheric Administration",
-    "country": "US"
+    "country": "US",
+    "type": "government"
   },
   "Rocket Lab": {
     "name": "Rocket Lab",
-    "country": "US"
+    "country": "US",
+    "type": "commercial"
   },
   "SpaceX": {
     "name": "Space Exploration Technologies Corp.",
-    "country": "US"
+    "country": "US",
+    "type": "commercial"
   },
   "UAE": {
     "name": "United Arab Emirates Space Agency",
-    "country": "AE"
-  },
-  "UC Berkley": {
-    "name": "University of California, Berkeley",
-    "country": "US"
+    "country": "AE",
+    "type": "space_agency"
   },
   "UCB": {
     "name": "University of California, Berkeley",
-    "country": "US"
+    "country": "US",
+    "type": "university"
   }
 }
