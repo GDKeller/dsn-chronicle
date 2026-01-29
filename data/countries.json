@@ -38,5 +38,10 @@
     "emoji": "🇺🇸",
     "name": "United States",
     "text": "[US]"
+  },
+  "unknown": {
+    "emoji": "🏳️",
+    "name": "Unknown",
+    "text": "[??]"
   }
 }

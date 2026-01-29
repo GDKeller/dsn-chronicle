@@ -214,9 +214,10 @@ def get_spacecraft_flag(spacecraft_id: str, spacecraft_data: dict[str, dict], us
     """
     agencies_map = load_agencies_data()
     countries = load_countries_data()
+    unknown = countries.get("unknown", {"emoji": "🏳️", "text": "[??]"})
 
     if spacecraft_id not in spacecraft_data:
-        return "[??]" if use_text else "\U0001F3F3\uFE0F"  # White flag emoji
+        return unknown["text"] if use_text else unknown["emoji"]
 
     # Get agency from spacecraft data (support both old and new schema)
     sc_info = spacecraft_data[spacecraft_id]
@@ -233,15 +234,12 @@ def get_spacecraft_flag(spacecraft_id: str, spacecraft_data: dict[str, dict], us
     country_code = agency_info.get("country", "") if isinstance(agency_info, dict) else agency_info
 
     if not country_code:
-        return "[??]" if use_text else "\U0001F3F3\uFE0F"
+        return unknown["text"] if use_text else unknown["emoji"]
 
     # Look up country display info
-    country_info = countries.get(country_code, {})
+    country_info = countries.get(country_code, unknown)
 
-    if use_text:
-        return country_info.get("text", f"[{country_code}]")
-    else:
-        return country_info.get("emoji", "\U0001F3F3\uFE0F")
+    return country_info["text"] if use_text else country_info["emoji"]
 
 
 def format_rate(rate: float) -> str:
