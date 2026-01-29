@@ -1,10 +1,15 @@
 ---
 type: note
+status: processed
 created: 2026-01-25
+spawned:
+  - "[[TASK-0011]]"
 tags: [spacecraft, naming, swfo, noaa]
 ---
 
 # SWFO-L1 Renaming to SOLAR-1
+
+> **Note**: This NOTE spawned [[TASK-0011]] on 2026-01-26.
 
 ## Question
 

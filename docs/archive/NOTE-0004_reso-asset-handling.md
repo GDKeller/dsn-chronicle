@@ -1,10 +1,15 @@
 ---
 type: note
+status: processed
 created: 2026-01-25
+spawned:
+  - "[[ADR-0001]]"
 tags: [docs-system, reso, architecture]
 ---
 
 # RESO Asset Handling Strategy
+
+> **Note**: This NOTE spawned [[ADR-0001]] on 2026-01-26.
 
 ## RESO Subtypes by Primary URL Target
 

@@ -1,10 +1,15 @@
 ---
 type: note
+status: processed
 created: 2026-01-25
+spawned:
+  - "[[REFE-0004]]"
 tags: [meta, spaceboard, scope]
 ---
 
 # DSN-Chronicle and Spaceboard Relationship
+
+> **Note**: This NOTE spawned [[REFE-0004]] on 2026-01-26.
 
 ## Context
 
