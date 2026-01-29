@@ -23,6 +23,7 @@ ENV/
 
 # Database (large, generated from collected data)
 data/dsn_timeseries.db
+*.db
 
 # Timestamped exports and backups (ephemeral/generated)
 data/backup/
@@ -39,3 +40,4 @@ data/mission_set/
 
 # Collected signal data
 data/xml_archive.json
+data/MissionSet_source/

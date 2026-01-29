@@ -1,0 +1,26 @@
+{
+  "DS": {
+    "name": "Deep Space",
+    "description": "Missions beyond Earth orbit - interplanetary, asteroid, Mars, outer planets"
+  },
+  "NE": {
+    "name": "Near Earth",
+    "description": "Missions in Earth orbit or nearby Lagrange points (L1, L2)"
+  },
+  "Lunar": {
+    "name": "Lunar",
+    "description": "Moon orbiters, landers, and lunar missions"
+  },
+  "HEO": {
+    "name": "High Earth Orbit",
+    "description": "Satellites in highly elliptical Earth orbits"
+  },
+  "LEOP": {
+    "name": "Launch & Early Orbit Phase",
+    "description": "Satellites during initial deployment and checkout"
+  },
+  "Grnd": {
+    "name": "Ground",
+    "description": "Ground-based facilities - radar, radio astronomy, calibration"
+  }
+}

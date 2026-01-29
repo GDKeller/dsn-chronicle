@@ -1,3 +1,4 @@
 defusedxml>=0.7.1
 pytest>=7.0.0
 wcwidth>=0.2.0
+camelot-py[cv]>=0.11.0  # PDF table extraction for spacecraft_extract.py

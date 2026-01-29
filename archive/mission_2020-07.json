@@ -1,0 +1,565 @@
+[
+  {
+    "acronym": "ACE",
+    "mission_name": "Advanced Composition Explorer",
+    "center_agency": "GSFC",
+    "type": "NE",
+    "launch_date": "08/25/97",
+    "end_date": "02/01/01"
+  },
+  {
+    "acronym": "PLC",
+    "mission_name": "Akatsuki",
+    "type": "DS",
+    "launch_date": "05/20/10"
+  },
+  {
+    "acronym": "ARGO",
+    "mission_name": "ArgoMoon",
+    "center_agency": "ASI",
+    "type": "Lunar",
+    "launch_date": "NET 7/9/21 (Artemis-1 launch)",
+    "end_date": "L+6 months"
+  },
+  {
+    "acronym": "BIOS",
+    "mission_name": "BioSentinel",
+    "center_agency": "ARC",
+    "type": "DS",
+    "launch_date": "NET 7/9/21 (Artemis-1 launch)",
+    "end_date": "L+7 months"
+  },
+  {
+    "acronym": "CHDR",
+    "mission_name": "Chandra X-ray Observatory (CXO; launched as Advanced X-ray  Astrophysics Facility, AXAF)",
+    "center_agency": "MSFC",
+    "type": "NE",
+    "launch_date": "07/23/99",
+    "end_date": "10/23/06"
+  },
+  {
+    "acronym": "CH2",
+    "mission_name": "Chandrayaan-2",
+    "center_agency": "ISRO",
+    "type": "Lunar",
+    "launch_date": "03/20/18",
+    "end_date": "09/30/20"
+  },
+  {
+    "acronym": "CUE3",
+    "mission_name": "CU Earth Escape Explorer",
+    "type": "DS",
+    "launch_date": "NET 7/9/21 (Artemis-1 launch)",
+    "end_date": "Launch + 7 Months"
+  },
+  {
+    "acronym": "CuSP",
+    "mission_name": "CubeSat for the Observation of Solar Particles",
+    "center_agency": "JPL",
+    "type": "Lunar",
+    "launch_date": "NET 7/9/21 (Artemis-1 launch)",
+    "end_date": "L + 3 months"
+  },
+  {
+    "acronym": "DART",
+    "mission_name": "Double Asteroid Redirection Test (DART)",
+    "center_agency": "APL",
+    "type": "DS",
+    "launch_date": "primary: 6/22/21 - 8/24/21 backup: 11/24/21 - 2/15/22",
+    "critical_event": "Launch: 6/22/21 Impact: 9/30/22",
+    "end_date": "09/30/22"
+  },
+  {
+    "acronym": "DSCO",
+    "mission_name": "Deep Space Climate Observatory (DSCOVR) Mission",
+    "center_agency": "GSFC/NOAA",
+    "type": "NE",
+    "launch_date": "02/11/15",
+    "end_date": "06/12/17"
+  },
+  {
+    "acronym": "EMM",
+    "mission_name": "Emirates Mars Mission",
+    "center_agency": "UAE",
+    "type": "DS",
+    "launch_date": "07/14/20",
+    "critical_event": "02/09/21",
+    "end_date": "03/01/23"
+  },
+  {
+    "acronym": "EQUL",
+    "mission_name": "EQUilibriUm Lunar-Earth point 6U Spacecraft (EQUULEUS)",
+    "center_agency": "JAXA",
+    "type": "Lunar",
+    "launch_date": "NET March 2020 (EM-1 launch)",
+    "end_date": "Launch + 1 month"
+  },
+  {
+    "acronym": "EURC",
+    "mission_name": "Europa Clipper Mission",
+    "center_agency": "JPL",
+    "type": "DS",
+    "launch_date": "06/04/22",
+    "critical_event": "JOI Feb 2025",
+    "end_date": "09/01/28"
+  },
+  {
+    "acronym": "RSP",
+    "mission_name": "ExoMars Rover and Surface Platform",
+    "center_agency": "ESA",
+    "type": "DS",
+    "launch_date": "08/01/22",
+    "critical_event": "EDL Feb 2024",
+    "end_date": "11/30/21"
+  },
+  {
+    "acronym": "GAIA",
+    "mission_name": "Gaia",
+    "center_agency": "ESA",
+    "type": "DS",
+    "launch_date": "12/19/13",
+    "end_date": "07/01/19"
+  },
+  {
+    "acronym": "GTL",
+    "mission_name": "Geotail",
+    "center_agency": "GSFC/JAXA",
+    "type": "NE",
+    "launch_date": "07/24/92",
+    "end_date": "07/24/95"
+  },
+  {
+    "acronym": "HYB2",
+    "mission_name": "Hayabusa-2",
+    "center_agency": "JAXA",
+    "type": "DS",
+    "launch_date": "12/03/14",
+    "critical_event": "Return to Earth",
+    "end_date": "12/14/20"
+  },
+  {
+    "acronym": "EM1",
+    "mission_name": "Human Space Flight (HSF): Artemis I",
+    "center_agency": "JSC",
+    "type": "DS",
+    "launch_date": "NET 7/9/21 (Artemis-1 launch)",
+    "critical_event": "2020",
+    "end_date": "~ December 2020"
+  },
+  {
+    "acronym": "EM2",
+    "mission_name": "Human Space Flight (HSF): Artemis II",
+    "center_agency": "JSC",
+    "type": "DS",
+    "launch_date": "11/30/23",
+    "end_date": "2023"
+  },
+  {
+    "acronym": "EM3",
+    "mission_name": "Human Space Flight (HSF): Artemis III",
+    "center_agency": "JSC",
+    "type": "DS",
+    "launch_date": "11/01/24",
+    "end_date": "2024"
+  },
+  {
+    "acronym": "NSYT",
+    "mission_name": "Interior Exploration using Seismic Investigations, Geodesy and Heat  Transport (InSight)",
+    "center_agency": "JPL",
+    "type": "DS",
+    "launch_date": "05/01/18",
+    "critical_event": "MOI 11/26/2018",
+    "end_date": "11/24/20"
+  },
+  {
+    "acronym": "JWST",
+    "mission_name": "James Webb Space Telescope",
+    "center_agency": "GSFC",
+    "type": "DS",
+    "launch_date": "03/31/21",
+    "end_date": "04/01/24"
+  },
+  {
+    "acronym": "JNO",
+    "mission_name": "Juno",
+    "center_agency": "JPL",
+    "type": "DS",
+    "launch_date": "08/05/11",
+    "end_date": "09/07/18"
+  },
+  {
+    "acronym": "KPLO",
+    "mission_name": "Korea Pathfinder Lunar Orbiter",
+    "center_agency": "KARI",
+    "type": "Lunar",
+    "launch_date": "07/14/22",
+    "critical_event": "07/14/22",
+    "end_date": "08/31/23"
+  },
+  {
+    "acronym": "LICI",
+    "mission_name": "LICIACube",
+    "center_agency": "APL/ASI",
+    "type": "DS",
+    "launch_date": "primary: 6/22/21 - 8/24/21 backup: 11/24/21 - 2/15/22"
+  },
+  {
+    "acronym": "LND1",
+    "mission_name": "Lunar Node 1",
+    "center_agency": "MSFC",
+    "type": "Lunar"
+  },
+  {
+    "acronym": "LUCY",
+    "mission_name": "Lucy",
+    "center_agency": "GSFC",
+    "type": "DS",
+    "launch_date": "10/16/21",
+    "critical_event": "First Asteroid  Encounter  4/20/2025",
+    "end_date": "05/31/33"
+  },
+  {
+    "acronym": "LFL",
+    "mission_name": "Lunar Flashlight",
+    "center_agency": "JPL",
+    "type": "DS",
+    "launch_date": "NET 7/9/21 (Artemis-1 launch)",
+    "end_date": "L+9 months"
+  },
+  {
+    "acronym": "HMAP",
+    "mission_name": "Lunar Hydrogen MAPper",
+    "center_agency": "JPL/ASU  Tempe",
+    "type": "Lunar",
+    "launch_date": "NET 7/9/21 (Artemis-1 launch)",
+    "end_date": "L+20 months"
+  },
+  {
+    "acronym": "LRO",
+    "mission_name": "Lunar Reconnaissance Orbiter (LRO)",
+    "center_agency": "GSFC",
+    "type": "Lunar",
+    "launch_date": "06/18/09",
+    "end_date": "09/30/10"
+  },
+  {
+    "acronym": "MMS1,2,3,4",
+    "mission_name": "Magnetospheric MultiScale  (MMS) Formation Flyers",
+    "center_agency": "GSFC",
+    "type": "NE",
+    "launch_date": "03/13/15",
+    "end_date": "08/19/17"
+  },
+  {
+    "acronym": "M01O",
+    "mission_name": "Mars '01 Odyssey",
+    "center_agency": "JPL",
+    "type": "DS",
+    "launch_date": "04/07/01",
+    "end_date": "08/24/04"
+  },
+  {
+    "acronym": "M20",
+    "mission_name": "Mars 2020",
+    "center_agency": "JPL",
+    "type": "DS",
+    "launch_date": "07/30/20",
+    "critical_event": "EDL 2/18/2021",
+    "end_date": "06/01/23"
+  },
+  {
+    "acronym": "MVN",
+    "mission_name": "Mars Atmosphere and Volatile EvolutioN (MAVEN)",
+    "center_agency": "GSFC",
+    "type": "DS",
+    "launch_date": "11/18/13",
+    "end_date": "10/30/15"
+  },
+  {
+    "acronym": "MEX",
+    "mission_name": "Mars Express (MEX)",
+    "center_agency": "ESA",
+    "type": "DS",
+    "launch_date": "06/02/03",
+    "end_date": "02/11/06"
+  },
+  {
+    "acronym": "MOM",
+    "mission_name": "Mars Orbiter Mission",
+    "center_agency": "ISRO",
+    "type": "DS",
+    "launch_date": "11/05/13",
+    "end_date": "04/01/15"
+  },
+  {
+    "acronym": "MRO",
+    "mission_name": "Mars Reconnaissance Orbiter",
+    "center_agency": "JPL",
+    "type": "DS",
+    "launch_date": "08/12/05",
+    "end_date": "09/30/10"
+  },
+  {
+    "acronym": "MSL",
+    "mission_name": "Mars Science Laboratory (Curiosity)",
+    "center_agency": "JPL",
+    "type": "DS",
+    "launch_date": "11/26/11",
+    "end_date": "06/24/14"
+  },
+  {
+    "acronym": "MLI",
+    "mission_name": "Morehead Lunar Ice Cube",
+    "center_agency": "GSFC/MSU",
+    "type": "Lunar",
+    "launch_date": "NET 7/9/21 (Artemis-1 launch)",
+    "end_date": "Launch + 16 months"
+  },
+  {
+    "acronym": "NEAS",
+    "mission_name": "Near Earth Asteroid Scout",
+    "center_agency": "MSFC",
+    "type": "DS",
+    "launch_date": "NET 7/9/21 (Artemis-1 launch)",
+    "end_date": "L+26 months"
+  },
+  {
+    "acronym": "NHPC",
+    "mission_name": "New Horizons Pluto-Charon",
+    "center_agency": "APL",
+    "type": "DS",
+    "launch_date": "01/19/06",
+    "end_date": "10/01/16"
+  },
+  {
+    "acronym": "ORX",
+    "mission_name": "Origins-Spectral Interpretation-Resource Identification-Security-Regolith Explorer (OSIRIS-REx)",
+    "center_agency": "GSFC",
+    "type": "DS",
+    "launch_date": "09/08/16",
+    "critical_event": "Touch and Go  7/4/2020 Return 9/4/23",
+    "end_date": "10/24/23"
+  },
+  {
+    "acronym": "OMOT",
+    "mission_name": "Outstanding  Moon exploration Technologies demonstrated by Nano  Semi-Hard Impactor (OMOTENASHI)",
+    "center_agency": "JAXA",
+    "type": "Lunar",
+    "launch_date": "NET 7/9/21 (Artemis-1 launch)",
+    "end_date": "L+10 Days"
+  },
+  {
+    "acronym": "PSYC",
+    "mission_name": "Psyche",
+    "center_agency": "JPL",
+    "type": "DS",
+    "launch_date": "09/01/21"
+  },
+  {
+    "acronym": "SOHO",
+    "mission_name": "Solar and Heliospheric Observatory Mission (SOHO)",
+    "center_agency": "GSFC",
+    "type": "NE",
+    "launch_date": "12/02/95",
+    "end_date": "05/02/98"
+  },
+  {
+    "acronym": "SPP",
+    "mission_name": "Parker Solar Probe (formerly Solar Probe Plus)",
+    "center_agency": "APL",
+    "type": "DS",
+    "launch_date": "08/12/18",
+    "end_date": "09/28/25"
+  },
+  {
+    "acronym": "STA",
+    "mission_name": "Solar-TErrestrial RElations Observatory (STEREO Ahead, Behind)",
+    "center_agency": "GSFC",
+    "type": "DS",
+    "launch_date": "10/26/06",
+    "end_date": "01/22/09"
+  },
+  {
+    "acronym": "TESS",
+    "mission_name": "Transiting Exoplanet Survey Satellite",
+    "center_agency": "GSFC",
+    "type": "HEO",
+    "launch_date": "04/20/18",
+    "end_date": "10/18/19"
+  },
+  {
+    "acronym": "TGO",
+    "mission_name": "ExoMars 2016 Trace Gas Orbiter (TGO)",
+    "center_agency": "ESA",
+    "type": "DS",
+    "launch_date": "03/14/16",
+    "end_date": "09/30/19"
+  },
+  {
+    "acronym": "THB,C",
+    "mission_name": "THEMIS B, C Spacecraft / ARTEMIS Mission (Time History of Events and  Macroscale Interactions During Substorms)",
+    "center_agency": "UCB",
+    "type": "DS",
+    "launch_date": "07/21/09",
+    "end_date": "02/17/13"
+  },
+  {
+    "acronym": "TM",
+    "mission_name": "Team Miles",
+    "type": "DS",
+    "launch_date": "NET 7/9/21 (Artemis-1 launch)",
+    "end_date": "Launch + 7 Months"
+  },
+  {
+    "acronym": "VGR1",
+    "mission_name": "Voyager-1 Interstellar Mission",
+    "center_agency": "JPL",
+    "type": "DS",
+    "launch_date": "09/05/77",
+    "end_date": "10/15/89"
+  },
+  {
+    "acronym": "VGR2",
+    "mission_name": "Voyager-2 Interstellar Mission",
+    "center_agency": "JPL",
+    "type": "DS",
+    "launch_date": "08/20/77",
+    "end_date": "10/15/89"
+  },
+  {
+    "acronym": "WIND",
+    "mission_name": "Wind",
+    "center_agency": "GSFC",
+    "type": "HEO",
+    "launch_date": "02/22/96",
+    "end_date": "11/01/97"
+  },
+  {
+    "acronym": "XMM",
+    "mission_name": "X-ray Multi-Mirror Mission (XMM-Newton)",
+    "center_agency": "ESA",
+    "type": "DS",
+    "launch_date": "12/10/99",
+    "end_date": "04/08/14"
+  },
+  {
+    "acronym": "ATOT",
+    "mission_name": "AdvancedTracking and Observational Techniques",
+    "center_agency": "JPL",
+    "type": "Grnd",
+    "launch_date": "10/01/97",
+    "end_date": "09/30/20"
+  },
+  {
+    "acronym": "EGS",
+    "mission_name": "EVN and Global Sevices",
+    "center_agency": "JPL",
+    "type": "Grnd",
+    "launch_date": "10/01/01",
+    "end_date": "09/30/20"
+  },
+  {
+    "acronym": "GBRA",
+    "mission_name": "Ground Based Radio Astronomy",
+    "center_agency": "JPL",
+    "type": "Grnd",
+    "launch_date": "10/01/71",
+    "end_date": "09/30/20"
+  },
+  {
+    "acronym": "GSSR",
+    "mission_name": "Goldstone Solar System Radar X-Band (Orbital Debris Radar and  Planetary Radar)",
+    "center_agency": "JPL",
+    "type": "Grnd",
+    "launch_date": "04/01/85",
+    "end_date": "09/30/20"
+  },
+  {
+    "acronym": "GVRT",
+    "mission_name": "Goldstone Apple Valley Radio Telescope S-Band (GAVRT)",
+    "center_agency": "JPL",
+    "type": "Grnd",
+    "launch_date": "04/01/85",
+    "end_date": "09/30/20"
+  },
+  {
+    "acronym": "RFC (VLBI)",
+    "mission_name": "Reference Frame Calibration",
+    "center_agency": "JPL",
+    "type": "Grnd",
+    "launch_date": "10/01/01",
+    "end_date": "09/30/20"
+  },
+  {
+    "acronym": "SGP",
+    "mission_name": "Space Geodesy Program",
+    "center_agency": "GSFC",
+    "type": "Grnd",
+    "launch_date": "05/01/93",
+    "end_date": "09/30/20"
+  },
+  {
+    "acronym": "TDR6",
+    "mission_name": "Tracking and Data Relay Satellites (TDRS)",
+    "center_agency": "GSFC",
+    "type": "LEOP",
+    "launch_date": "1/13/93",
+    "end_date": "1/13/03"
+  },
+  {
+    "acronym": "TDR7",
+    "mission_name": "Tracking and Data Relay Satellites (TDRS)",
+    "center_agency": "GSFC",
+    "type": "LEOP",
+    "launch_date": "7/13/95",
+    "end_date": "12/31/08"
+  },
+  {
+    "acronym": "TDR8",
+    "mission_name": "Tracking and Data Relay Satellites (TDRS)",
+    "center_agency": "GSFC",
+    "type": "LEOP",
+    "launch_date": "6/30/00",
+    "end_date": "9/30/10"
+  },
+  {
+    "acronym": "TDR9",
+    "mission_name": "Tracking and Data Relay Satellites (TDRS)",
+    "center_agency": "GSFC",
+    "type": "LEOP",
+    "launch_date": "3/8/02",
+    "end_date": "3/8/13"
+  },
+  {
+    "acronym": "TD10",
+    "mission_name": "Tracking and Data Relay Satellites (TDRS)",
+    "center_agency": "GSFC",
+    "type": "LEOP",
+    "launch_date": "12/5/02",
+    "end_date": "12/4/13"
+  },
+  {
+    "acronym": "TD11",
+    "mission_name": "Tracking and Data Relay Satellites (TDRS)",
+    "center_agency": "GSFC",
+    "type": "LEOP",
+    "launch_date": "1/31/13",
+    "end_date": "1/24/23"
+  },
+  {
+    "acronym": "TD12",
+    "mission_name": "Tracking and Data Relay Satellites (TDRS)",
+    "center_agency": "GSFC",
+    "type": "LEOP",
+    "launch_date": "1/29/14",
+    "end_date": "1/23/24"
+  },
+  {
+    "acronym": "TD13",
+    "mission_name": "Tracking and Data Relay Satellites (TDRS)",
+    "center_agency": "GSFC",
+    "type": "LEOP",
+    "launch_date": "8/18/17",
+    "end_date": "8/3/27"
+  }
+]

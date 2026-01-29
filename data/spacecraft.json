@@ -1,1458 +1,725 @@
 {
-    "THB": {
-        "friendlyName": "Acceleration, Reconnection, Turbulence and Electrodynamics of Moon's Interaction with the Sun (ARTEMIS; THB)",
-        "centerOrAgency": "GSFC",
-        "mim": "K. Yetter",
-        "missionManager": "Deron Pease",
-        "programExec": "Jeffrey Hayes",
-        "nope": "J. Lippincott",
-        "noa": "NA",
-        "level": "",
-        "pdse": "S. Nabhan",
-        "scheduleTeam": "SSL/ UC Berkeley",
-        "scheduler": "Greg Picard",
-        "reference": "THB"
-    },
-    "THC": {
-        "friendlyName": "Acceleration, Reconnection, Turbulence and Electrodynamics of Moon's Interaction with the Sun (ARTEMIS; THC)",
-        "centerOrAgency": "GSFC",
-        "mim": "K. Yetter",
-        "missionManager": "Deron Pease",
-        "programExec": "Jeffrey Hayes",
-        "nope": "J. Lippincott",
-        "noa": "NA",
-        "level": "",
-        "pdse": "S. Nabhan",
-        "scheduleTeam": "SSL/ UC Berkeley",
-        "scheduler": "Greg Picard",
-        "reference": "THB"
-    },
-    "ACE": {
-        "friendlyName": "Advanced Composition Explorer (ACE)",
-        "centerOrAgency": "GSFC",
-        "mim": "S. Kwan",
-        "missionManager": "Chol Chang",
-        "programExec": "Jeffrey Hayes",
-        "nope": "V. Petrovich",
-        "noa": "J. Lippincott",
-        "level": "NA",
-        "pdse": "M. Sarrel",
-        "scheduleTeam": "SSMO",
-        "scheduler": "A.Kniepkamp",
-        "reference": ""
-    },
-    "AIRS": {
-        "friendlyName": "AIRS",
-        "centerOrAgency": "JPL",
-        "mim": "N/A",
-        "missionManager": "Thomas Pagano",
-        "programExec": "Tony Carro",
-        "nope": "",
-        "noa": "",
-        "level": "",
-        "pdse": "B. Buckland",
-        "scheduleTeam": "",
-        "scheduler": "",
-        "reference": ""
-    },
-    "PLC": {
-        "friendlyName": "Akatsuki/Planet-C (PLC)",
-        "centerOrAgency": "JAXA",
-        "mim": "K. Yetter",
-        "missionManager": "Nobuaki Ishii",
-        "programExec": "",
-        "nope": "",
-        "noa": "",
-        "level": "NA",
-        "pdse": "R. Sweet",
-        "scheduleTeam": "MRSS",
-        "scheduler": "R. Mitchell",
-        "reference": ""
-    },
-    "B101": {
-        "friendlyName": "Blue Moon Mark 1 SN1",
-        "centerOrAgency": "Blue Origin",
-        "mim": "C. Miyamoto",
-        "missionManager": "Paul Brower",
-        "programExec": "Jeri Law",
-        "nope": "J. Adams",
-        "noa": "J. Suarez",
-        "level": "",
-        "pdse": "S. Nabhan",
-        "scheduleTeam": "MRSS",
-        "scheduler": "",
-        "reference": ""
-    },
-    "B102": {
-        "friendlyName": "Blue Moon Mark 1 SN2",
-        "centerOrAgency": "Blue Origin",
-        "mim": "C. Miyamoto",
-        "missionManager": "Paul Brower",
-        "programExec": "Jeri Law",
-        "nope": "J. Suarez",
-        "noa": "N. Margaros",
-        "level": "",
-        "pdse": "S. Nabhan",
-        "scheduleTeam": "MRSS",
-        "scheduler": "",
-        "reference": ""
-    },
-    "EM2": {
-        "friendlyName": "Orion 2",
-        "centerOrAgency": "JSC",
-        "mim": "K. Harmon",
-        "missionManager": "Wayne Jermstad",
-        "programExec": "Amit Kshatriya",
-        "nope": "J. Velasco",
-        "noa": "S. Wright",
-        "level": "1",
-        "pdse": "S. Nabhan",
-        "scheduleTeam": "MRSS",
-        "scheduler": "R. Cors",
-        "reference": ""
-    },
-    "EM3": {
-        "friendlyName": "Orion 3",
-        "centerOrAgency": "JSC",
-        "mim": "K. Harmon",
-        "missionManager": "Wayne Jermstad",
-        "programExec": "Amit Kshatriya",
-        "nope": "TBD",
-        "noa": "S. Wright",
-        "level": "1",
-        "pdse": "S. Nabhan",
-        "scheduleTeam": "MRSS",
-        "scheduler": "R. Cors",
-        "reference": ""
-    },
-    "BEPI": {
-        "friendlyName": "Bepi-Columbo",
-        "centerOrAgency": "ESA",
-        "mim": "K. Buckmaster",
-        "missionManager": "Daniel Firre",
-        "programExec": "",
-        "nope": "J. Lippincott",
-        "noa": "NA",
-        "level": "",
-        "pdse": "B. Buckland",
-        "scheduleTeam": "MRSS",
-        "scheduler": "K. Peich",
-        "reference": ""
-    },
-    "BIOS": {
-        "friendlyName": "BioSentinel (BIOS)",
-        "centerOrAgency": "ARC",
-        "mim": "C. Miyamoto",
-        "missionManager": "Marcie Smith",
-        "programExec": "Jitendra Joshi",
-        "nope": "E. Monte de Ramos",
-        "noa": "J. Faucher",
-        "level": "",
-        "pdse": "S. Nabhan",
-        "scheduleTeam": "MRSS",
-        "scheduler": "A. Spanier",
-        "reference": ""
-    },
-    "CMA": {
-        "friendlyName": "Caltech Mission to Apophis (CMA)",
-        "centerOrAgency": "Caltech",
-        "mim": "T. Rosette",
-        "missionManager": "",
-        "programExec": "",
-        "nope": "",
-        "noa": "",
-        "level": "1",
-        "pdse": "",
-        "scheduleTeam": "MRSS",
-        "scheduler": "",
-        "reference": ""
-    },
-    "CHDR": {
-        "friendlyName": "Chandra X-Ray Observatory",
-        "centerOrAgency": "MSFC",
-        "mim": "K. Yetter",
-        "missionManager": "Tom Aldcroft",
-        "programExec": "Edwin Griego",
-        "nope": "V. Petrovich",
-        "noa": "J. Suarez",
-        "level": "",
-        "pdse": "S. Nabhan",
-        "scheduleTeam": "Chandra",
-        "scheduler": "",
-        "reference": ""
-    },
-    "CAPS": {
-        "friendlyName": "Cislunar Autonomous Positioning System Technology Operations and Navigation Experiment (CAPSTONE)",
-        "centerOrAgency": "Commercial",
-        "mim": "S. Kwan",
-        "missionManager": "Hannah Umansky",
-        "programExec": "",
-        "nope": "E. Monte de Ramos",
-        "noa": "J. Suarez",
-        "level": "3",
-        "pdse": "S. Nabhan",
-        "scheduleTeam": "MRSS",
-        "scheduler": "D. Watson",
-        "reference": ""
-    },
-    "DAVINCI": {
-        "friendlyName": "DAVINCI",
-        "centerOrAgency": "GSFC",
-        "mim": "S. Asmar",
-        "missionManager": "Kyle Martin",
-        "programExec": "Andrea Riley",
-        "nope": "J. Suarez",
-        "noa": "TBD",
-        "level": "",
-        "pdse": "",
-        "scheduleTeam": "",
-        "scheduler": "",
-        "reference": ""
-    },
-    "DSCO": {
-        "friendlyName": "Deep Space Climate Observatory (DSCOVR)",
-        "centerOrAgency": "GSFC",
-        "mim": "K. Buckmaster",
-        "missionManager": "Amanda Raab/Rich Burns",
-        "programExec": "Quang-Viet Nguyen",
-        "nope": "V. Petrovich",
-        "noa": "J. Suarez",
-        "level": "NA",
-        "pdse": "B. Buckland",
-        "scheduleTeam": "DSCO",
-        "scheduler": "",
-        "reference": ""
-    },
-    "DFLY": {
-        "friendlyName": "Dragonfly",
-        "centerOrAgency": "APL",
-        "mim": "K. Yetter",
-        "missionManager": "Alice Berman/Peter Bedini",
-        "programExec": "Bendkowski Hilton",
-        "nope": "H. Minervini",
-        "noa": "N. Margaros",
-        "level": "1",
-        "pdse": "G. Razo",
-        "scheduleTeam": "MRSS",
-        "scheduler": "A.Kniepkamp",
-        "reference": ""
-    },
-    "ERO": {
-        "friendlyName": "Earth Return Orbiter (ERO)",
-        "centerOrAgency": "ESA",
-        "mim": "K. Buckmaster",
-        "missionManager": "Tiago Loureiro",
-        "programExec": "",
-        "nope": "J. Faucher",
-        "noa": "TBD",
-        "level": "1",
-        "pdse": "",
-        "scheduleTeam": "",
-        "scheduler": "",
-        "reference": ""
-    },
-    "EMM": {
-        "friendlyName": "Emirate Mars Mission (EMM)",
-        "centerOrAgency": "UAE",
-        "mim": "S. Zadourian",
-        "missionManager": "Michael Packard",
-        "programExec": "",
-        "nope": "S. Wright",
-        "noa": "J. Lippincott",
-        "level": "1",
-        "pdse": "S. Nabhan",
-        "scheduleTeam": "MRSS",
-        "scheduler": "R. Mitchell",
-        "reference": ""
-    },
-    "ESCB": {
-        "friendlyName": "Escape and Plasma Acceleration and Dynamics Explorers (EscaPADE) Blue",
-        "centerOrAgency": "MSFC/UC Berkley",
-        "mim": "S. Kwan",
-        "missionManager": "Glenn Iona",
-        "programExec": "Alan Zide",
-        "nope": "L. Nguyen",
-        "noa": "J. Lippincott",
-        "level": "3",
-        "pdse": "G. Lucena",
-        "scheduleTeam": "MRSS",
-        "scheduler": "A. Quinain",
-        "reference": "ESCB-ESCG"
-    },
-    "ESCG": {
-        "friendlyName": "Escape and Plasma Acceleration and Dynamics Explorers (EscaPADE) Gold",
-        "centerOrAgency": "MSFC/UC Berkley",
-        "mim": "S. Kwan",
-        "missionManager": "Glenn Iona",
-        "programExec": "Alan Zide",
-        "nope": "L. Nguyen",
-        "noa": "J. Lippincott",
-        "level": "3",
-        "pdse": "G. Lucena",
-        "scheduleTeam": "MRSS",
-        "scheduler": "A. Quinain",
-        "reference": "ESCB-ESCG"
-    },
-    "EUCL": {
-        "friendlyName": "Euclid",
-        "centerOrAgency": "ESA",
-        "mim": "S. Asmar",
-        "missionManager": "",
-        "programExec": "",
-        "nope": "J. Lippincott",
-        "noa": "TBD",
-        "level": "",
-        "pdse": "",
-        "scheduleTeam": "",
-        "scheduler": "",
-        "reference": ""
-    },
-    "EURC": {
-        "friendlyName": "Europa Clipper (EURC)",
-        "centerOrAgency": "JPL",
-        "mim": "K. Buckmaster",
-        "missionManager": "Liz Johnson",
-        "programExec": "Joan Salute Karen Gelmis",
-        "nope": "J. Adams",
-        "noa": "N. Margaros",
-        "level": "1",
-        "pdse": "M. Sarrel",
-        "scheduleTeam": "MRSS",
-        "scheduler": "M. Bugayong",
-        "reference": ""
-    },
-    "TGO": {
-        "friendlyName": "ExoMars Trace Gas Observatory (TGO)",
-        "centerOrAgency": "ESA",
-        "mim": "K. Buckmaster",
-        "missionManager": "Peter Schmitz",
-        "programExec": "Ramon DePaula",
-        "nope": "J. Velasco",
-        "noa": "V. Petrovich",
-        "level": "NA",
-        "pdse": "B. Buckland",
-        "scheduleTeam": "MRSS",
-        "scheduler": "E. Gonzalez",
-        "reference": ""
-    },
-    "EUS1": {
-        "friendlyName": "Exploration Upper Stage (EUS) 1",
-        "centerOrAgency": "JSC",
-        "mim": "K. Lee",
-        "missionManager": "Ted Kenny",
-        "programExec": "",
-        "nope": "W. Bernlohr",
-        "noa": "R. Morgan",
-        "level": "1",
-        "pdse": "",
-        "scheduleTeam": "",
-        "scheduler": "",
-        "reference": ""
-    },
-    "GWP": {
-        "friendlyName": "Gateway (GWP)",
-        "centerOrAgency": "JSC",
-        "mim": "S. Kwan",
-        "missionManager": "Tim Horvath",
-        "programExec": "",
-        "nope": "E. Monte de Ramos",
-        "noa": "J. Liu",
-        "level": "",
-        "pdse": "S. Nabhan",
-        "scheduleTeam": "",
-        "scheduler": "",
-        "reference": ""
-    },
-    "CGO": {
-        "friendlyName": "Global Lyman-alpha Imagers of the Dynamic Exosphere (Carruthers Geocorona Observatory)",
-        "centerOrAgency": "UCB",
-        "mim": "T. Rosette",
-        "missionManager": "Eugene Guerrero-Martin/Rick Evans",
-        "programExec": "Alicia Mendoza-Hill",
-        "nope": "J. Suarez",
-        "noa": "N. Margaros",
-        "level": "2",
-        "pdse": "B. Buckland",
-        "scheduleTeam": "SSL/ UC Berkley",
-        "scheduler": "",
-        "reference": ""
-    },
-    "AGM1": {
-        "friendlyName": "Griffin Lander",
-        "centerOrAgency": "Astrobotic",
-        "mim": "C. Miyamoto",
-        "missionManager": "Tom Garvey",
-        "programExec": "Zach Pirtle",
-        "nope": "R. Morgan",
-        "noa": "N. Margaros",
-        "level": "",
-        "pdse": "D. Hanks",
-        "scheduleTeam": "MRSS",
-        "scheduler": "A. Spanier",
-        "reference": ""
-    },
-    "HYB2": {
-        "friendlyName": "Hayabusa-2 (HYB2)",
-        "centerOrAgency": "JAXA",
-        "mim": "K. Yetter",
-        "missionManager": "",
-        "programExec": "Tony Carro",
-        "nope": "W. Bernlohr",
-        "noa": "R. Morgan",
-        "level": "NA",
-        "pdse": "R. Sweet",
-        "scheduleTeam": "DSN",
-        "scheduler": "",
-        "reference": ""
-    },
-    "HERA": {
-        "friendlyName": "Hera",
-        "centerOrAgency": "ESA",
-        "mim": "K. Buckmaster",
-        "missionManager": "Sylvain Lodiot",
-        "programExec": "",
-        "nope": "J. Lippincott",
-        "noa": "R. Morgan",
-        "level": "",
-        "pdse": "G. Lucena",
-        "scheduleTeam": "",
-        "scheduler": "",
-        "reference": ""
-    },
-    "HST": {
-        "friendlyName": "Hubble",
-        "centerOrAgency": "GSFC",
-        "mim": "N/A",
-        "missionManager": "",
-        "programExec": "",
-        "nope": "",
-        "noa": "",
-        "level": "",
-        "pdse": "B. Buckland",
-        "scheduleTeam": "",
-        "scheduler": "",
-        "reference": ""
-    },
-    "SX01": {
-        "friendlyName": "SpaceX Starship Lander - Uncrewed",
-        "centerOrAgency": "SpaceX",
-        "mim": "C. Miyamoto",
-        "missionManager": "",
-        "programExec": "",
-        "nope": "E. Monte De Ramos",
-        "noa": "W. Bernlohr",
-        "level": "1",
-        "pdse": "B. Buckland",
-        "scheduleTeam": "",
-        "scheduler": "",
-        "reference": ""
-    },
-    "SX02": {
-        "friendlyName": "SpaceX Starship Lander - Crewed",
-        "centerOrAgency": "SpaceX",
-        "mim": "C. Miyamoto",
-        "missionManager": "",
-        "programExec": "",
-        "nope": "R. Morgan",
-        "noa": "W. Bernlohr",
-        "level": "",
-        "pdse": "",
-        "scheduleTeam": "",
-        "scheduler": "",
-        "reference": ""
-    },
-    "IMAP": {
-        "friendlyName": "Interstellar Mapping and Acceleration Probe (IMAP)",
-        "centerOrAgency": "APL",
-        "mim": "K. Harmon",
-        "missionManager": "Kimberly J Ord",
-        "programExec": "Bradley Williams",
-        "nope": "W. Bernlohr",
-        "noa": "J. Lippincott",
-        "level": "1",
-        "pdse": "R. Sweet",
-        "scheduleTeam": "SSMO",
-        "scheduler": "",
-        "reference": ""
-    },
-    "IM3": {
-        "friendlyName": "Intuitive Machines 3 (PRISM)",
-        "centerOrAgency": "Commercial",
-        "mim": "T. Hofmann",
-        "missionManager": "Jason Soloff",
-        "programExec": "",
-        "nope": "J. Adams",
-        "noa": "E. Monte de Ramos",
-        "level": "3",
-        "pdse": "S. Nabhan",
-        "scheduleTeam": "DSN",
-        "scheduler": "",
-        "reference": ""
-    },
-    "IM4": {
-        "friendlyName": "Intuitive Machines 4",
-        "centerOrAgency": "Commercial",
-        "mim": "T. Hofmann",
-        "missionManager": "",
-        "programExec": "",
-        "nope": "H. Minervini",
-        "noa": "TBD",
-        "level": "",
-        "pdse": "",
-        "scheduleTeam": "",
-        "scheduler": "",
-        "reference": ""
-    },
-    "JWST": {
-        "friendlyName": "James Webb Space Telescope (JWST)",
-        "centerOrAgency": "GSFC",
-        "mim": "S. Kwan",
-        "missionManager": "Carl Star",
-        "programExec": "Alan Johns",
-        "nope": "L. Nguyen",
-        "noa": "J. Suarez",
-        "level": "2",
-        "pdse": "S. Nabhan",
-        "scheduleTeam": "MRSS",
-        "scheduler": "A. Spanier",
-        "reference": ""
-    },
-    "JNO": {
-        "friendlyName": "Juno (JNO)",
-        "centerOrAgency": "JPL",
-        "mim": "A. Allbaugh",
-        "missionManager": "John Bordi/Emily Stough",
-        "programExec": "Adriana Ocampo",
-        "nope": "V. Petrovich",
-        "noa": "S. Wright",
-        "level": "NA",
-        "pdse": "J. Makihara",
-        "scheduleTeam": "MRSS",
-        "scheduler": "C. Sorenson",
-        "reference": ""
-    },
-    "KPLO": {
-        "friendlyName": "Korea Pathfinder Lunar Orbiter (KPLO)",
-        "centerOrAgency": "KARI",
-        "mim": "S. Kwan",
-        "missionManager": "Dae Gwan Kim, KARI",
-        "programExec": "John Guidi",
-        "nope": "J. Adams",
-        "noa": "L. Nguyen",
-        "level": "1",
-        "pdse": "M. Sarrel",
-        "scheduleTeam": "MRSS",
-        "scheduler": "D. Mueller-Leclerc",
-        "reference": ""
-    },
-    "LEMS": {
-        "friendlyName": "Lunar Exploration Monitoring Station (LMA3)",
-        "centerOrAgency": "GSFC",
-        "mim": "T. Rosette",
-        "missionManager": "",
-        "programExec": "",
-        "nope": "E. Monte De Ramos",
-        "noa": "J. Liu",
-        "level": "",
-        "pdse": "",
-        "scheduleTeam": "DSN",
-        "scheduler": "",
-        "reference": ""
-    },
-    "LUCY": {
-        "friendlyName": "Lucy",
-        "centerOrAgency": "GSFC",
-        "mim": "Z. Benecken",
-        "missionManager": "Devin Poland",
-        "programExec": "Donya Douglas - Bradhaw",
-        "nope": "J. Adams",
-        "noa": "J. Suarez",
-        "level": "NA",
-        "pdse": "B. Buckland",
-        "scheduleTeam": "MRSS",
-        "scheduler": "D. Mueller-Leclerc",
-        "reference": ""
-    },
-    "LEV1": {
-        "friendlyName": "Lunar Excursion Vehicle (LEV1)",
-        "centerOrAgency": "JAXA",
-        "mim": "K. Yetter",
-        "missionManager": "Hashimoto, Tatsuaki",
-        "programExec": "Jay Jenkins, Angela Melito",
-        "nope": "",
-        "noa": "",
-        "level": "TBD",
-        "pdse": "S. Nabhan",
-        "scheduleTeam": "MRSS",
-        "scheduler": "R. Cors",
-        "reference": ""
-    },
-    "LUPX": {
-        "friendlyName": "Lunar Polar Exploration Mission (LUPEX)",
-        "centerOrAgency": "JAXA",
-        "mim": "K. Yetter",
-        "missionManager": "",
-        "programExec": "",
-        "nope": "H. Minervini",
-        "noa": "TBD",
-        "level": "1",
-        "pdse": "B. Buckland",
-        "scheduleTeam": "",
-        "scheduler": "",
-        "reference": ""
-    },
-    "LRO": {
-        "friendlyName": "Lunar Reconnaisance Orbiter (LRO)",
-        "centerOrAgency": "GSFC",
-        "mim": "K. Buckmaster",
-        "missionManager": "Francisco Molina",
-        "programExec": "Gordon Johnston",
-        "nope": "S. Wright",
-        "noa": "J. Lippincott",
-        "level": "",
-        "pdse": "S. Nabhan",
-        "scheduleTeam": "SSMO",
-        "scheduler": "",
-        "reference": ""
-    },
-    "LTV": {
-        "friendlyName": "Lunar Terrain Vehicles (LTV)",
-        "centerOrAgency": "CLPS",
-        "mim": "S. Asmar",
-        "missionManager": "",
-        "programExec": "",
-        "nope": "",
-        "noa": "",
-        "level": "",
-        "pdse": "",
-        "scheduleTeam": "",
-        "scheduler": "",
-        "reference": ""
-    },
-    "MMS1": {
-        "friendlyName": "Magnetospheric MultiScale (MMS 1)",
-        "centerOrAgency": "GSFC",
-        "mim": "K. Buckmaster",
-        "missionManager": "Jim Clapsadle",
-        "programExec": "Jeff Hayes",
-        "nope": "V. Petrovich",
-        "noa": "L. Nguyen",
-        "level": "NA",
-        "pdse": "M. Sarrel",
-        "scheduleTeam": "SSMO",
-        "scheduler": "",
-        "reference": "MMS"
-    },
-    "MMS2": {
-        "friendlyName": "Magnetospheric MultiScale (MMS 2)",
-        "centerOrAgency": "GSFC",
-        "mim": "K. Buckmaster",
-        "missionManager": "Jim Clapsadle",
-        "programExec": "Jeff Hayes",
-        "nope": "V. Petrovich",
-        "noa": "L. Nguyen",
-        "level": "NA",
-        "pdse": "M. Sarrel",
-        "scheduleTeam": "SSMO",
-        "scheduler": "",
-        "reference": "MMS"
-    },
-    "MMS3": {
-        "friendlyName": "Magnetospheric MultiScale (MMS 3)",
-        "centerOrAgency": "GSFC",
-        "mim": "K. Buckmaster",
-        "missionManager": "Jim Clapsadle",
-        "programExec": "Jeff Hayes",
-        "nope": "V. Petrovich",
-        "noa": "L. Nguyen",
-        "level": "NA",
-        "pdse": "M. Sarrel",
-        "scheduleTeam": "SSMO",
-        "scheduler": "",
-        "reference": "MMS"
-    },
-    "MMS4": {
-        "friendlyName": "Magnetospheric MultiScale (MMS 4)",
-        "centerOrAgency": "GSFC",
-        "mim": "K. Buckmaster",
-        "missionManager": "Jim Clapsadle",
-        "programExec": "Jeff Hayes",
-        "nope": "V. Petrovich",
-        "noa": "L. Nguyen",
-        "level": "NA",
-        "pdse": "M. Sarrel",
-        "scheduleTeam": "SSMO",
-        "scheduler": "",
-        "reference": "MMS"
-    },
-    "M01O": {
-        "friendlyName": "Mars '01 Odyssey",
-        "centerOrAgency": "JPL",
-        "mim": "A. Allbaugh",
-        "missionManager": "Glen Havens/Jared Call",
-        "programExec": "Ramon DePaula",
-        "nope": "J. Lippincott",
-        "noa": "W. Bernlohr",
-        "level": "",
-        "pdse": "R. Sweet",
-        "scheduleTeam": "MRSS",
-        "scheduler": "E. Gonzalez",
-        "reference": ""
-    },
-    "M20": {
-        "friendlyName": "Mars 2020",
-        "centerOrAgency": "JPL",
-        "mim": "A. Allbaugh",
-        "missionManager": "Robert Hogg/Nagin Cox",
-        "programExec": "",
-        "nope": "J. Velasco",
-        "noa": "V. Petrovich",
-        "level": "",
-        "pdse": "B. Buckland",
-        "scheduleTeam": "MRSS",
-        "scheduler": "J. Moran",
-        "reference": ""
-    },
-    "MVN": {
-        "friendlyName": "Mars Atmosphere and Volatile EvolutioN (MAVEN)",
-        "centerOrAgency": "GSFC",
-        "mim": "S. Waldherr",
-        "missionManager": "John Nagy",
-        "programExec": "Ramon De Paula",
-        "nope": "H. Minervini",
-        "noa": "V. Petrovich",
-        "level": "NA",
-        "pdse": "R. Sweet",
-        "scheduleTeam": "MRSS",
-        "scheduler": "D. Watson",
-        "reference": ""
-    },
-    "MEX": {
-        "friendlyName": "Mars Express Orbiter (MEX)",
-        "centerOrAgency": "ESA",
-        "mim": "K. Buckmaster",
-        "missionManager": "James Godfrey",
-        "programExec": "David Lavery",
-        "nope": "V. Petrovich",
-        "noa": "W. Bernlohr",
-        "level": "",
-        "pdse": "B. Buckland",
-        "scheduleTeam": "MRSS",
-        "scheduler": "F. Sherrick",
-        "reference": ""
-    },
-    "MRO": {
-        "friendlyName": "Mars Reconnaissance Orbiter (MRO)",
-        "centerOrAgency": "JPL",
-        "mim": "S. Waldherr",
-        "missionManager": "Paul Fiesler",
-        "programExec": "Ramon DePaula",
-        "nope": "V. Petrovich",
-        "noa": "W. Bernlohr",
-        "level": "NA",
-        "pdse": "R. Sweet",
-        "scheduleTeam": "MRSS",
-        "scheduler": "J. Moran",
-        "reference": ""
-    },
-    "MSL": {
-        "friendlyName": "Mars Science Laboratory (MSL Curiosity)",
-        "centerOrAgency": "JPL",
-        "mim": "A. Allbaugh",
-        "missionManager": "Andrew Mishkin/Stephanie Oij",
-        "programExec": "Nathan Barba",
-        "nope": "L. Nguyen",
-        "noa": "V. Petrovich",
-        "level": "NA",
-        "pdse": "R. Sweet",
-        "scheduleTeam": "",
-        "scheduler": "A. Quinain",
-        "reference": ""
-    },
-    "MMX": {
-        "friendlyName": "Martian Moons eXploration (MMX)",
-        "centerOrAgency": "JAXA",
-        "mim": "K. Yetter",
-        "missionManager": "",
-        "programExec": "",
-        "nope": "R. Morgan",
-        "noa": "E. Grace Monte de",
-        "level": "",
-        "pdse": "S. Nabhan",
-        "scheduleTeam": "MRSS",
-        "scheduler": "",
-        "reference": ""
-    },
-    "MAX": {
-        "friendlyName": "Multi Asteroid Explorer (MAX)",
-        "centerOrAgency": "UAE",
-        "mim": "S. Zadourian",
-        "missionManager": "",
-        "programExec": "",
-        "nope": "H. Minervini",
-        "noa": "TBD",
-        "level": "",
-        "pdse": "",
-        "scheduleTeam": "",
-        "scheduler": "",
-        "reference": ""
-    },
-    "NEOS": {
-        "friendlyName": "Near Earth Object Surveyor",
-        "centerOrAgency": "JPL",
-        "mim": "A. Allbaugh",
-        "missionManager": "Mark Rokey",
-        "programExec": "",
-        "nope": "J. Suarez",
-        "noa": "J. Adams",
-        "level": "2",
-        "pdse": "M. Sarrel",
-        "scheduleTeam": "MRSS",
-        "scheduler": "",
-        "reference": ""
-    },
-    "NHPC": {
-        "friendlyName": "New Horizon Pluto-Charon (NHPC)",
-        "centerOrAgency": "APL",
-        "mim": "K. Harmon",
-        "missionManager": "Alice Bowman",
-        "programExec": "Adriana Ocampo",
-        "nope": "J. Velasco",
-        "noa": "V. Petrovich",
-        "level": "NA",
-        "pdse": "M. Sarrel",
-        "scheduleTeam": "MRSS",
-        "scheduler": "J. Ludwig",
-        "reference": ""
-    },
-    "ORX": {
-        "friendlyName": "Origins, Spectral Interpretation, Resource Identification, Security, Regolith Explorer (OSIRIS-APEX-ORX)",
-        "centerOrAgency": "GSFC",
-        "mim": "K. Buckmaster",
-        "missionManager": "Andy Calloway",
-        "programExec": "Gordon Johnston",
-        "nope": "E. Monte de Ramos",
-        "noa": "J. Liu",
-        "level": "1",
-        "pdse": "R. Sweet",
-        "scheduleTeam": "MRSS",
-        "scheduler": "J. Ludwig",
-        "reference": ""
-    },
-    "SPP": {
-        "friendlyName": "Parker Solar Probe (PSP)(SPP)",
-        "centerOrAgency": "APL",
-        "mim": "K. Harmon",
-        "missionManager": "Joshua Albers",
-        "programExec": "Joseph Smith",
-        "nope": "J. Adams",
-        "noa": "L. Nguyen",
-        "level": "NA",
-        "pdse": "M. Sarrel",
-        "scheduleTeam": "SSMO",
-        "scheduler": "",
-        "reference": "SPP/PSP"
-    },
-    "PSYC": {
-        "friendlyName": "Psyche (PSYC)",
-        "centerOrAgency": "JPL",
-        "mim": "S. Waldherr",
-        "missionManager": "Tim Weise",
-        "programExec": "Bill Knopf",
-        "nope": "J. Velasco",
-        "noa": "W. Bernlohr",
-        "level": "1",
-        "pdse": "M. Sarrel",
-        "scheduleTeam": "MRSS",
-        "scheduler": "M. Bugayong",
-        "reference": ""
-    },
-    "RLVM": {
-        "friendlyName": "Rocket Lab Venus Mission",
-        "centerOrAgency": "Rocket Lab",
-        "mim": "A. Allbaugh",
-        "missionManager": "Richard French",
-        "programExec": "Michael Lienhard",
-        "nope": "W. Bernlohr",
-        "noa": "S. Wright",
-        "level": "",
-        "pdse": "R. Sweet",
-        "scheduleTeam": "",
-        "scheduler": "",
-        "reference": ""
-    },
-    "RST": {
-        "friendlyName": "Roman Space Telscope (RST)",
-        "centerOrAgency": "GSFC",
-        "mim": "S. Waldherr",
-        "missionManager": "Pat Crouse",
-        "programExec": "",
-        "nope": "W. Bernlohr",
-        "noa": "L. Nguyen",
-        "level": "2",
-        "pdse": "S. Nabhan",
-        "scheduleTeam": "SSMO",
-        "scheduler": "",
-        "reference": ""
-    },
-    "RFM": {
-        "friendlyName": "Rosalind Franklin",
-        "centerOrAgency": "ESA",
-        "mim": "K. Buckmaster",
-        "missionManager": "Tiago Loureiro",
-        "programExec": "",
-        "nope": "J. Adams",
-        "noa": "TBD",
-        "level": "",
-        "pdse": "",
-        "scheduleTeam": "MRSS",
-        "scheduler": "",
-        "reference": "EXMC"
-    },
-    "SRL": {
-        "friendlyName": "Sample Return Lander (SRL)",
-        "centerOrAgency": "JPL",
-        "mim": "S. Kwan",
-        "missionManager": "Joe Guinn",
-        "programExec": "",
-        "nope": "H. Minervini",
-        "noa": "N. Margaros",
-        "level": "1",
-        "pdse": "",
-        "scheduleTeam": "",
-        "scheduler": "",
-        "reference": ""
-    },
-    "SMAP": {
-        "friendlyName": "Soil Moisture Active/Passive (SMAP)",
-        "centerOrAgency": "JPL",
-        "mim": "N/A",
-        "missionManager": "Marla Thornton",
-        "programExec": "Jamie Wilson Wicks",
-        "nope": "",
-        "noa": "",
-        "level": "",
-        "pdse": "",
-        "scheduleTeam": "",
-        "scheduler": "",
-        "reference": ""
-    },
-    "SOHO": {
-        "friendlyName": "Solar and Heliospheric Observatory (SOHO)",
-        "centerOrAgency": "GSFC",
-        "mim": "S. Kwan",
-        "missionManager": "Mike Gardner",
-        "programExec": "Jeffrey Hayes",
-        "nope": "L. Nguyen",
-        "noa": "V. Petrovich",
-        "level": "NA",
-        "pdse": "M. Sarrel",
-        "scheduleTeam": "SSMO",
-        "scheduler": "",
-        "reference": ""
-    },
-    "STA": {
-        "friendlyName": "Solar TErrestrial RElations Observatory Ahead (STEREO-A;) (STA)",
-        "centerOrAgency": "APL",
-        "mim": "K. Harmon",
-        "missionManager": "Owen Dudley",
-        "programExec": "Jeffrey Hayes",
-        "nope": "L. Nguyen",
-        "noa": "J. Faucher",
-        "level": "NA",
-        "pdse": "M. Sarrel",
-        "scheduleTeam": "SSMO",
-        "scheduler": "",
-        "reference": ""
-    },
-    "SRBB": {
-        "friendlyName": "Sun Radio Interferometer Space Experiment (SunRISE) Bebop",
-        "centerOrAgency": "JPL",
-        "mim": "S. Waldherr",
-        "missionManager": "Jim Lux",
-        "programExec": "",
-        "nope": "E. Monte de Ramos",
-        "noa": "J. Faucher",
-        "level": "1",
-        "pdse": "S. Nabhan",
-        "scheduleTeam": "MRSS",
-        "scheduler": "A. Spanier",
-        "reference": "SunRise"
-    },
-    "SRED": {
-        "friendlyName": "Sun Radio Interferometer Space Experiment (SunRISE) Edward",
-        "centerOrAgency": "JPL",
-        "mim": "S. Waldherr",
-        "missionManager": "Jim Lux",
-        "programExec": "",
-        "nope": "E. Monte de Ramos",
-        "noa": "J. Faucher",
-        "level": "1",
-        "pdse": "S. Nabhan",
-        "scheduleTeam": "MRSS",
-        "scheduler": "A. Spanier",
-        "reference": "SunRise"
-    },
-    "SREI": {
-        "friendlyName": "Sun Radio Interferometer Space Experiment (SunRISE) Ein",
-        "centerOrAgency": "JPL",
-        "mim": "S. Waldherr",
-        "missionManager": "Jim Lux",
-        "programExec": "",
-        "nope": "E. Monte de Ramos",
-        "noa": "J. Faucher",
-        "level": "1",
-        "pdse": "S. Nabhan",
-        "scheduleTeam": "MRSS",
-        "scheduler": "A. Spanier",
-        "reference": "SunRise"
-    },
-    "SRFY": {
-        "friendlyName": "Sun Radio Interferometer Space Experiment (SunRISE) Faye",
-        "centerOrAgency": "JPL",
-        "mim": "S. Waldherr",
-        "missionManager": "Jim Lux",
-        "programExec": "",
-        "nope": "E. Monte de Ramos",
-        "noa": "J. Faucher",
-        "level": "1",
-        "pdse": "S. Nabhan",
-        "scheduleTeam": "MRSS",
-        "scheduler": "A. Spanier",
-        "reference": "SunRise"
-    },
-    "SRJT": {
-        "friendlyName": "Sun Radio Interferometer Space Experiment (SunRISE) Jet",
-        "centerOrAgency": "JPL",
-        "mim": "S. Waldherr",
-        "missionManager": "Jim Lux",
-        "programExec": "",
-        "nope": "E. Monte de Ramos",
-        "noa": "J. Faucher",
-        "level": "1",
-        "pdse": "S. Nabhan",
-        "scheduleTeam": "MRSS",
-        "scheduler": "A. Spanier",
-        "reference": "SunRise"
-    },
-    "SRSP": {
-        "friendlyName": "Sun Radio Interferometer Space Experiment (SunRISE) Spike",
-        "centerOrAgency": "JPL",
-        "mim": "S. Waldherr",
-        "missionManager": "Jim Lux",
-        "programExec": "",
-        "nope": "E. Monte de Ramos",
-        "noa": "J. Faucher",
-        "level": "1",
-        "pdse": "S. Nabhan",
-        "scheduleTeam": "MRSS",
-        "scheduler": "A. Spanier",
-        "reference": "SunRise"
-    },
-    "TESS": {
-        "friendlyName": "Transiting Exoplanet Survey Satellite (TESS)",
-        "centerOrAgency": "GSFC",
-        "mim": "C. Miyamoto",
-        "missionManager": "Reese Wynn",
-        "programExec": "John Hudiburg",
-        "nope": "W. Bernlohr",
-        "noa": "L. Nguyen",
-        "level": "",
-        "pdse": "S. Nabhan",
-        "scheduleTeam": "SSMO",
-        "scheduler": "",
-        "reference": ""
-    },
-    "VERITAS": {
-        "friendlyName": "VERITAS",
-        "centerOrAgency": "JPL",
-        "mim": "S. Asmar",
-        "missionManager": "Han Yu",
-        "programExec": "",
-        "nope": "",
-        "noa": "",
-        "level": "TBD",
-        "pdse": "",
-        "scheduleTeam": "",
-        "scheduler": "",
-        "reference": ""
-    },
-    "VGR1": {
-        "friendlyName": "Voyager 1",
-        "centerOrAgency": "JPL",
-        "mim": "S. Zadourian",
-        "missionManager": "Suzanne Dodd",
-        "programExec": "Jeffrey Hayes",
-        "nope": "J. Lippincott",
-        "noa": "R. Morgan",
-        "level": "",
-        "pdse": "R. Sweet",
-        "scheduleTeam": "MRSS",
-        "scheduler": "J. Saucedo",
-        "reference": ""
-    },
-    "VGR2": {
-        "friendlyName": "Voyager 2",
-        "centerOrAgency": "JPL",
-        "mim": "S. Zadourian",
-        "missionManager": "Suzanne Dodd",
-        "programExec": "Jeffrey Hayes",
-        "nope": "J. Lippincott",
-        "noa": "R. Morgan",
-        "level": "",
-        "pdse": "R. Sweet",
-        "scheduleTeam": "MRSS",
-        "scheduler": "J. Saucedo",
-        "reference": ""
-    },
-    "WIND": {
-        "friendlyName": "Wind",
-        "centerOrAgency": "GSFC",
-        "mim": "S. Kwan",
-        "missionManager": "Chol Chang",
-        "programExec": "Jeffrey Hayes",
-        "nope": "V. Petrovich",
-        "noa": "L. Nguyen",
-        "level": "",
-        "pdse": "B. Buckland",
-        "scheduleTeam": "SSMO",
-        "scheduler": "",
-        "reference": ""
-    },
-    "XMM": {
-        "friendlyName": "X-ray Multi-Mirror Mission (XMM)",
-        "centerOrAgency": "ESA",
-        "mim": "K. Buckmaster",
-        "missionManager": "Daniel Firre",
-        "programExec": "Jeffrey Hayes",
-        "nope": "V. Petrovich",
-        "noa": "J. Lippincott",
-        "level": "NA",
-        "pdse": "B. Buckland",
-        "scheduleTeam": "DSN",
-        "scheduler": "",
-        "reference": ""
-    },
-    "DSSR": {
-        "friendlyName": "DSN Solar System Radar (DSSR)",
-        "centerOrAgency": "JPL",
-        "mim": "S. Waldherr",
-        "missionManager": "",
-        "programExec": "",
-        "nope": "R. Morgan",
-        "noa": "J. Liu",
-        "level": "",
-        "pdse": "",
-        "scheduleTeam": "DSN",
-        "scheduler": "",
-        "reference": ""
-    },
-    "EGS": {
-        "friendlyName": "European and Global VLBI Systems (EGS)",
-        "centerOrAgency": "JPL",
-        "mim": "S. Waldherr",
-        "missionManager": "",
-        "programExec": "Barry Geldzahler",
-        "nope": "J. Liu",
-        "noa": "R. Morgan",
-        "level": "",
-        "pdse": "B. Buckland",
-        "scheduleTeam": "DSN",
-        "scheduler": "",
-        "reference": ""
-    },
-    "HCRA": {
-        "friendlyName": "Host Country Radio Astronomy (HCRA)",
-        "centerOrAgency": "JPL",
-        "mim": "S. Waldherr",
-        "missionManager": "",
-        "programExec": "Barry Geldzahler",
-        "nope": "J. Liu",
-        "noa": "R. Morgan",
-        "level": "",
-        "pdse": "B. Buckland",
-        "scheduleTeam": "DSN",
-        "scheduler": "",
-        "reference": ""
-    },
-    "GBRA": {
-        "friendlyName": "Ground Based Radio Astronomy (GBRA)",
-        "centerOrAgency": "JPL",
-        "mim": "S. Waldherr",
-        "missionManager": "",
-        "programExec": "Barry Geldzahler",
-        "nope": "J. Suarez",
-        "noa": "S. Wright",
-        "level": "",
-        "pdse": "B. Buckland",
-        "scheduleTeam": "DSN",
-        "scheduler": "",
-        "reference": ""
-    },
-    "GSSR": {
-        "friendlyName": "GSSR",
-        "centerOrAgency": "JPL",
-        "mim": "S. Waldherr",
-        "missionManager": "",
-        "programExec": "",
-        "nope": "R. Morgan",
-        "noa": "J. Liu",
-        "level": "",
-        "pdse": "B. Buckland",
-        "scheduleTeam": "MRSS",
-        "scheduler": "D. Mueller-Leclerc",
-        "reference": ""
-    },
-    "RFC": {
-        "friendlyName": "Reference Frame Calib. RFC",
-        "centerOrAgency": "JPL",
-        "mim": "S. Waldherr",
-        "missionManager": "",
-        "programExec": "",
-        "nope": "J. Faucher",
-        "noa": "S. Wright",
-        "level": "",
-        "pdse": "B. Buckland",
-        "scheduleTeam": "DSN",
-        "scheduler": "",
-        "reference": ""
-    },
-    "SGP": {
-        "friendlyName": "Space Geodesy Program SGP",
-        "centerOrAgency": "GSFC",
-        "mim": "S. Waldherr",
-        "missionManager": "",
-        "programExec": "",
-        "nope": "J. Liu",
-        "noa": "R. Morgan",
-        "level": "",
-        "pdse": "",
-        "scheduleTeam": "DSN",
-        "scheduler": "",
-        "reference": ""
-    },
-    "TDR6": {
-        "friendlyName": "TDRS 6",
-        "centerOrAgency": "GSFC",
-        "mim": "S. Waldherr",
-        "missionManager": "",
-        "programExec": "",
-        "nope": "J. Velasco",
-        "noa": "J. Lippincott",
-        "level": "NA",
-        "pdse": "B. Buckland",
-        "scheduleTeam": "DSN",
-        "scheduler": "",
-        "reference": "TDRS"
-    },
-    "TDR7": {
-        "friendlyName": "TDRS 7",
-        "centerOrAgency": "GSFC",
-        "mim": "S. Waldherr",
-        "missionManager": "",
-        "programExec": "",
-        "nope": "J. Velasco",
-        "noa": "J. Lippincott",
-        "level": "NA",
-        "pdse": "B. Buckland",
-        "scheduleTeam": "DSN",
-        "scheduler": "",
-        "reference": "TDRS"
-    },
-    "TDR8": {
-        "friendlyName": "TDRS 8",
-        "centerOrAgency": "GSFC",
-        "mim": "S. Waldherr",
-        "missionManager": "",
-        "programExec": "",
-        "nope": "J. Velasco",
-        "noa": "J. Lippincott",
-        "level": "NA",
-        "pdse": "B. Buckland",
-        "scheduleTeam": "DSN",
-        "scheduler": "",
-        "reference": "TDRS"
-    },
-    "TDR9": {
-        "friendlyName": "TDRS 9",
-        "centerOrAgency": "GSFC",
-        "mim": "S. Waldherr",
-        "missionManager": "",
-        "programExec": "",
-        "nope": "J. Velasco",
-        "noa": "J. Lippincott",
-        "level": "NA",
-        "pdse": "B. Buckland",
-        "scheduleTeam": "DSN",
-        "scheduler": "",
-        "reference": "TDRS"
-    },
-    "TD10": {
-        "friendlyName": "TDRS 10",
-        "centerOrAgency": "GSFC",
-        "mim": "S. Waldherr",
-        "missionManager": "",
-        "programExec": "",
-        "nope": "J. Velasco",
-        "noa": "J. Lippincott",
-        "level": "NA",
-        "pdse": "B. Buckland",
-        "scheduleTeam": "DSN",
-        "scheduler": "",
-        "reference": "TDRS"
-    },
-    "TD11": {
-        "friendlyName": "TDRS 11",
-        "centerOrAgency": "GSFC",
-        "mim": "S. Waldherr",
-        "missionManager": "",
-        "programExec": "",
-        "nope": "J. Velasco",
-        "noa": "J. Lippincott",
-        "level": "NA",
-        "pdse": "B. Buckland",
-        "scheduleTeam": "DSN",
-        "scheduler": "",
-        "reference": "TDRS"
-    },
-    "TD12": {
-        "friendlyName": "TDRS 12",
-        "centerOrAgency": "GSFC",
-        "mim": "S. Waldherr",
-        "missionManager": "",
-        "programExec": "",
-        "nope": "J. Velasco",
-        "noa": "J. Lippincott",
-        "level": "NA",
-        "pdse": "B. Buckland",
-        "scheduleTeam": "DSN",
-        "scheduler": "",
-        "reference": "TDRS"
-    },
-    "TD13": {
-        "friendlyName": "TDRS 13",
-        "centerOrAgency": "GSFC",
-        "mim": "S. Waldherr",
-        "missionManager": "",
-        "programExec": "",
-        "nope": "J. Velasco",
-        "noa": "J. Lippincott",
-        "level": "NA",
-        "pdse": "B. Buckland",
-        "scheduleTeam": "DSN",
-        "scheduler": "",
-        "reference": "TDRS"
-    },
-    "INTG": {
-        "friendlyName": "International Gamma-Ray Astrophysics Laboratory (INTEGRAL)",
-        "centerOrAgency": "ESA",
-        "mim": "K. Buckmaster",
-        "missionManager": "Richard Southworth",
-        "programExec": "",
-        "nope": "",
-        "noa": "",
-        "level": "",
-        "pdse": "S. Nabhan",
-        "scheduleTeam": "DSN",
-        "scheduler": "",
-        "reference": ""
-    },
-    "JUICE": {
-        "friendlyName": "JUICE",
-        "centerOrAgency": "ESA",
-        "mim": "K. Buckmaster",
-        "missionManager": "",
-        "programExec": "",
-        "nope": "R. Morgan",
-        "noa": "L. Nguyen",
-        "level": "",
-        "pdse": "",
-        "scheduleTeam": "",
-        "scheduler": "",
-        "reference": ""
-    },
-    "SOLO": {
-        "friendlyName": "Solar Orbiter",
-        "centerOrAgency": "ESA",
-        "mim": "K. Buckmaster",
-        "missionManager": "",
-        "programExec": "",
-        "nope": "",
-        "noa": "",
-        "level": "",
-        "pdse": "",
-        "scheduleTeam": "",
-        "scheduler": "",
-        "reference": ""
-    },
-    "MOM": {
-        "friendlyName": "Mars Orbiter Mission (MOM) [inactive]",
-        "centerOrAgency": "ISRO",
-        "mim": "S. Kwan",
-        "missionManager": "",
-        "programExec": "",
-        "nope": "",
-        "noa": "",
-        "level": "",
-        "pdse": "",
-        "scheduleTeam": "MRSS",
-        "scheduler": "",
-        "reference": ""
-    },
-    "SOLAR": {
-        "friendlyName": "Space Weather Observations at L1 to Advance Readiness (SOLAR)",
-        "centerOrAgency": "GSFC-NOA",
-        "mim": "T. Rosette",
-        "missionManager": "",
-        "programExec": "",
-        "nope": "",
-        "noa": "",
-        "level": "",
-        "pdse": "",
-        "scheduleTeam": "",
-        "scheduler": "",
-        "reference": ""
-    },
-    "ORACLE-P": {
-        "friendlyName": "Oracle P",
-        "centerOrAgency": "AFRL",
-        "mim": "S. Waldherr",
-        "missionManager": "Michael Lopez/Meridith Beveridge",
-        "programExec": "",
-        "nope": "L. Nguyen",
-        "noa": "J. Lippincott",
-        "level": "",
-        "pdse": "",
-        "scheduleTeam": "MRSS",
-        "scheduler": "",
-        "reference": "ORACLE-P"
-    },
-    "VPR": {
-        "friendlyName": "VIPER/Lunar Volatiles Science(LVS)",
-        "centerOrAgency": "ARC",
-        "mim": "T.J. Hoffman",
-        "missionManager": "Ryan Vaughan",
-        "programExec": "Ryan Stephan",
-        "nope": "",
-        "noa": "",
-        "level": "3",
-        "pdse": "",
-        "scheduleTeam": "",
-        "scheduler": "",
-        "reference": ""
-    },
-    "SWFO": {
-        "friendlyName": "Space Weather Follow On-Lagrange 1 (SWFO-L1)",
-        "centerOrAgency": "NOAA",
-        "mim": "",
-        "missionManager": "",
-        "programExec": "",
-        "nope": "",
-        "noa": "",
-        "level": "",
-        "pdse": "",
-        "scheduleTeam": "",
-        "scheduler": "",
-        "reference": "SWFO-L1"
-    }
+  "THB": {
+    "fullName": "Acceleration, Reconnection, Turbulence and Electrodynamics of Moon's Interaction with the Sun (ARTEMIS; THB)",
+    "displayName": "THB",
+    "agencies": [
+      "GSFC"
+    ]
+  },
+  "THC": {
+    "fullName": "Acceleration, Reconnection, Turbulence and Electrodynamics of Moon's Interaction with the Sun (ARTEMIS; THC)",
+    "displayName": "THC",
+    "agencies": [
+      "GSFC"
+    ]
+  },
+  "ACE": {
+    "fullName": "Advanced Composition Explorer (ACE)",
+    "displayName": "ACE",
+    "agencies": [
+      "GSFC"
+    ]
+  },
+  "AIRS": {
+    "fullName": "AIRS",
+    "displayName": "AIRS",
+    "agencies": [
+      "JPL"
+    ]
+  },
+  "PLC": {
+    "fullName": "Akatsuki/Planet-C (PLC)",
+    "displayName": "PLC",
+    "agencies": [
+      "JAXA"
+    ]
+  },
+  "B101": {
+    "fullName": "Blue Moon Mark 1 SN1",
+    "displayName": "Blue Moon Mark 1 SN1",
+    "agencies": [
+      "Blue Origin"
+    ]
+  },
+  "B102": {
+    "fullName": "Blue Moon Mark 1 SN2",
+    "displayName": "Blue Moon Mark 1 SN2",
+    "agencies": [
+      "Blue Origin"
+    ]
+  },
+  "EM2": {
+    "fullName": "Orion 2",
+    "displayName": "Orion 2",
+    "agencies": [
+      "JSC"
+    ]
+  },
+  "EM3": {
+    "fullName": "Orion 3",
+    "displayName": "Orion 3",
+    "agencies": [
+      "JSC"
+    ]
+  },
+  "BEPI": {
+    "fullName": "Bepi-Columbo",
+    "displayName": "Bepi-Columbo",
+    "agencies": [
+      "ESA"
+    ]
+  },
+  "BIOS": {
+    "fullName": "BioSentinel (BIOS)",
+    "displayName": "BioSentinel (BIOS)",
+    "agencies": [
+      "ARC"
+    ]
+  },
+  "CMA": {
+    "fullName": "Caltech Mission to Apophis (CMA)",
+    "displayName": "CMA",
+    "agencies": [
+      "Caltech"
+    ]
+  },
+  "CHDR": {
+    "fullName": "Chandra X-Ray Observatory",
+    "displayName": "Chandra X-Ray Observatory",
+    "agencies": [
+      "MSFC"
+    ]
+  },
+  "CAPS": {
+    "fullName": "Cislunar Autonomous Positioning System Technology Operations and Navigation Experiment (CAPSTONE)",
+    "displayName": "CAPSTONE",
+    "agencies": [
+      "Commercial"
+    ]
+  },
+  "DAVINCI": {
+    "fullName": "DAVINCI",
+    "displayName": "DAVINCI",
+    "agencies": [
+      "GSFC"
+    ]
+  },
+  "DSCO": {
+    "fullName": "Deep Space Climate Observatory (DSCOVR)",
+    "displayName": "DSCOVR",
+    "agencies": [
+      "GSFC"
+    ]
+  },
+  "DFLY": {
+    "fullName": "Dragonfly",
+    "displayName": "Dragonfly",
+    "agencies": [
+      "APL"
+    ]
+  },
+  "ERO": {
+    "fullName": "Earth Return Orbiter (ERO)",
+    "displayName": "ERO",
+    "agencies": [
+      "ESA"
+    ]
+  },
+  "EMM": {
+    "fullName": "Emirate Mars Mission  (EMM)",
+    "displayName": "EMM",
+    "agencies": [
+      "UAE"
+    ]
+  },
+  "ESCB": {
+    "fullName": "Escape and Plasma Acceleration and Dynamics Explorers (EscaPADE) Blue",
+    "displayName": "ESCB",
+    "agencies": [
+      "MSFC",
+      "UC Berkley"
+    ]
+  },
+  "ESCG": {
+    "fullName": "Escape and Plasma Acceleration and Dynamics Explorers (EscaPADE) Gold",
+    "displayName": "ESCG",
+    "agencies": [
+      "MSFC",
+      "UC Berkley"
+    ]
+  },
+  "EUCL": {
+    "fullName": "Euclid",
+    "displayName": "Euclid",
+    "agencies": [
+      "ESA"
+    ]
+  },
+  "EURC": {
+    "fullName": "Europa Clipper (EURC)",
+    "displayName": "EURC",
+    "agencies": [
+      "JPL"
+    ]
+  },
+  "TGO": {
+    "fullName": "ExoMars Trace Gas Observatory (TGO)",
+    "displayName": "TGO",
+    "agencies": [
+      "ESA"
+    ]
+  },
+  "EUS1": {
+    "fullName": "Exploration Upper Stage (EUS) 1",
+    "displayName": "Exploration Upper Stage (EUS) 1",
+    "agencies": [
+      "JSC"
+    ]
+  },
+  "GWP": {
+    "fullName": "Gateway (GWP)",
+    "displayName": "Gateway (GWP)",
+    "agencies": [
+      "JSC"
+    ]
+  },
+  "CGO": {
+    "fullName": "Global Lyman-alpha Imagers of the Dynamic Exosphere (Carruthers Geocorona Observatory)",
+    "displayName": "CGO",
+    "agencies": [
+      "UCB"
+    ]
+  },
+  "AGM1": {
+    "fullName": "Griffin Lander",
+    "displayName": "Griffin Lander",
+    "agencies": [
+      "Astrobotic"
+    ]
+  },
+  "HYB2": {
+    "fullName": "Hayabusa-2 (HYB2)",
+    "displayName": "Hayabusa-2 (HYB2)",
+    "agencies": [
+      "JAXA"
+    ]
+  },
+  "HERA": {
+    "fullName": "Hera",
+    "displayName": "Hera",
+    "agencies": [
+      "ESA"
+    ]
+  },
+  "HST": {
+    "fullName": "Hubble",
+    "displayName": "Hubble",
+    "agencies": [
+      "GSFC"
+    ]
+  },
+  "SX01": {
+    "fullName": "SpaceX Starship Lander - Uncrewed",
+    "displayName": "SpaceX Starship Lander - Uncrewed",
+    "agencies": [
+      "SpaceX"
+    ]
+  },
+  "SX02": {
+    "fullName": "SpaceX Starship Lander - Crewed",
+    "displayName": "SpaceX Starship Lander - Crewed",
+    "agencies": [
+      "SpaceX"
+    ]
+  },
+  "IMAP": {
+    "fullName": "Interstellar Mapping and Acceleration Probe (IMAP)",
+    "displayName": "IMAP",
+    "agencies": [
+      "APL"
+    ]
+  },
+  "IM3": {
+    "fullName": "Intuitive Machines 3 (PRISM)",
+    "displayName": "PRISM",
+    "agencies": [
+      "Commercial"
+    ]
+  },
+  "IM4": {
+    "fullName": "Intuitive Machines 4",
+    "displayName": "Intuitive Machines 4",
+    "agencies": [
+      "Commercial"
+    ]
+  },
+  "JWST": {
+    "fullName": "James Webb Space Telescope (JWST)",
+    "displayName": "JWST",
+    "agencies": [
+      "GSFC"
+    ]
+  },
+  "JNO": {
+    "fullName": "Juno (JNO)",
+    "displayName": "Juno (JNO)",
+    "agencies": [
+      "JPL"
+    ]
+  },
+  "KPLO": {
+    "fullName": "Korea Pathfinder Lunar Orbiter (KPLO)",
+    "displayName": "KPLO",
+    "agencies": [
+      "KARI"
+    ]
+  },
+  "LEMS": {
+    "fullName": "Lunar Exploration Monitoring Station (LMA3)",
+    "displayName": "LMA3",
+    "agencies": [
+      "GSFC"
+    ]
+  },
+  "LUCY": {
+    "fullName": "Lucy",
+    "displayName": "Lucy",
+    "agencies": [
+      "GSFC"
+    ]
+  },
+  "LEV1": {
+    "fullName": "Lunar Excursion Vehicle (LEV1)",
+    "displayName": "LEV1",
+    "agencies": [
+      "JAXA"
+    ]
+  },
+  "LUPX": {
+    "fullName": "Lunar Polar Exploration Mission (LUPEX)",
+    "displayName": "LUPEX",
+    "agencies": [
+      "JAXA"
+    ]
+  },
+  "LRO": {
+    "fullName": "Lunar Reconnaisance Orbiter (LRO)",
+    "displayName": "LRO",
+    "agencies": [
+      "GSFC"
+    ]
+  },
+  "LTV": {
+    "fullName": "Lunar Terrain Vehicles (LTV)",
+    "displayName": "LTV",
+    "agencies": [
+      "CLPS"
+    ]
+  },
+  "MMS1": {
+    "fullName": "Magnetospheric MultiScale (MMS 1)",
+    "displayName": "MMS 1",
+    "agencies": [
+      "GSFC"
+    ]
+  },
+  "MMS2": {
+    "fullName": "Magnetospheric MultiScale (MMS 2)",
+    "displayName": "MMS 2",
+    "agencies": [
+      "GSFC"
+    ]
+  },
+  "MMS3": {
+    "fullName": "Magnetospheric MultiScale (MMS 3)",
+    "displayName": "MMS 3",
+    "agencies": [
+      "GSFC"
+    ]
+  },
+  "MMS4": {
+    "fullName": "Magnetospheric MultiScale (MMS 4)",
+    "displayName": "MMS 4",
+    "agencies": [
+      "GSFC"
+    ]
+  },
+  "M01O": {
+    "fullName": "Mars '01 Odyssey",
+    "displayName": "Mars '01 Odyssey",
+    "agencies": [
+      "JPL"
+    ]
+  },
+  "M20": {
+    "fullName": "Mars 2020",
+    "displayName": "Mars 2020",
+    "agencies": [
+      "JPL"
+    ]
+  },
+  "MVN": {
+    "fullName": "Mars Atmosphere and Volatile EvolutioN (MAVEN)",
+    "displayName": "MAVEN",
+    "agencies": [
+      "GSFC"
+    ]
+  },
+  "MEX": {
+    "fullName": "Mars Express Orbiter (MEX)",
+    "displayName": "MEX",
+    "agencies": [
+      "ESA"
+    ]
+  },
+  "MRO": {
+    "fullName": "Mars Reconnaissance Orbiter (MRO)",
+    "displayName": "MRO",
+    "agencies": [
+      "JPL"
+    ]
+  },
+  "MSL": {
+    "fullName": "Mars Science Laboratory (MSL Curiosity)",
+    "displayName": "MSL Curiosity",
+    "agencies": [
+      "JPL"
+    ]
+  },
+  "MMX": {
+    "fullName": "Martian Moons eXploration (MMX)",
+    "displayName": "MMX",
+    "agencies": [
+      "JAXA"
+    ]
+  },
+  "MAX": {
+    "fullName": "Multi Asteroid Explorer (MAX)",
+    "displayName": "MAX",
+    "agencies": [
+      "UAE"
+    ]
+  },
+  "NEOS": {
+    "fullName": "Near Earth Object Surveyor",
+    "displayName": "Near Earth Object Surveyor",
+    "agencies": [
+      "JPL"
+    ]
+  },
+  "NHPC": {
+    "fullName": "New Horizon Pluto-Charon (NHPC)",
+    "displayName": "NHPC",
+    "agencies": [
+      "APL"
+    ]
+  },
+  "ORX": {
+    "fullName": "Origins, Spectral Interpretation, Resource Identification, Security, Regolith Explorer (OSIRIS-APEX-ORX)",
+    "displayName": "OSIRIS-APEX-ORX",
+    "agencies": [
+      "GSFC"
+    ]
+  },
+  "SPP": {
+    "fullName": "Parker Solar Probe (PSP)(SPP)",
+    "displayName": "SPP",
+    "agencies": [
+      "APL"
+    ]
+  },
+  "PSYC": {
+    "fullName": "Psyche (PSYC)",
+    "displayName": "Psyche (PSYC)",
+    "agencies": [
+      "JPL"
+    ]
+  },
+  "RLVM": {
+    "fullName": "Rocket Lab Venus Mission",
+    "displayName": "Rocket Lab Venus Mission",
+    "agencies": [
+      "Rocket Lab"
+    ]
+  },
+  "RST": {
+    "fullName": "Roman Space Telscope (RST)",
+    "displayName": "RST",
+    "agencies": [
+      "GSFC"
+    ]
+  },
+  "RFM": {
+    "fullName": "Rosalind Franklin",
+    "displayName": "Rosalind Franklin",
+    "agencies": [
+      "ESA"
+    ]
+  },
+  "SRL": {
+    "fullName": "Sample Return Lander (SRL)",
+    "displayName": "SRL",
+    "agencies": [
+      "JPL"
+    ]
+  },
+  "SMAP": {
+    "fullName": "Soil Moisture Active/Passive (SMAP)",
+    "displayName": "SMAP",
+    "agencies": [
+      "JPL"
+    ]
+  },
+  "SOHO": {
+    "fullName": "Solar and Heliospheric Observatory (SOHO)",
+    "displayName": "SOHO",
+    "agencies": [
+      "GSFC"
+    ]
+  },
+  "STA": {
+    "fullName": "Solar TErrestrial RElations Observatory Ahead (STEREO-A;) (STA)",
+    "displayName": "STA",
+    "agencies": [
+      "APL"
+    ]
+  },
+  "SRBB": {
+    "fullName": "Sun Radio Interferometer Space Experiment (SunRISE) Bebop",
+    "displayName": "SRBB",
+    "agencies": [
+      "JPL"
+    ]
+  },
+  "SRED": {
+    "fullName": "Sun Radio Interferometer Space Experiment (SunRISE) Edward",
+    "displayName": "SRED",
+    "agencies": [
+      "JPL"
+    ]
+  },
+  "SREI": {
+    "fullName": "Sun Radio Interferometer Space Experiment (SunRISE) Ein",
+    "displayName": "SREI",
+    "agencies": [
+      "JPL"
+    ]
+  },
+  "SRFY": {
+    "fullName": "Sun Radio Interferometer Space Experiment (SunRISE) Faye",
+    "displayName": "SRFY",
+    "agencies": [
+      "JPL"
+    ]
+  },
+  "SRJT": {
+    "fullName": "Sun Radio Interferometer Space Experiment (SunRISE) Jet",
+    "displayName": "SRJT",
+    "agencies": [
+      "JPL"
+    ]
+  },
+  "SRSP": {
+    "fullName": "Sun Radio Interferometer Space Experiment (SunRISE) Spike",
+    "displayName": "SRSP",
+    "agencies": [
+      "JPL"
+    ]
+  },
+  "TESS": {
+    "fullName": "Transiting Exoplanet Survey Satellite (TESS)",
+    "displayName": "TESS",
+    "agencies": [
+      "GSFC"
+    ]
+  },
+  "VERITAS": {
+    "fullName": "VERITAS",
+    "displayName": "VERITAS",
+    "agencies": [
+      "JPL"
+    ]
+  },
+  "VGR1": {
+    "fullName": "Voyager 1",
+    "displayName": "Voyager 1",
+    "agencies": [
+      "JPL"
+    ]
+  },
+  "VGR2": {
+    "fullName": "Voyager 2",
+    "displayName": "Voyager 2",
+    "agencies": [
+      "JPL"
+    ]
+  },
+  "WIND": {
+    "fullName": "Wind",
+    "displayName": "Wind",
+    "agencies": [
+      "GSFC"
+    ]
+  },
+  "XMM": {
+    "fullName": "X-ray Multi-Mirror Mission  (XMM)",
+    "displayName": "XMM",
+    "agencies": [
+      "ESA"
+    ]
+  },
+  "DSSR": {
+    "fullName": "DSN Solar System Radar (DSSR)",
+    "displayName": "DSSR",
+    "agencies": [
+      "JPL"
+    ]
+  },
+  "EGS": {
+    "fullName": "European and Global VLBI Systems (EGS)",
+    "displayName": "EGS",
+    "agencies": [
+      "JPL"
+    ]
+  },
+  "HCRA": {
+    "fullName": "Host Country Radio Astronomy (HCRA)",
+    "displayName": "HCRA",
+    "agencies": [
+      "JPL"
+    ]
+  },
+  "GBRA": {
+    "fullName": "Ground Based Radio Astronomy (GBRA)",
+    "displayName": "GBRA",
+    "agencies": [
+      "JPL"
+    ]
+  },
+  "GSSR": {
+    "fullName": "GSSR",
+    "displayName": "GSSR",
+    "agencies": [
+      "JPL"
+    ]
+  },
+  "RFC": {
+    "fullName": "Reference Frame Calib. RFC",
+    "displayName": "Reference Frame Calib. RFC",
+    "agencies": [
+      "JPL"
+    ]
+  },
+  "SGP": {
+    "fullName": "Space Geodesy Program SGP",
+    "displayName": "Space Geodesy Program SGP",
+    "agencies": [
+      "GSFC"
+    ]
+  },
+  "TDR6": {
+    "fullName": "TDRS 6",
+    "displayName": "TDRS 6",
+    "agencies": [
+      "GSFC"
+    ]
+  },
+  "TDR7": {
+    "fullName": "TDRS 7",
+    "displayName": "TDRS 7",
+    "agencies": [
+      "GSFC"
+    ]
+  },
+  "TDR8": {
+    "fullName": "TDRS 8",
+    "displayName": "TDRS 8",
+    "agencies": [
+      "GSFC"
+    ]
+  },
+  "TDR9": {
+    "fullName": "TDRS 9",
+    "displayName": "TDRS 9",
+    "agencies": [
+      "GSFC"
+    ]
+  },
+  "TD10": {
+    "fullName": "TDRS 10",
+    "displayName": "TDRS 10",
+    "agencies": [
+      "GSFC"
+    ]
+  },
+  "TD11": {
+    "fullName": "TDRS 11",
+    "displayName": "TDRS 11",
+    "agencies": [
+      "GSFC"
+    ]
+  },
+  "TD12": {
+    "fullName": "TDRS 12",
+    "displayName": "TDRS 12",
+    "agencies": [
+      "GSFC"
+    ]
+  },
+  "TD13": {
+    "fullName": "TDRS 13",
+    "displayName": "TDRS 13",
+    "agencies": [
+      "GSFC"
+    ]
+  },
+  "INTG": {
+    "fullName": "International Gamma-Ray Astrophysics Laboratory (INTEGRAL)",
+    "displayName": "INTEGRAL",
+    "agencies": [
+      "ESA"
+    ]
+  },
+  "JUICE": {
+    "fullName": "JUICE",
+    "displayName": "JUICE",
+    "agencies": [
+      "ESA"
+    ]
+  },
+  "SOLO": {
+    "fullName": "Solar Orbiter",
+    "displayName": "Solar Orbiter",
+    "agencies": [
+      "ESA"
+    ]
+  },
+  "MOM": {
+    "fullName": "Mars Orbiter Mission (MOM) [inactive]",
+    "displayName": "MOM",
+    "agencies": [
+      "ISRO"
+    ]
+  },
+  "SOLAR": {
+    "fullName": "Space Weather Observations at L1 to Advance Readiness (SOLAR)",
+    "displayName": "SOLAR",
+    "agencies": [
+      "GSFC-NOA"
+    ]
+  },
+  "ORACLE-P": {
+    "fullName": "Oracle P",
+    "displayName": "Oracle P",
+    "agencies": [
+      "AFRL"
+    ]
+  },
+  "VPR": {
+    "fullName": "VIPER/Lunar Volatiles Science(LVS)",
+    "displayName": "LVS",
+    "agencies": [
+      "ARC"
+    ]
+  }
 }

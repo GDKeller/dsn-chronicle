@@ -1,0 +1,110 @@
+{
+  "AFRL": {
+    "name": "Air Force Research Laboratory",
+    "country": "US"
+  },
+  "APL": {
+    "name": "Johns Hopkins Applied Physics Laboratory",
+    "country": "US"
+  },
+  "ARC": {
+    "name": "Ames Research Center",
+    "country": "US"
+  },
+  "ASI": {
+    "name": "Agenzia Spaziale Italiana",
+    "country": "IT"
+  },
+  "ASU Tempe": {
+    "name": "Arizona State University",
+    "country": "US"
+  },
+  "Astrobotic": {
+    "name": "Astrobotic Technology",
+    "country": "US"
+  },
+  "Blue Origin": {
+    "name": "Blue Origin",
+    "country": "US"
+  },
+  "Caltech": {
+    "name": "California Institute of Technology",
+    "country": "US"
+  },
+  "CLPS": {
+    "name": "Commercial Lunar Payload Services",
+    "country": "US"
+  },
+  "Commercial": {
+    "name": "Commercial",
+    "country": "US"
+  },
+  "ESA": {
+    "name": "European Space Agency",
+    "country": "EU"
+  },
+  "GSFC": {
+    "name": "Goddard Space Flight Center",
+    "country": "US"
+  },
+  "GSFC-NOA": {
+    "name": "Goddard Space Flight Center / NOAA",
+    "country": "US"
+  },
+  "ISRO": {
+    "name": "Indian Space Research Organisation",
+    "country": "IN"
+  },
+  "JAXA": {
+    "name": "Japan Aerospace Exploration Agency",
+    "country": "JP"
+  },
+  "JPL": {
+    "name": "Jet Propulsion Laboratory",
+    "country": "US"
+  },
+  "JSC": {
+    "name": "Johnson Space Center",
+    "country": "US"
+  },
+  "KARI": {
+    "name": "Korea Aerospace Research Institute",
+    "country": "KR"
+  },
+  "MSFC": {
+    "name": "Marshall Space Flight Center",
+    "country": "US"
+  },
+  "MSFC/UC Berkley": {
+    "name": "Marshall Space Flight Center / UC Berkeley",
+    "country": "US"
+  },
+  "MSU": {
+    "name": "Montana State University",
+    "country": "US"
+  },
+  "NOAA": {
+    "name": "National Oceanic and Atmospheric Administration",
+    "country": "US"
+  },
+  "Rocket Lab": {
+    "name": "Rocket Lab",
+    "country": "US"
+  },
+  "SpaceX": {
+    "name": "Space Exploration Technologies Corp.",
+    "country": "US"
+  },
+  "UAE": {
+    "name": "United Arab Emirates Space Agency",
+    "country": "AE"
+  },
+  "UC Berkley": {
+    "name": "University of California, Berkeley",
+    "country": "US"
+  },
+  "UCB": {
+    "name": "University of California, Berkeley",
+    "country": "US"
+  }
+}

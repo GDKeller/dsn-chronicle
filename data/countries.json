@@ -1,0 +1,42 @@
+{
+  "AE": {
+    "emoji": "🇦🇪",
+    "name": "United Arab Emirates",
+    "text": "[AE]"
+  },
+  "DE": {
+    "emoji": "🇩🇪",
+    "name": "Germany",
+    "text": "[DE]"
+  },
+  "EU": {
+    "emoji": "🇪🇺",
+    "name": "European Union",
+    "text": "[EU]"
+  },
+  "IN": {
+    "emoji": "🇮🇳",
+    "name": "India",
+    "text": "[IN]"
+  },
+  "IT": {
+    "emoji": "🇮🇹",
+    "name": "Italy",
+    "text": "[IT]"
+  },
+  "JP": {
+    "emoji": "🇯🇵",
+    "name": "Japan",
+    "text": "[JP]"
+  },
+  "KR": {
+    "emoji": "🇰🇷",
+    "name": "South Korea",
+    "text": "[KR]"
+  },
+  "US": {
+    "emoji": "🇺🇸",
+    "name": "United States",
+    "text": "[US]"
+  }
+}

@@ -33,8 +33,9 @@ import wcwidth
 API_URL = "https://eyes.nasa.gov/dsn/data/dsn.xml"
 DEFAULT_ARCHIVE_DIR = "./xml_archive"
 DEFAULT_OUTPUT_DIR = "./data"
-DEFAULT_SPACECRAFT_NAMES = "./data/spacecraftNames.json"
 DEFAULT_SPACECRAFT_DATA = "./data/spacecraft.json"
+DEFAULT_AGENCIES_DATA = "./data/agencies.json"
+DEFAULT_COUNTRIES_DATA = "./data/countries.json"
 DEFAULT_DB_PATH = "./data/dsn_timeseries.db"
 POLL_INTERVAL = 5.0  # seconds between API requests
 
@@ -67,67 +68,10 @@ COLORS = {
     "bright_cyan": "\033[96m",
 }
 
-# Agency to flag emoji mapping
-AGENCY_FLAGS = {
-    # NASA centers
-    "JPL": "🇺🇸",
-    "GSFC": "🇺🇸",
-    "ARC": "🇺🇸",
-    "APL": "🇺🇸",
-    "MSFC": "🇺🇸",
-    "JSC": "🇺🇸",
-    "GSFC-NOA": "🇺🇸",
-    "AFRL": "🇺🇸",
-    "MSFC/UC Berkley": "🇺🇸",
-    "UCB": "🇺🇸",
-    "Caltech": "🇺🇸",
-    # International agencies
-    "ESA": "🇪🇺",
-    "JAXA": "🇯🇵",
-    "ISRO": "🇮🇳",
-    "KARI": "🇰🇷",
-    "UAE": "🇦🇪",
-    # US Government (non-NASA)
-    "NOAA": "🇺🇸",
-    # Commercial (US-based)
-    "Blue Origin": "🇺🇸",
-    "SpaceX": "🇺🇸",
-    "Rocket Lab": "🇺🇸",
-    "Astrobotic": "🇺🇸",
-    "Commercial": "🇺🇸",
-    "CLPS": "🇺🇸",  # Commercial Lunar Payload Services
-}
-
-# Agency to text code mapping (for terminals that don't render flag emoji well)
-AGENCY_TEXT_FLAGS = {
-    # NASA centers
-    "JPL": "US",
-    "GSFC": "US",
-    "ARC": "US",
-    "APL": "US",
-    "MSFC": "US",
-    "JSC": "US",
-    "GSFC-NOA": "US",
-    "AFRL": "US",
-    "MSFC/UC Berkley": "US",
-    "UCB": "US",
-    "Caltech": "US",
-    # International agencies
-    "ESA": "EU",
-    "JAXA": "JP",
-    "ISRO": "IN",
-    "KARI": "KR",
-    "UAE": "AE",
-    # US Government (non-NASA)
-    "NOAA": "US",
-    # Commercial (US-based)
-    "Blue Origin": "US",
-    "SpaceX": "US",
-    "Rocket Lab": "US",
-    "Astrobotic": "US",
-    "Commercial": "US",
-    "CLPS": "US",
-}
+# Flag data is loaded from JSON files (data/agencies.json, data/countries.json)
+# See load_agencies_data() and load_countries_data() functions
+_agencies_cache: dict[str, str] = None
+_countries_cache: dict[str, dict] = None
 
 
 # =============================================================================
@@ -211,19 +155,49 @@ class SpacecraftRates:
 # Utility Functions
 # =============================================================================
 
-def load_spacecraft_names(filepath: str) -> dict[str, str]:
-    """Load spacecraft ID to name mapping."""
+def load_spacecraft_data(filepath: str) -> dict[str, dict]:
+    """Load full spacecraft metadata including agency info."""
     if os.path.exists(filepath):
         with open(filepath, "r", encoding="utf-8") as f:
             return json.load(f)
     return {}
 
 
-def load_spacecraft_data(filepath: str) -> dict[str, dict]:
-    """Load full spacecraft metadata including agency info."""
+def load_spacecraft_names(filepath: str) -> dict[str, str]:
+    """Load spacecraft ID to displayName mapping from spacecraft.json."""
+    data = load_spacecraft_data(filepath)
+    names = {}
+    for callsign, info in data.items():
+        if isinstance(info, dict):
+            # New schema: use displayName field
+            names[callsign] = info.get("displayName", info.get("fullName", callsign))
+        else:
+            # Legacy format: value is the name directly
+            names[callsign] = info
+    return names
+
+
+def load_agencies_data(filepath: str = DEFAULT_AGENCIES_DATA) -> dict[str, dict]:
+    """Load agency data (name and country code)."""
+    global _agencies_cache
+    if _agencies_cache is not None:
+        return _agencies_cache
     if os.path.exists(filepath):
         with open(filepath, "r", encoding="utf-8") as f:
-            return json.load(f)
+            _agencies_cache = json.load(f)
+            return _agencies_cache
+    return {}
+
+
+def load_countries_data(filepath: str = DEFAULT_COUNTRIES_DATA) -> dict[str, dict]:
+    """Load country code to display info mapping."""
+    global _countries_cache
+    if _countries_cache is not None:
+        return _countries_cache
+    if os.path.exists(filepath):
+        with open(filepath, "r", encoding="utf-8") as f:
+            _countries_cache = json.load(f)
+            return _countries_cache
     return {}
 
 
@@ -238,17 +212,36 @@ def get_spacecraft_flag(spacecraft_id: str, spacecraft_data: dict[str, dict], us
     Returns:
         Flag emoji or bracketed text code like [US] (without trailing space)
     """
-    if use_text:
-        if spacecraft_id not in spacecraft_data:
-            return "[??]"
-        agency = spacecraft_data[spacecraft_id].get("centerOrAgency", "")
-        code = AGENCY_TEXT_FLAGS.get(agency, "??")
-        return f"[{code}]"
+    agencies_map = load_agencies_data()
+    countries = load_countries_data()
+
+    if spacecraft_id not in spacecraft_data:
+        return "[??]" if use_text else "\U0001F3F3\uFE0F"  # White flag emoji
+
+    # Get agency from spacecraft data (support both old and new schema)
+    sc_info = spacecraft_data[spacecraft_id]
+
+    # New schema uses agencies array, old schema uses agency string
+    agencies_list = sc_info.get("agencies", [])
+    if agencies_list:
+        agency = agencies_list[0]  # Use first agency for flag
     else:
-        if spacecraft_id not in spacecraft_data:
-            return "🏳️"
-        agency = spacecraft_data[spacecraft_id].get("centerOrAgency", "")
-        return AGENCY_FLAGS.get(agency, "🏳️")
+        agency = sc_info.get("agency", "") or sc_info.get("centerOrAgency", "")
+
+    # Look up country code from agency
+    agency_info = agencies_map.get(agency, {})
+    country_code = agency_info.get("country", "") if isinstance(agency_info, dict) else agency_info
+
+    if not country_code:
+        return "[??]" if use_text else "\U0001F3F3\uFE0F"
+
+    # Look up country display info
+    country_info = countries.get(country_code, {})
+
+    if use_text:
+        return country_info.get("text", f"[{country_code}]")
+    else:
+        return country_info.get("emoji", "\U0001F3F3\uFE0F")
 
 
 def format_rate(rate: float) -> str:
@@ -1537,11 +1530,6 @@ Examples:
         help="Enable colorized output"
     )
     live_parser.add_argument(
-        "--spacecraft-names",
-        default=DEFAULT_SPACECRAFT_NAMES,
-        help=f"Spacecraft names JSON file (default: {DEFAULT_SPACECRAFT_NAMES})"
-    )
-    live_parser.add_argument(
         "--spacecraft-data",
         default=DEFAULT_SPACECRAFT_DATA,
         help=f"Spacecraft metadata JSON file (default: {DEFAULT_SPACECRAFT_DATA})"
@@ -1614,8 +1602,8 @@ Examples:
 
     # Dispatch to command handlers
     if args.command == "live":
-        spacecraft_names = load_spacecraft_names(args.spacecraft_names)
         spacecraft_data = load_spacecraft_data(args.spacecraft_data)
+        spacecraft_names = load_spacecraft_names(args.spacecraft_data)
         cmd_live(args, spacecraft_names, spacecraft_data)
     elif args.command == "export-rates":
         cmd_export_rates(args)

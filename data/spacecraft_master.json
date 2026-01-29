@@ -1,0 +1,2011 @@
+{
+  "ACE": {
+    "acronym": "ACE",
+    "fullName": "Advanced Composition Explorer",
+    "displayName": "Advanced Composition Explorer",
+    "agencies": [
+      "GSFC"
+    ],
+    "status": "active",
+    "launchDate": "1997-08-25",
+    "endDate": "2001-02-01",
+    "missionType": "NE",
+    "sources": [
+      "mission_2020-07",
+      "mission_2026-01"
+    ]
+  },
+  "AGM1": {
+    "acronym": "AGM1",
+    "fullName": "Griffin Lander",
+    "displayName": "Griffin Lander",
+    "agencies": [
+      "Astrobotic"
+    ],
+    "status": "active",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": null,
+    "sources": [
+      "mission_2026-01"
+    ]
+  },
+  "AIRS": {
+    "acronym": "AIRS",
+    "fullName": "AIRS",
+    "displayName": "AIRS",
+    "agencies": [
+      "JPL"
+    ],
+    "status": "active",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": null,
+    "sources": [
+      "mission_2026-01"
+    ]
+  },
+  "ARGO": {
+    "acronym": "ARGO",
+    "fullName": "ArgoMoon",
+    "displayName": "ArgoMoon",
+    "agencies": [
+      "ASI"
+    ],
+    "status": "unknown",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": "Lunar",
+    "sources": [
+      "mission_2020-07"
+    ],
+    "notes": [
+      "Launch: NET 7/9/21 (Artemis-1 launch)",
+      "End: L+6 months"
+    ]
+  },
+  "ATOT": {
+    "acronym": "ATOT",
+    "fullName": "AdvancedTracking and Observational Techniques",
+    "displayName": "ATOT",
+    "agencies": [
+      "JPL"
+    ],
+    "status": "unknown",
+    "launchDate": "1997-10-01",
+    "endDate": "2020-09-30",
+    "missionType": "Grnd",
+    "sources": [
+      "mission_2020-07"
+    ]
+  },
+  "B101": {
+    "acronym": "B101",
+    "fullName": "Blue Moon Mark 1 SN1",
+    "displayName": "Blue Moon Mark 1 SN1",
+    "agencies": [
+      "Blue Origin"
+    ],
+    "status": "active",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": null,
+    "sources": [
+      "mission_2026-01"
+    ]
+  },
+  "B102": {
+    "acronym": "B102",
+    "fullName": "Blue Moon Mark 1 SN2",
+    "displayName": "Blue Moon Mark 1 SN2",
+    "agencies": [
+      "Blue Origin"
+    ],
+    "status": "active",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": null,
+    "sources": [
+      "mission_2026-01"
+    ]
+  },
+  "BEPI": {
+    "acronym": "BEPI",
+    "fullName": "Bepi-Columbo",
+    "displayName": "Bepi-Columbo",
+    "agencies": [
+      "ESA"
+    ],
+    "status": "active",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": null,
+    "sources": [
+      "mission_2026-01"
+    ]
+  },
+  "BIOS": {
+    "acronym": "BIOS",
+    "fullName": "BioSentinel",
+    "displayName": "BioSentinel",
+    "agencies": [
+      "ARC"
+    ],
+    "status": "active",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": "DS",
+    "sources": [
+      "mission_2020-07",
+      "mission_2026-01"
+    ],
+    "notes": [
+      "Launch: NET 7/9/21 (Artemis-1 launch)",
+      "End: L+7 months"
+    ]
+  },
+  "CAPS": {
+    "acronym": "CAPS",
+    "fullName": "Cislunar Autonomous Positioning System Technology Operations and Navigation Experiment (CAPSTONE)",
+    "displayName": "CAPSTONE",
+    "agencies": [
+      "Commercial"
+    ],
+    "status": "active",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": null,
+    "sources": [
+      "mission_2026-01"
+    ]
+  },
+  "CGO": {
+    "acronym": "CGO",
+    "fullName": "Global Lyman-alpha Imagers of the Dynamic Exosphere (Carruthers Geocorona Observatory)",
+    "displayName": "CGO",
+    "agencies": [
+      "UCB"
+    ],
+    "status": "active",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": null,
+    "sources": [
+      "mission_2026-01"
+    ]
+  },
+  "CH2": {
+    "acronym": "CH2",
+    "fullName": "Chandrayaan-2",
+    "displayName": "Chandrayaan-2",
+    "agencies": [
+      "ISRO"
+    ],
+    "status": "unknown",
+    "launchDate": "2018-03-20",
+    "endDate": "2020-09-30",
+    "missionType": "Lunar",
+    "sources": [
+      "mission_2020-07"
+    ]
+  },
+  "CHDR": {
+    "acronym": "CHDR",
+    "fullName": "Chandra X-ray Observatory (CXO; launched as Advanced X-ray  Astrophysics Facility, AXAF)",
+    "displayName": "CHDR",
+    "agencies": [
+      "MSFC"
+    ],
+    "status": "active",
+    "launchDate": "1999-07-23",
+    "endDate": "2006-10-23",
+    "missionType": "NE",
+    "sources": [
+      "mission_2020-07",
+      "mission_2026-01"
+    ]
+  },
+  "CMA": {
+    "acronym": "CMA",
+    "fullName": "Caltech Mission to Apophis (CMA)",
+    "displayName": "CMA",
+    "agencies": [
+      "Caltech"
+    ],
+    "status": "active",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": null,
+    "sources": [
+      "mission_2026-01"
+    ]
+  },
+  "CUE3": {
+    "acronym": "CUE3",
+    "fullName": "CU Earth Escape Explorer",
+    "displayName": "CU Earth Escape Explorer",
+    "agencies": [],
+    "status": "unknown",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": "DS",
+    "sources": [
+      "mission_2020-07"
+    ],
+    "notes": [
+      "Launch: NET 7/9/21 (Artemis-1 launch)",
+      "End: Launch + 7 Months"
+    ]
+  },
+  "CuSP": {
+    "acronym": "CuSP",
+    "fullName": "CubeSat for the Observation of Solar Particles",
+    "displayName": "CuSP",
+    "agencies": [
+      "JPL"
+    ],
+    "status": "unknown",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": "Lunar",
+    "sources": [
+      "mission_2020-07"
+    ],
+    "notes": [
+      "Launch: NET 7/9/21 (Artemis-1 launch)",
+      "End: L + 3 months"
+    ]
+  },
+  "DART": {
+    "acronym": "DART",
+    "fullName": "Double Asteroid Redirection Test (DART)",
+    "displayName": "DART",
+    "agencies": [
+      "APL"
+    ],
+    "status": "unknown",
+    "launchDate": null,
+    "endDate": "2022-09-30",
+    "missionType": "DS",
+    "sources": [
+      "mission_2020-07"
+    ]
+  },
+  "DAVINCI": {
+    "acronym": "DAVINCI",
+    "fullName": "DAVINCI",
+    "displayName": "DAVINCI",
+    "agencies": [
+      "GSFC"
+    ],
+    "status": "active",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": null,
+    "sources": [
+      "mission_2026-01"
+    ]
+  },
+  "DFLY": {
+    "acronym": "DFLY",
+    "fullName": "Dragonfly",
+    "displayName": "Dragonfly",
+    "agencies": [
+      "APL"
+    ],
+    "status": "active",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": null,
+    "sources": [
+      "mission_2026-01"
+    ]
+  },
+  "DSCO": {
+    "acronym": "DSCO",
+    "fullName": "Deep Space Climate Observatory (DSCOVR) Mission",
+    "displayName": "DSCO",
+    "agencies": [
+      "GSFC",
+      "NOAA"
+    ],
+    "status": "active",
+    "launchDate": "2015-02-11",
+    "endDate": "2017-06-12",
+    "missionType": "NE",
+    "sources": [
+      "mission_2020-07",
+      "mission_2026-01"
+    ]
+  },
+  "DSSR": {
+    "acronym": "DSSR",
+    "fullName": "DSN Solar System Radar (DSSR)",
+    "displayName": "DSSR",
+    "agencies": [
+      "JPL"
+    ],
+    "status": "active",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": null,
+    "sources": [
+      "mission_2026-01"
+    ]
+  },
+  "EGS": {
+    "acronym": "EGS",
+    "fullName": "EVN and Global Sevices",
+    "displayName": "EVN and Global Sevices",
+    "agencies": [
+      "JPL"
+    ],
+    "status": "active",
+    "launchDate": "2001-10-01",
+    "endDate": "2020-09-30",
+    "missionType": "Grnd",
+    "sources": [
+      "mission_2020-07",
+      "mission_2026-01"
+    ]
+  },
+  "EM1": {
+    "acronym": "EM1",
+    "fullName": "Human Space Flight (HSF): Artemis I",
+    "displayName": "Human Space Flight (HSF): Artemis I",
+    "agencies": [
+      "JSC"
+    ],
+    "status": "unknown",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": "DS",
+    "sources": [
+      "mission_2020-07"
+    ],
+    "notes": [
+      "Launch: NET 7/9/21 (Artemis-1 launch)",
+      "End: ~ December 2020"
+    ]
+  },
+  "EM2": {
+    "acronym": "EM2",
+    "fullName": "Human Space Flight (HSF): Artemis II",
+    "displayName": "Human Space Flight (HSF): Artemis II",
+    "agencies": [
+      "JSC"
+    ],
+    "status": "active",
+    "launchDate": "2023-11-30",
+    "endDate": null,
+    "missionType": "DS",
+    "sources": [
+      "mission_2020-07",
+      "mission_2026-01"
+    ],
+    "notes": [
+      "End: 2023"
+    ]
+  },
+  "EM3": {
+    "acronym": "EM3",
+    "fullName": "Human Space Flight (HSF): Artemis III",
+    "displayName": "Human Space Flight (HSF): Artemis III",
+    "agencies": [
+      "JSC"
+    ],
+    "status": "active",
+    "launchDate": "2024-11-01",
+    "endDate": null,
+    "missionType": "DS",
+    "sources": [
+      "mission_2020-07",
+      "mission_2026-01"
+    ],
+    "notes": [
+      "End: 2024"
+    ]
+  },
+  "EMM": {
+    "acronym": "EMM",
+    "fullName": "Emirates Mars Mission",
+    "displayName": "Emirates Mars Mission",
+    "agencies": [
+      "UAE"
+    ],
+    "status": "active",
+    "launchDate": "2020-07-14",
+    "endDate": "2023-03-01",
+    "missionType": "DS",
+    "sources": [
+      "mission_2020-07",
+      "mission_2026-01"
+    ]
+  },
+  "EQUL": {
+    "acronym": "EQUL",
+    "fullName": "EQUilibriUm Lunar-Earth point 6U Spacecraft (EQUULEUS)",
+    "displayName": "EQUULEUS",
+    "agencies": [
+      "JAXA"
+    ],
+    "status": "unknown",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": "Lunar",
+    "sources": [
+      "mission_2020-07"
+    ],
+    "notes": [
+      "Launch: NET March 2020 (EM-1 launch)",
+      "End: Launch + 1 month"
+    ]
+  },
+  "ERO": {
+    "acronym": "ERO",
+    "fullName": "Earth Return Orbiter (ERO)",
+    "displayName": "ERO",
+    "agencies": [
+      "ESA"
+    ],
+    "status": "active",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": null,
+    "sources": [
+      "mission_2026-01"
+    ]
+  },
+  "ESCB": {
+    "acronym": "ESCB",
+    "fullName": "Escape and Plasma Acceleration and Dynamics Explorers (EscaPADE) Blue",
+    "displayName": "ESCB",
+    "agencies": [
+      "MSFC",
+      "UC Berkley"
+    ],
+    "status": "active",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": null,
+    "sources": [
+      "mission_2026-01"
+    ]
+  },
+  "ESCG": {
+    "acronym": "ESCG",
+    "fullName": "Escape and Plasma Acceleration and Dynamics Explorers (EscaPADE) Gold",
+    "displayName": "ESCG",
+    "agencies": [
+      "MSFC",
+      "UC Berkley"
+    ],
+    "status": "active",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": null,
+    "sources": [
+      "mission_2026-01"
+    ]
+  },
+  "EUCL": {
+    "acronym": "EUCL",
+    "fullName": "Euclid",
+    "displayName": "Euclid",
+    "agencies": [
+      "ESA"
+    ],
+    "status": "active",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": null,
+    "sources": [
+      "mission_2026-01"
+    ]
+  },
+  "EURC": {
+    "acronym": "EURC",
+    "fullName": "Europa Clipper Mission",
+    "displayName": "Europa Clipper Mission",
+    "agencies": [
+      "JPL"
+    ],
+    "status": "active",
+    "launchDate": "2022-06-04",
+    "endDate": "2028-09-01",
+    "missionType": "DS",
+    "sources": [
+      "mission_2020-07",
+      "mission_2026-01"
+    ]
+  },
+  "EUS1": {
+    "acronym": "EUS1",
+    "fullName": "Exploration Upper Stage (EUS) 1",
+    "displayName": "Exploration Upper Stage (EUS) 1",
+    "agencies": [
+      "JSC"
+    ],
+    "status": "active",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": null,
+    "sources": [
+      "mission_2026-01"
+    ]
+  },
+  "GAIA": {
+    "acronym": "GAIA",
+    "fullName": "Gaia",
+    "displayName": "Gaia",
+    "agencies": [
+      "ESA"
+    ],
+    "status": "unknown",
+    "launchDate": "2013-12-19",
+    "endDate": "2019-07-01",
+    "missionType": "DS",
+    "sources": [
+      "mission_2020-07"
+    ]
+  },
+  "GBRA": {
+    "acronym": "GBRA",
+    "fullName": "Ground Based Radio Astronomy",
+    "displayName": "Ground Based Radio Astronomy",
+    "agencies": [
+      "JPL"
+    ],
+    "status": "active",
+    "launchDate": "1971-10-01",
+    "endDate": "2020-09-30",
+    "missionType": "Grnd",
+    "sources": [
+      "mission_2020-07",
+      "mission_2026-01"
+    ]
+  },
+  "GSSR": {
+    "acronym": "GSSR",
+    "fullName": "Goldstone Solar System Radar X-Band (Orbital Debris Radar and  Planetary Radar)",
+    "displayName": "GSSR",
+    "agencies": [
+      "JPL"
+    ],
+    "status": "active",
+    "launchDate": "1985-04-01",
+    "endDate": "2020-09-30",
+    "missionType": "Grnd",
+    "sources": [
+      "mission_2020-07",
+      "mission_2026-01"
+    ]
+  },
+  "GTL": {
+    "acronym": "GTL",
+    "fullName": "Geotail",
+    "displayName": "Geotail",
+    "agencies": [
+      "GSFC",
+      "JAXA"
+    ],
+    "status": "unknown",
+    "launchDate": "1992-07-24",
+    "endDate": "1995-07-24",
+    "missionType": "NE",
+    "sources": [
+      "mission_2020-07"
+    ]
+  },
+  "GVRT": {
+    "acronym": "GVRT",
+    "fullName": "Goldstone Apple Valley Radio Telescope S-Band (GAVRT)",
+    "displayName": "GAVRT",
+    "agencies": [
+      "JPL"
+    ],
+    "status": "unknown",
+    "launchDate": "1985-04-01",
+    "endDate": "2020-09-30",
+    "missionType": "Grnd",
+    "sources": [
+      "mission_2020-07"
+    ]
+  },
+  "GWP": {
+    "acronym": "GWP",
+    "fullName": "Gateway (GWP)",
+    "displayName": "Gateway (GWP)",
+    "agencies": [
+      "JSC"
+    ],
+    "status": "active",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": null,
+    "sources": [
+      "mission_2026-01"
+    ]
+  },
+  "HCRA": {
+    "acronym": "HCRA",
+    "fullName": "Host Country Radio Astronomy (HCRA)",
+    "displayName": "HCRA",
+    "agencies": [
+      "JPL"
+    ],
+    "status": "active",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": null,
+    "sources": [
+      "mission_2026-01"
+    ]
+  },
+  "HERA": {
+    "acronym": "HERA",
+    "fullName": "Hera",
+    "displayName": "Hera",
+    "agencies": [
+      "ESA"
+    ],
+    "status": "active",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": null,
+    "sources": [
+      "mission_2026-01"
+    ]
+  },
+  "HMAP": {
+    "acronym": "HMAP",
+    "fullName": "Lunar Hydrogen MAPper",
+    "displayName": "Lunar Hydrogen MAPper",
+    "agencies": [
+      "JPL",
+      "ASU Tempe"
+    ],
+    "status": "unknown",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": "Lunar",
+    "sources": [
+      "mission_2020-07"
+    ],
+    "notes": [
+      "Launch: NET 7/9/21 (Artemis-1 launch)",
+      "End: L+20 months"
+    ]
+  },
+  "HST": {
+    "acronym": "HST",
+    "fullName": "Hubble",
+    "displayName": "Hubble",
+    "agencies": [
+      "GSFC"
+    ],
+    "status": "active",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": null,
+    "sources": [
+      "mission_2026-01"
+    ]
+  },
+  "HYB2": {
+    "acronym": "HYB2",
+    "fullName": "Hayabusa-2",
+    "displayName": "Hayabusa-2",
+    "agencies": [
+      "JAXA"
+    ],
+    "status": "active",
+    "launchDate": "2014-12-03",
+    "endDate": "2020-12-14",
+    "missionType": "DS",
+    "sources": [
+      "mission_2020-07",
+      "mission_2026-01"
+    ]
+  },
+  "IM3": {
+    "acronym": "IM3",
+    "fullName": "Intuitive Machines 3 (PRISM)",
+    "displayName": "PRISM",
+    "agencies": [
+      "Commercial"
+    ],
+    "status": "active",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": null,
+    "sources": [
+      "mission_2026-01"
+    ]
+  },
+  "IM4": {
+    "acronym": "IM4",
+    "fullName": "Intuitive Machines 4",
+    "displayName": "Intuitive Machines 4",
+    "agencies": [
+      "Commercial"
+    ],
+    "status": "active",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": null,
+    "sources": [
+      "mission_2026-01"
+    ]
+  },
+  "IMAP": {
+    "acronym": "IMAP",
+    "fullName": "Interstellar Mapping and Acceleration Probe (IMAP)",
+    "displayName": "IMAP",
+    "agencies": [
+      "APL"
+    ],
+    "status": "active",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": null,
+    "sources": [
+      "mission_2026-01"
+    ]
+  },
+  "INTG": {
+    "acronym": "INTG",
+    "fullName": "International Gamma-Ray Astrophysics Laboratory (INTEGRAL)",
+    "displayName": "INTEGRAL",
+    "agencies": [
+      "ESA"
+    ],
+    "status": "active",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": null,
+    "sources": [
+      "mission_2026-01"
+    ]
+  },
+  "JNO": {
+    "acronym": "JNO",
+    "fullName": "Juno",
+    "displayName": "Juno",
+    "agencies": [
+      "JPL"
+    ],
+    "status": "active",
+    "launchDate": "2011-08-05",
+    "endDate": "2018-09-07",
+    "missionType": "DS",
+    "sources": [
+      "mission_2020-07",
+      "mission_2026-01"
+    ]
+  },
+  "JUICE": {
+    "acronym": "JUICE",
+    "fullName": "JUICE",
+    "displayName": "JUICE",
+    "agencies": [
+      "ESA"
+    ],
+    "status": "active",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": null,
+    "sources": [
+      "mission_2026-01"
+    ]
+  },
+  "JWST": {
+    "acronym": "JWST",
+    "fullName": "James Webb Space Telescope",
+    "displayName": "James Webb Space Telescope",
+    "agencies": [
+      "GSFC"
+    ],
+    "status": "active",
+    "launchDate": "2021-03-31",
+    "endDate": "2024-04-01",
+    "missionType": "DS",
+    "sources": [
+      "mission_2020-07",
+      "mission_2026-01"
+    ]
+  },
+  "KPLO": {
+    "acronym": "KPLO",
+    "fullName": "Korea Pathfinder Lunar Orbiter",
+    "displayName": "Korea Pathfinder Lunar Orbiter",
+    "agencies": [
+      "KARI"
+    ],
+    "status": "active",
+    "launchDate": "2022-07-14",
+    "endDate": "2023-08-31",
+    "missionType": "Lunar",
+    "sources": [
+      "mission_2020-07",
+      "mission_2026-01"
+    ]
+  },
+  "LEMS": {
+    "acronym": "LEMS",
+    "fullName": "Lunar Exploration Monitoring Station (LMA3)",
+    "displayName": "LMA3",
+    "agencies": [
+      "GSFC"
+    ],
+    "status": "active",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": null,
+    "sources": [
+      "mission_2026-01"
+    ]
+  },
+  "LEV1": {
+    "acronym": "LEV1",
+    "fullName": "Lunar Excursion Vehicle (LEV1)",
+    "displayName": "LEV1",
+    "agencies": [
+      "JAXA"
+    ],
+    "status": "active",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": null,
+    "sources": [
+      "mission_2026-01"
+    ]
+  },
+  "LFL": {
+    "acronym": "LFL",
+    "fullName": "Lunar Flashlight",
+    "displayName": "Lunar Flashlight",
+    "agencies": [
+      "JPL"
+    ],
+    "status": "unknown",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": "DS",
+    "sources": [
+      "mission_2020-07"
+    ],
+    "notes": [
+      "Launch: NET 7/9/21 (Artemis-1 launch)",
+      "End: L+9 months"
+    ]
+  },
+  "LICI": {
+    "acronym": "LICI",
+    "fullName": "LICIACube",
+    "displayName": "LICIACube",
+    "agencies": [
+      "APL",
+      "ASI"
+    ],
+    "status": "unknown",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": "DS",
+    "sources": [
+      "mission_2020-07"
+    ]
+  },
+  "LND1": {
+    "acronym": "LND1",
+    "fullName": "Lunar Node 1",
+    "displayName": "Lunar Node 1",
+    "agencies": [
+      "MSFC"
+    ],
+    "status": "unknown",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": "Lunar",
+    "sources": [
+      "mission_2020-07"
+    ]
+  },
+  "LRO": {
+    "acronym": "LRO",
+    "fullName": "Lunar Reconnaissance Orbiter (LRO)",
+    "displayName": "LRO",
+    "agencies": [
+      "GSFC"
+    ],
+    "status": "active",
+    "launchDate": "2009-06-18",
+    "endDate": "2010-09-30",
+    "missionType": "Lunar",
+    "sources": [
+      "mission_2020-07",
+      "mission_2026-01"
+    ]
+  },
+  "LTV": {
+    "acronym": "LTV",
+    "fullName": "Lunar Terrain Vehicles (LTV)",
+    "displayName": "LTV",
+    "agencies": [
+      "CLPS"
+    ],
+    "status": "active",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": null,
+    "sources": [
+      "mission_2026-01"
+    ]
+  },
+  "LUCY": {
+    "acronym": "LUCY",
+    "fullName": "Lucy",
+    "displayName": "Lucy",
+    "agencies": [
+      "GSFC"
+    ],
+    "status": "active",
+    "launchDate": "2021-10-16",
+    "endDate": "2033-05-31",
+    "missionType": "DS",
+    "sources": [
+      "mission_2020-07",
+      "mission_2026-01"
+    ]
+  },
+  "LUPX": {
+    "acronym": "LUPX",
+    "fullName": "Lunar Polar Exploration Mission (LUPEX)",
+    "displayName": "LUPEX",
+    "agencies": [
+      "JAXA"
+    ],
+    "status": "active",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": null,
+    "sources": [
+      "mission_2026-01"
+    ]
+  },
+  "M01O": {
+    "acronym": "M01O",
+    "fullName": "Mars '01 Odyssey",
+    "displayName": "Mars '01 Odyssey",
+    "agencies": [
+      "JPL"
+    ],
+    "status": "active",
+    "launchDate": "2001-04-07",
+    "endDate": "2004-08-24",
+    "missionType": "DS",
+    "sources": [
+      "mission_2020-07",
+      "mission_2026-01"
+    ]
+  },
+  "M20": {
+    "acronym": "M20",
+    "fullName": "Mars 2020",
+    "displayName": "Mars 2020",
+    "agencies": [
+      "JPL"
+    ],
+    "status": "active",
+    "launchDate": "2020-07-30",
+    "endDate": "2023-06-01",
+    "missionType": "DS",
+    "sources": [
+      "mission_2020-07",
+      "mission_2026-01"
+    ]
+  },
+  "MAX": {
+    "acronym": "MAX",
+    "fullName": "Multi Asteroid Explorer (MAX)",
+    "displayName": "MAX",
+    "agencies": [
+      "UAE"
+    ],
+    "status": "active",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": null,
+    "sources": [
+      "mission_2026-01"
+    ]
+  },
+  "MEX": {
+    "acronym": "MEX",
+    "fullName": "Mars Express (MEX)",
+    "displayName": "Mars Express (MEX)",
+    "agencies": [
+      "ESA"
+    ],
+    "status": "active",
+    "launchDate": "2003-06-02",
+    "endDate": "2006-02-11",
+    "missionType": "DS",
+    "sources": [
+      "mission_2020-07",
+      "mission_2026-01"
+    ]
+  },
+  "MLI": {
+    "acronym": "MLI",
+    "fullName": "Morehead Lunar Ice Cube",
+    "displayName": "Morehead Lunar Ice Cube",
+    "agencies": [
+      "GSFC",
+      "MSU"
+    ],
+    "status": "unknown",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": "Lunar",
+    "sources": [
+      "mission_2020-07"
+    ],
+    "notes": [
+      "Launch: NET 7/9/21 (Artemis-1 launch)",
+      "End: Launch + 16 months"
+    ]
+  },
+  "MMS1": {
+    "acronym": "MMS1",
+    "fullName": "Magnetospheric MultiScale (MMS 1)",
+    "displayName": "MMS 1",
+    "agencies": [
+      "GSFC"
+    ],
+    "status": "active",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": null,
+    "sources": [
+      "mission_2026-01"
+    ]
+  },
+  "MMS1,2,3,4": {
+    "acronym": "MMS1,2,3,4",
+    "fullName": "Magnetospheric MultiScale  (MMS) Formation Flyers",
+    "displayName": "MMS1,2,3,4",
+    "agencies": [
+      "GSFC"
+    ],
+    "status": "unknown",
+    "launchDate": "2015-03-13",
+    "endDate": "2017-08-19",
+    "missionType": "NE",
+    "sources": [
+      "mission_2020-07"
+    ]
+  },
+  "MMS2": {
+    "acronym": "MMS2",
+    "fullName": "Magnetospheric MultiScale (MMS 2)",
+    "displayName": "MMS 2",
+    "agencies": [
+      "GSFC"
+    ],
+    "status": "active",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": null,
+    "sources": [
+      "mission_2026-01"
+    ]
+  },
+  "MMS3": {
+    "acronym": "MMS3",
+    "fullName": "Magnetospheric MultiScale (MMS 3)",
+    "displayName": "MMS 3",
+    "agencies": [
+      "GSFC"
+    ],
+    "status": "active",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": null,
+    "sources": [
+      "mission_2026-01"
+    ]
+  },
+  "MMS4": {
+    "acronym": "MMS4",
+    "fullName": "Magnetospheric MultiScale (MMS 4)",
+    "displayName": "MMS 4",
+    "agencies": [
+      "GSFC"
+    ],
+    "status": "active",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": null,
+    "sources": [
+      "mission_2026-01"
+    ]
+  },
+  "MMX": {
+    "acronym": "MMX",
+    "fullName": "Martian Moons eXploration (MMX)",
+    "displayName": "MMX",
+    "agencies": [
+      "JAXA"
+    ],
+    "status": "active",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": null,
+    "sources": [
+      "mission_2026-01"
+    ]
+  },
+  "MOM": {
+    "acronym": "MOM",
+    "fullName": "Mars Orbiter Mission",
+    "displayName": "Mars Orbiter Mission",
+    "agencies": [
+      "ISRO"
+    ],
+    "status": "active",
+    "launchDate": "2013-11-05",
+    "endDate": "2015-04-01",
+    "missionType": "DS",
+    "sources": [
+      "mission_2020-07",
+      "mission_2026-01"
+    ]
+  },
+  "MRO": {
+    "acronym": "MRO",
+    "fullName": "Mars Reconnaissance Orbiter",
+    "displayName": "Mars Reconnaissance Orbiter",
+    "agencies": [
+      "JPL"
+    ],
+    "status": "active",
+    "launchDate": "2005-08-12",
+    "endDate": "2010-09-30",
+    "missionType": "DS",
+    "sources": [
+      "mission_2020-07",
+      "mission_2026-01"
+    ]
+  },
+  "MSL": {
+    "acronym": "MSL",
+    "fullName": "Mars Science Laboratory (Curiosity)",
+    "displayName": "Curiosity",
+    "agencies": [
+      "JPL"
+    ],
+    "status": "active",
+    "launchDate": "2011-11-26",
+    "endDate": "2014-06-24",
+    "missionType": "DS",
+    "sources": [
+      "mission_2020-07",
+      "mission_2026-01"
+    ]
+  },
+  "MVN": {
+    "acronym": "MVN",
+    "fullName": "Mars Atmosphere and Volatile EvolutioN (MAVEN)",
+    "displayName": "MAVEN",
+    "agencies": [
+      "GSFC"
+    ],
+    "status": "active",
+    "launchDate": "2013-11-18",
+    "endDate": "2015-10-30",
+    "missionType": "DS",
+    "sources": [
+      "mission_2020-07",
+      "mission_2026-01"
+    ]
+  },
+  "NEAS": {
+    "acronym": "NEAS",
+    "fullName": "Near Earth Asteroid Scout",
+    "displayName": "Near Earth Asteroid Scout",
+    "agencies": [
+      "MSFC"
+    ],
+    "status": "unknown",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": "DS",
+    "sources": [
+      "mission_2020-07"
+    ],
+    "notes": [
+      "Launch: NET 7/9/21 (Artemis-1 launch)",
+      "End: L+26 months"
+    ]
+  },
+  "NEOS": {
+    "acronym": "NEOS",
+    "fullName": "Near Earth Object Surveyor",
+    "displayName": "Near Earth Object Surveyor",
+    "agencies": [
+      "JPL"
+    ],
+    "status": "active",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": null,
+    "sources": [
+      "mission_2026-01"
+    ]
+  },
+  "NHPC": {
+    "acronym": "NHPC",
+    "fullName": "New Horizons Pluto-Charon",
+    "displayName": "New Horizons Pluto-Charon",
+    "agencies": [
+      "APL"
+    ],
+    "status": "active",
+    "launchDate": "2006-01-19",
+    "endDate": "2016-10-01",
+    "missionType": "DS",
+    "sources": [
+      "mission_2020-07",
+      "mission_2026-01"
+    ]
+  },
+  "NSYT": {
+    "acronym": "NSYT",
+    "fullName": "Interior Exploration using Seismic Investigations, Geodesy and Heat  Transport (InSight)",
+    "displayName": "InSight",
+    "agencies": [
+      "JPL"
+    ],
+    "status": "unknown",
+    "launchDate": "2018-05-01",
+    "endDate": "2020-11-24",
+    "missionType": "DS",
+    "sources": [
+      "mission_2020-07"
+    ]
+  },
+  "OMOT": {
+    "acronym": "OMOT",
+    "fullName": "Outstanding  Moon exploration Technologies demonstrated by Nano  Semi-Hard Impactor (OMOTENASHI)",
+    "displayName": "OMOTENASHI",
+    "agencies": [
+      "JAXA"
+    ],
+    "status": "unknown",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": "Lunar",
+    "sources": [
+      "mission_2020-07"
+    ],
+    "notes": [
+      "Launch: NET 7/9/21 (Artemis-1 launch)",
+      "End: L+10 Days"
+    ]
+  },
+  "ORACLE-P": {
+    "acronym": "ORACLE-P",
+    "fullName": "Oracle P",
+    "displayName": "Oracle P",
+    "agencies": [
+      "AFRL"
+    ],
+    "status": "active",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": null,
+    "sources": [
+      "mission_2026-01"
+    ]
+  },
+  "ORX": {
+    "acronym": "ORX",
+    "fullName": "Origins-Spectral Interpretation-Resource Identification-Security-Regolith Explorer (OSIRIS-REx)",
+    "displayName": "OSIRIS-REx",
+    "agencies": [
+      "GSFC"
+    ],
+    "status": "active",
+    "launchDate": "2016-09-08",
+    "endDate": "2023-10-24",
+    "missionType": "DS",
+    "sources": [
+      "mission_2020-07",
+      "mission_2026-01"
+    ]
+  },
+  "PLC": {
+    "acronym": "PLC",
+    "fullName": "Akatsuki",
+    "displayName": "Akatsuki",
+    "agencies": [
+      "JAXA"
+    ],
+    "status": "active",
+    "launchDate": "2010-05-20",
+    "endDate": null,
+    "missionType": "DS",
+    "sources": [
+      "mission_2020-07",
+      "mission_2026-01"
+    ]
+  },
+  "PSYC": {
+    "acronym": "PSYC",
+    "fullName": "Psyche",
+    "displayName": "Psyche",
+    "agencies": [
+      "JPL"
+    ],
+    "status": "active",
+    "launchDate": "2021-09-01",
+    "endDate": null,
+    "missionType": "DS",
+    "sources": [
+      "mission_2020-07",
+      "mission_2026-01"
+    ]
+  },
+  "RFC": {
+    "acronym": "RFC",
+    "fullName": "Reference Frame Calib. RFC",
+    "displayName": "Reference Frame Calib. RFC",
+    "agencies": [
+      "JPL"
+    ],
+    "status": "active",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": null,
+    "sources": [
+      "mission_2026-01"
+    ]
+  },
+  "RFC (VLBI)": {
+    "acronym": "RFC (VLBI)",
+    "fullName": "Reference Frame Calibration",
+    "displayName": "Reference Frame Calibration",
+    "agencies": [
+      "JPL"
+    ],
+    "status": "unknown",
+    "launchDate": "2001-10-01",
+    "endDate": "2020-09-30",
+    "missionType": "Grnd",
+    "sources": [
+      "mission_2020-07"
+    ]
+  },
+  "RFM": {
+    "acronym": "RFM",
+    "fullName": "Rosalind Franklin",
+    "displayName": "Rosalind Franklin",
+    "agencies": [
+      "ESA"
+    ],
+    "status": "active",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": null,
+    "sources": [
+      "mission_2026-01"
+    ]
+  },
+  "RLVM": {
+    "acronym": "RLVM",
+    "fullName": "Rocket Lab Venus Mission",
+    "displayName": "Rocket Lab Venus Mission",
+    "agencies": [
+      "Rocket Lab"
+    ],
+    "status": "active",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": null,
+    "sources": [
+      "mission_2026-01"
+    ]
+  },
+  "RSP": {
+    "acronym": "RSP",
+    "fullName": "ExoMars Rover and Surface Platform",
+    "displayName": "ExoMars Rover and Surface Platform",
+    "agencies": [
+      "ESA"
+    ],
+    "status": "unknown",
+    "launchDate": "2022-08-01",
+    "endDate": "2021-11-30",
+    "missionType": "DS",
+    "sources": [
+      "mission_2020-07"
+    ]
+  },
+  "RST": {
+    "acronym": "RST",
+    "fullName": "Roman Space Telscope (RST)",
+    "displayName": "RST",
+    "agencies": [
+      "GSFC"
+    ],
+    "status": "active",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": null,
+    "sources": [
+      "mission_2026-01"
+    ]
+  },
+  "SGP": {
+    "acronym": "SGP",
+    "fullName": "Space Geodesy Program",
+    "displayName": "Space Geodesy Program",
+    "agencies": [
+      "GSFC"
+    ],
+    "status": "active",
+    "launchDate": "1993-05-01",
+    "endDate": "2020-09-30",
+    "missionType": "Grnd",
+    "sources": [
+      "mission_2020-07",
+      "mission_2026-01"
+    ]
+  },
+  "SMAP": {
+    "acronym": "SMAP",
+    "fullName": "Soil Moisture Active/Passive (SMAP)",
+    "displayName": "SMAP",
+    "agencies": [
+      "JPL"
+    ],
+    "status": "active",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": null,
+    "sources": [
+      "mission_2026-01"
+    ]
+  },
+  "SOHO": {
+    "acronym": "SOHO",
+    "fullName": "Solar and Heliospheric Observatory Mission (SOHO)",
+    "displayName": "SOHO",
+    "agencies": [
+      "GSFC"
+    ],
+    "status": "active",
+    "launchDate": "1995-12-02",
+    "endDate": "1998-05-02",
+    "missionType": "NE",
+    "sources": [
+      "mission_2020-07",
+      "mission_2026-01"
+    ]
+  },
+  "SOLAR": {
+    "acronym": "SOLAR",
+    "fullName": "Space Weather Observations at L1 to Advance Readiness (SOLAR)",
+    "displayName": "SOLAR",
+    "agencies": [
+      "GSFC-NOA"
+    ],
+    "status": "active",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": null,
+    "sources": [
+      "mission_2026-01"
+    ]
+  },
+  "SOLO": {
+    "acronym": "SOLO",
+    "fullName": "Solar Orbiter",
+    "displayName": "Solar Orbiter",
+    "agencies": [
+      "ESA"
+    ],
+    "status": "active",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": null,
+    "sources": [
+      "mission_2026-01"
+    ]
+  },
+  "SPP": {
+    "acronym": "SPP",
+    "fullName": "Parker Solar Probe (formerly Solar Probe Plus)",
+    "displayName": "SPP",
+    "agencies": [
+      "APL"
+    ],
+    "status": "active",
+    "launchDate": "2018-08-12",
+    "endDate": "2025-09-28",
+    "missionType": "DS",
+    "sources": [
+      "mission_2020-07",
+      "mission_2026-01"
+    ]
+  },
+  "SRBB": {
+    "acronym": "SRBB",
+    "fullName": "Sun Radio Interferometer Space Experiment (SunRISE) Bebop",
+    "displayName": "SRBB",
+    "agencies": [
+      "JPL"
+    ],
+    "status": "active",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": null,
+    "sources": [
+      "mission_2026-01"
+    ]
+  },
+  "SRED": {
+    "acronym": "SRED",
+    "fullName": "Sun Radio Interferometer Space Experiment (SunRISE) Edward",
+    "displayName": "SRED",
+    "agencies": [
+      "JPL"
+    ],
+    "status": "active",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": null,
+    "sources": [
+      "mission_2026-01"
+    ]
+  },
+  "SREI": {
+    "acronym": "SREI",
+    "fullName": "Sun Radio Interferometer Space Experiment (SunRISE) Ein",
+    "displayName": "SREI",
+    "agencies": [
+      "JPL"
+    ],
+    "status": "active",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": null,
+    "sources": [
+      "mission_2026-01"
+    ]
+  },
+  "SRFY": {
+    "acronym": "SRFY",
+    "fullName": "Sun Radio Interferometer Space Experiment (SunRISE) Faye",
+    "displayName": "SRFY",
+    "agencies": [
+      "JPL"
+    ],
+    "status": "active",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": null,
+    "sources": [
+      "mission_2026-01"
+    ]
+  },
+  "SRJT": {
+    "acronym": "SRJT",
+    "fullName": "Sun Radio Interferometer Space Experiment (SunRISE) Jet",
+    "displayName": "SRJT",
+    "agencies": [
+      "JPL"
+    ],
+    "status": "active",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": null,
+    "sources": [
+      "mission_2026-01"
+    ]
+  },
+  "SRL": {
+    "acronym": "SRL",
+    "fullName": "Sample Return Lander (SRL)",
+    "displayName": "SRL",
+    "agencies": [
+      "JPL"
+    ],
+    "status": "active",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": null,
+    "sources": [
+      "mission_2026-01"
+    ]
+  },
+  "SRSP": {
+    "acronym": "SRSP",
+    "fullName": "Sun Radio Interferometer Space Experiment (SunRISE) Spike",
+    "displayName": "SRSP",
+    "agencies": [
+      "JPL"
+    ],
+    "status": "active",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": null,
+    "sources": [
+      "mission_2026-01"
+    ]
+  },
+  "STA": {
+    "acronym": "STA",
+    "fullName": "Solar-TErrestrial RElations Observatory (STEREO Ahead, Behind)",
+    "displayName": "STA",
+    "agencies": [
+      "GSFC",
+      "APL"
+    ],
+    "status": "active",
+    "launchDate": "2006-10-26",
+    "endDate": "2009-01-22",
+    "missionType": "DS",
+    "sources": [
+      "mission_2020-07",
+      "mission_2026-01"
+    ]
+  },
+  "SX01": {
+    "acronym": "SX01",
+    "fullName": "SpaceX Starship Lander - Uncrewed",
+    "displayName": "SpaceX Starship Lander - Uncrewed",
+    "agencies": [
+      "SpaceX"
+    ],
+    "status": "active",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": null,
+    "sources": [
+      "mission_2026-01"
+    ]
+  },
+  "SX02": {
+    "acronym": "SX02",
+    "fullName": "SpaceX Starship Lander - Crewed",
+    "displayName": "SpaceX Starship Lander - Crewed",
+    "agencies": [
+      "SpaceX"
+    ],
+    "status": "active",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": null,
+    "sources": [
+      "mission_2026-01"
+    ]
+  },
+  "TD10": {
+    "acronym": "TD10",
+    "fullName": "Tracking and Data Relay Satellites (TDRS)",
+    "displayName": "TDRS",
+    "agencies": [
+      "GSFC"
+    ],
+    "status": "active",
+    "launchDate": "2002-12-05",
+    "endDate": "2013-12-04",
+    "missionType": "LEOP",
+    "sources": [
+      "mission_2020-07",
+      "mission_2026-01"
+    ]
+  },
+  "TD11": {
+    "acronym": "TD11",
+    "fullName": "Tracking and Data Relay Satellites (TDRS)",
+    "displayName": "TDRS",
+    "agencies": [
+      "GSFC"
+    ],
+    "status": "active",
+    "launchDate": "2013-01-31",
+    "endDate": "2023-01-24",
+    "missionType": "LEOP",
+    "sources": [
+      "mission_2020-07",
+      "mission_2026-01"
+    ]
+  },
+  "TD12": {
+    "acronym": "TD12",
+    "fullName": "Tracking and Data Relay Satellites (TDRS)",
+    "displayName": "TDRS",
+    "agencies": [
+      "GSFC"
+    ],
+    "status": "active",
+    "launchDate": "2014-01-29",
+    "endDate": "2024-01-23",
+    "missionType": "LEOP",
+    "sources": [
+      "mission_2020-07",
+      "mission_2026-01"
+    ]
+  },
+  "TD13": {
+    "acronym": "TD13",
+    "fullName": "Tracking and Data Relay Satellites (TDRS)",
+    "displayName": "TDRS",
+    "agencies": [
+      "GSFC"
+    ],
+    "status": "active",
+    "launchDate": "2017-08-18",
+    "endDate": "2027-08-03",
+    "missionType": "LEOP",
+    "sources": [
+      "mission_2020-07",
+      "mission_2026-01"
+    ]
+  },
+  "TDR6": {
+    "acronym": "TDR6",
+    "fullName": "Tracking and Data Relay Satellites (TDRS)",
+    "displayName": "TDRS",
+    "agencies": [
+      "GSFC"
+    ],
+    "status": "active",
+    "launchDate": "1993-01-13",
+    "endDate": "2003-01-13",
+    "missionType": "LEOP",
+    "sources": [
+      "mission_2020-07",
+      "mission_2026-01"
+    ]
+  },
+  "TDR7": {
+    "acronym": "TDR7",
+    "fullName": "Tracking and Data Relay Satellites (TDRS)",
+    "displayName": "TDRS",
+    "agencies": [
+      "GSFC"
+    ],
+    "status": "active",
+    "launchDate": "1995-07-13",
+    "endDate": "2008-12-31",
+    "missionType": "LEOP",
+    "sources": [
+      "mission_2020-07",
+      "mission_2026-01"
+    ]
+  },
+  "TDR8": {
+    "acronym": "TDR8",
+    "fullName": "Tracking and Data Relay Satellites (TDRS)",
+    "displayName": "TDRS",
+    "agencies": [
+      "GSFC"
+    ],
+    "status": "active",
+    "launchDate": "2000-06-30",
+    "endDate": "2010-09-30",
+    "missionType": "LEOP",
+    "sources": [
+      "mission_2020-07",
+      "mission_2026-01"
+    ]
+  },
+  "TDR9": {
+    "acronym": "TDR9",
+    "fullName": "Tracking and Data Relay Satellites (TDRS)",
+    "displayName": "TDRS",
+    "agencies": [
+      "GSFC"
+    ],
+    "status": "active",
+    "launchDate": "2002-03-08",
+    "endDate": "2013-03-08",
+    "missionType": "LEOP",
+    "sources": [
+      "mission_2020-07",
+      "mission_2026-01"
+    ]
+  },
+  "TESS": {
+    "acronym": "TESS",
+    "fullName": "Transiting Exoplanet Survey Satellite",
+    "displayName": "Transiting Exoplanet Survey Satellite",
+    "agencies": [
+      "GSFC"
+    ],
+    "status": "active",
+    "launchDate": "2018-04-20",
+    "endDate": "2019-10-18",
+    "missionType": "HEO",
+    "sources": [
+      "mission_2020-07",
+      "mission_2026-01"
+    ]
+  },
+  "TGO": {
+    "acronym": "TGO",
+    "fullName": "ExoMars 2016 Trace Gas Orbiter (TGO)",
+    "displayName": "TGO",
+    "agencies": [
+      "ESA"
+    ],
+    "status": "active",
+    "launchDate": "2016-03-14",
+    "endDate": "2019-09-30",
+    "missionType": "DS",
+    "sources": [
+      "mission_2020-07",
+      "mission_2026-01"
+    ]
+  },
+  "THB": {
+    "acronym": "THB",
+    "fullName": "Acceleration, Reconnection, Turbulence and Electrodynamics of Moon's Interaction with the Sun (ARTEMIS; THB)",
+    "displayName": "ARTEMIS; THB",
+    "agencies": [
+      "GSFC"
+    ],
+    "status": "active",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": null,
+    "sources": [
+      "mission_2026-01"
+    ]
+  },
+  "THB,C": {
+    "acronym": "THB,C",
+    "fullName": "THEMIS B, C Spacecraft / ARTEMIS Mission (Time History of Events and  Macroscale Interactions During Substorms)",
+    "displayName": "THB,C",
+    "agencies": [
+      "UCB"
+    ],
+    "status": "unknown",
+    "launchDate": "2009-07-21",
+    "endDate": "2013-02-17",
+    "missionType": "DS",
+    "sources": [
+      "mission_2020-07"
+    ]
+  },
+  "THC": {
+    "acronym": "THC",
+    "fullName": "Acceleration, Reconnection, Turbulence and Electrodynamics of Moon's Interaction with the Sun (ARTEMIS; THC)",
+    "displayName": "ARTEMIS; THC",
+    "agencies": [
+      "GSFC"
+    ],
+    "status": "active",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": null,
+    "sources": [
+      "mission_2026-01"
+    ]
+  },
+  "TM": {
+    "acronym": "TM",
+    "fullName": "Team Miles",
+    "displayName": "Team Miles",
+    "agencies": [],
+    "status": "unknown",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": "DS",
+    "sources": [
+      "mission_2020-07"
+    ],
+    "notes": [
+      "Launch: NET 7/9/21 (Artemis-1 launch)",
+      "End: Launch + 7 Months"
+    ]
+  },
+  "VERITAS": {
+    "acronym": "VERITAS",
+    "fullName": "VERITAS",
+    "displayName": "VERITAS",
+    "agencies": [
+      "JPL"
+    ],
+    "status": "active",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": null,
+    "sources": [
+      "mission_2026-01"
+    ]
+  },
+  "VGR1": {
+    "acronym": "VGR1",
+    "fullName": "Voyager-1 Interstellar Mission",
+    "displayName": "Voyager-1 Interstellar Mission",
+    "agencies": [
+      "JPL"
+    ],
+    "status": "active",
+    "launchDate": "1977-09-05",
+    "endDate": "1989-10-15",
+    "missionType": "DS",
+    "sources": [
+      "mission_2020-07",
+      "mission_2026-01"
+    ]
+  },
+  "VGR2": {
+    "acronym": "VGR2",
+    "fullName": "Voyager-2 Interstellar Mission",
+    "displayName": "Voyager-2 Interstellar Mission",
+    "agencies": [
+      "JPL"
+    ],
+    "status": "active",
+    "launchDate": "1977-08-20",
+    "endDate": "1989-10-15",
+    "missionType": "DS",
+    "sources": [
+      "mission_2020-07",
+      "mission_2026-01"
+    ]
+  },
+  "VPR": {
+    "acronym": "VPR",
+    "fullName": "VIPER/Lunar Volatiles Science(LVS)",
+    "displayName": "LVS",
+    "agencies": [
+      "ARC"
+    ],
+    "status": "active",
+    "launchDate": null,
+    "endDate": null,
+    "missionType": null,
+    "sources": [
+      "mission_2026-01"
+    ]
+  },
+  "WIND": {
+    "acronym": "WIND",
+    "fullName": "Wind",
+    "displayName": "Wind",
+    "agencies": [
+      "GSFC"
+    ],
+    "status": "active",
+    "launchDate": "1996-02-22",
+    "endDate": "1997-11-01",
+    "missionType": "HEO",
+    "sources": [
+      "mission_2020-07",
+      "mission_2026-01"
+    ]
+  },
+  "XMM": {
+    "acronym": "XMM",
+    "fullName": "X-ray Multi-Mirror Mission (XMM-Newton)",
+    "displayName": "XMM-Newton",
+    "agencies": [
+      "ESA"
+    ],
+    "status": "active",
+    "launchDate": "1999-12-10",
+    "endDate": "2014-04-08",
+    "missionType": "DS",
+    "sources": [
+      "mission_2020-07",
+      "mission_2026-01"
+    ]
+  }
+}
