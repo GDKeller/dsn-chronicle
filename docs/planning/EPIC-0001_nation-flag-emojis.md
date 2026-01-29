@@ -24,17 +24,22 @@ Make it immediately visible which country/agency operates each spacecraft commun
 ## Completed Work
 
 - Added `AGENCY_FLAGS` constant mapping 23 agencies to flag emojis (including NOAA)
+- Added `AGENCY_TEXT_FLAGS` mapping for text-based country codes `[US]`, `[EU]`, etc.
 - Added `load_spacecraft_data()` and `get_spacecraft_flag()` helper functions
 - Updated display chain to pass spacecraft data through
-- Added `--spacecraft-data` CLI argument
+- Added `--spacecraft-data` and `--text-flags` CLI arguments
 - Added 🏳️ placeholder for unknown/unmapped spacecraft
 - Added `visible_width()` and `pad_to_width()` for proper terminal width calculation
 - Added SWFO (Space Weather Follow-On) to spacecraft data
-- 18 tests for flag functionality and width calculation
+- 19 tests for flag functionality and width calculation
+- Horizontal mode automatically uses text flags (workaround for Terminal.app emoji bugs)
 
 ## Known Issues
 
 - Flag emojis don't render in Tabby terminal (terminal limitation, not fixable)
+- Flag emojis cause rendering bugs in Terminal.app horizontal mode (blank lines, misalignment)
+  - Workaround: Horizontal mode auto-uses text flags `[US]` instead
+  - See [[NOTE-0011]] - Revisit after implementing box drawing characters
 
 ## Branch
 

@@ -98,6 +98,37 @@ AGENCY_FLAGS = {
     "CLPS": "🇺🇸",  # Commercial Lunar Payload Services
 }
 
+# Agency to text code mapping (for terminals that don't render flag emoji well)
+AGENCY_TEXT_FLAGS = {
+    # NASA centers
+    "JPL": "US",
+    "GSFC": "US",
+    "ARC": "US",
+    "APL": "US",
+    "MSFC": "US",
+    "JSC": "US",
+    "GSFC-NOA": "US",
+    "AFRL": "US",
+    "MSFC/UC Berkley": "US",
+    "UCB": "US",
+    "Caltech": "US",
+    # International agencies
+    "ESA": "EU",
+    "JAXA": "JP",
+    "ISRO": "IN",
+    "KARI": "KR",
+    "UAE": "AE",
+    # US Government (non-NASA)
+    "NOAA": "US",
+    # Commercial (US-based)
+    "Blue Origin": "US",
+    "SpaceX": "US",
+    "Rocket Lab": "US",
+    "Astrobotic": "US",
+    "Commercial": "US",
+    "CLPS": "US",
+}
+
 
 # =============================================================================
 # Data Classes
@@ -196,17 +227,28 @@ def load_spacecraft_data(filepath: str) -> dict[str, dict]:
     return {}
 
 
-def get_spacecraft_flag(spacecraft_id: str, spacecraft_data: dict[str, dict]) -> str:
-    """Get flag emoji for a spacecraft based on its agency.
+def get_spacecraft_flag(spacecraft_id: str, spacecraft_data: dict[str, dict], use_text: bool = False) -> str:
+    """Get flag for a spacecraft based on its agency.
 
-    Returns flag with trailing space for consistent display width.
-    Flag emojis render inconsistently across terminals, so we normalize
-    by always including a space separator.
+    Args:
+        spacecraft_id: The spacecraft callsign
+        spacecraft_data: Dict mapping callsigns to spacecraft info
+        use_text: If True, return bracketed country code instead of emoji
+
+    Returns:
+        Flag emoji or bracketed text code like [US] (without trailing space)
     """
-    if spacecraft_id not in spacecraft_data:
-        return "🏳️ "  # Placeholder for unknown spacecraft
-    agency = spacecraft_data[spacecraft_id].get("centerOrAgency", "")
-    return AGENCY_FLAGS.get(agency, "🏳️") + " "  # Consistent spacing
+    if use_text:
+        if spacecraft_id not in spacecraft_data:
+            return "[??]"
+        agency = spacecraft_data[spacecraft_id].get("centerOrAgency", "")
+        code = AGENCY_TEXT_FLAGS.get(agency, "??")
+        return f"[{code}]"
+    else:
+        if spacecraft_id not in spacecraft_data:
+            return "🏳️"
+        agency = spacecraft_data[spacecraft_id].get("centerOrAgency", "")
+        return AGENCY_FLAGS.get(agency, "🏳️")
 
 
 def format_rate(rate: float) -> str:
@@ -227,11 +269,6 @@ REGIONAL_INDICATOR_START = 0x1F1E6  # 🇦
 REGIONAL_INDICATOR_END = 0x1F1FF    # 🇿
 
 
-def get_terminal_type() -> str:
-    """Detect terminal emulator type."""
-    return os.environ.get("TERM_PROGRAM", "unknown")
-
-
 def is_flag_emoji_char(char: str) -> bool:
     """Check if character is a regional indicator (flag component)."""
     code = ord(char)
@@ -245,14 +282,14 @@ def visible_width(text: str) -> int:
     - ANSI escape codes (zero width)
     - Wide characters (CJK, emoji) that take 2 columns
     - Combining characters (zero width)
-    - Terminal-specific flag emoji rendering
+    - Flag emoji (regional indicator pairs) counted as 2 columns
+      Note: Terminal.app has rendering quirks with flag emoji. Use --text-flags
+      for perfect column alignment in horizontal display mode.
     """
     # Strip ANSI escape codes
     stripped = ANSI_ESCAPE_RE.sub('', text)
 
-    terminal = get_terminal_type()
-
-    # Calculate width using wcwidth with terminal adjustments
+    # Calculate width using wcwidth
     width = 0
     i = 0
     chars = list(stripped)
@@ -260,15 +297,9 @@ def visible_width(text: str) -> int:
         char = chars[i]
 
         # Handle flag emoji (regional indicator pairs)
+        # Count as 2 columns - matches wcwidth, avoids blank line rendering bugs
         if is_flag_emoji_char(char) and i + 1 < len(chars) and is_flag_emoji_char(chars[i + 1]):
-            # Flag emoji: two regional indicators form one glyph
-            if terminal == "Apple_Terminal":
-                # Terminal.app renders flags narrower than wcwidth expects
-                # Actual display is ~1.5-2 columns but we count 1 to compensate
-                width += 1
-            else:
-                # Tabby and others: regional indicators show as separate chars
-                width += 2
+            width += 2
             i += 2
             continue
 
@@ -556,7 +587,8 @@ def format_dish_block(
     max_width: int,
     show_all: bool = False,
     color: bool = False,
-    spacecraft_data: dict[str, dict] = None
+    spacecraft_data: dict[str, dict] = None,
+    text_flags: bool = False
 ) -> list[str]:
     """Format a single dish's data as a list of lines."""
     if spacecraft_data is None:
@@ -632,16 +664,16 @@ def format_dish_block(
     # Display each spacecraft with its signals
     for spacecraft_id, signals in signals_by_craft.items():
         sc_name = spacecraft_names.get(spacecraft_id, spacecraft_id) if spacecraft_id else "(unknown)"
-        flag = get_spacecraft_flag(spacecraft_id, spacecraft_data) if spacecraft_id else ""
+        flag = get_spacecraft_flag(spacecraft_id, spacecraft_data, text_flags) if spacecraft_id else ""
 
         # Truncate long names
         display_name = sc_name
         if len(display_name) > max_width - 4:
             display_name = display_name[:max_width - 7] + "..."
 
-        # Add flag before name if available (flag includes trailing space)
+        # Add flag before name if available
         if flag:
-            display_name = f"{flag}{display_name}"
+            display_name = f"{flag} {display_name}"
 
         craft_lines = []
 
@@ -737,7 +769,8 @@ def display_dsn_data_horizontal(
     spacecraft_names: dict[str, str],
     show_all: bool = False,
     color: bool = False,
-    spacecraft_data: dict[str, dict] = None
+    spacecraft_data: dict[str, dict] = None,
+    text_flags: bool = False
 ) -> None:
     """Display DSN data with stations side-by-side."""
     if spacecraft_data is None:
@@ -795,10 +828,13 @@ def display_dsn_data_horizontal(
     station_columns = []
     for name in station_names:
         column_lines = []
-        for dish in stations[name]:
-            dish_lines = format_dish_block(dish, spacecraft_names, col_width, show_all, color, spacecraft_data)
+        dishes = stations[name]
+        for i, dish in enumerate(dishes):
+            dish_lines = format_dish_block(dish, spacecraft_names, col_width, show_all, color, spacecraft_data, text_flags)
             column_lines.extend(dish_lines)
-            column_lines.append("")  # Empty line between dishes
+            # Add empty line between dishes (but not after last dish)
+            if i < len(dishes) - 1:
+                column_lines.append("")
         station_columns.append(column_lines)
 
     # Find max lines
@@ -826,13 +862,16 @@ def display_dsn_data(
     horizontal: bool = False,
     show_all: bool = False,
     color: bool = False,
-    spacecraft_data: dict[str, dict] = None
+    spacecraft_data: dict[str, dict] = None,
+    text_flags: bool = False
 ) -> None:
     """Display DSN data in human-readable format."""
     if spacecraft_data is None:
         spacecraft_data = {}
     if horizontal:
-        display_dsn_data_horizontal(content, spacecraft_names, show_all, color, spacecraft_data)
+        # Always use text flags in horizontal mode - emoji flags have rendering
+        # bugs in Terminal.app that cause blank lines and alignment issues
+        display_dsn_data_horizontal(content, spacecraft_names, show_all, color, spacecraft_data, text_flags=True)
         return
 
     c = COLORS if color else {k: "" for k in COLORS}
@@ -925,8 +964,8 @@ def display_dsn_data(
             # Display each spacecraft with its signals
             for spacecraft_id, signals in signals_by_craft.items():
                 sc_name = spacecraft_names.get(spacecraft_id, spacecraft_id) if spacecraft_id else "(unknown)"
-                flag = get_spacecraft_flag(spacecraft_id, spacecraft_data) if spacecraft_id else ""
-                display_name = f"{flag}{sc_name}" if flag else sc_name
+                flag = get_spacecraft_flag(spacecraft_id, spacecraft_data, text_flags) if spacecraft_id else ""
+                display_name = f"{flag} {sc_name}" if flag else sc_name
                 craft_output = []
 
                 # Process down signals
@@ -1046,7 +1085,8 @@ def collect_live(
     show_all: bool = False,
     color: bool = False,
     db_conn: sqlite3.Connection = None,
-    spacecraft_data: dict[str, dict] = None
+    spacecraft_data: dict[str, dict] = None,
+    text_flags: bool = False
 ) -> None:
     """
     Collect live DSN data to SQLite database.
@@ -1062,6 +1102,7 @@ def collect_live(
         color: If True, enable colorized output
         db_conn: SQLite connection for storing observations
         spacecraft_data: Full spacecraft metadata including agency info for flags
+        text_flags: If True, use text country codes instead of emoji flags
     """
     if spacecraft_data is None:
         spacecraft_data = {}
@@ -1128,7 +1169,7 @@ def collect_live(
                         print(f"Archiving to: {archive_dir}")
 
                     print()
-                    display_dsn_data(content, spacecraft_names, horizontal, show_all, color, spacecraft_data)
+                    display_dsn_data(content, spacecraft_names, horizontal, show_all, color, spacecraft_data, text_flags)
 
                 # Archive XML
                 if archive_dir:
@@ -1303,7 +1344,8 @@ def cmd_live(args, spacecraft_names: dict[str, str], spacecraft_data: dict[str, 
             show_all=args.all_signals,
             color=args.color,
             db_conn=db_conn,
-            spacecraft_data=spacecraft_data
+            spacecraft_data=spacecraft_data,
+            text_flags=args.text_flags
         )
     finally:
         db_conn.close()
@@ -1503,6 +1545,11 @@ Examples:
         "--spacecraft-data",
         default=DEFAULT_SPACECRAFT_DATA,
         help=f"Spacecraft metadata JSON file (default: {DEFAULT_SPACECRAFT_DATA})"
+    )
+    live_parser.add_argument(
+        "--text-flags",
+        action="store_true",
+        help="Use text country codes (US, EU, JP) instead of emoji flags"
     )
 
     # Export rates subcommand
