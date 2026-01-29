@@ -93,7 +93,7 @@ Resist the pull toward JIRA/PM complexity hell.
 | ADR | Immutable decision record | `active` \| `superseded` \| `deprecated` |
 | REFE | Evergreen knowledge base | *(none)* |
 | RESO | External material to process | `inbox` → `processing` → `processed` |
-| NOTE | Unrefined thoughts (inbox) | *(none)* |
+| NOTE | Unrefined thoughts (inbox) | `inbox` → `processed` |
 
 ### TASK (Actionable Work)
 
@@ -347,25 +347,59 @@ inbox → processing → processed (→ archive/)
 
 ### NOTE (Unrefined Thoughts)
 
-Notes are the **"to be refined" inbox** — unprocessed thoughts that haven't been categorized yet. They may eventually become TASKs, ADRs, REFEs, or be discarded.
+Notes are the **"to be refined" inbox** — unprocessed thoughts that haven't been categorized yet. When processed, NOTEs **spawn** other artifacts; they are never converted or deleted.
 
 **Required metadata:**
 - `type: note`
+- `status`: `inbox` | `processed`
 - `created`: date
 
 **Optional metadata:**
+- `spawned`: list of spawned artifact links (when processed)
 - `tags`: list of cross-cutting tags
 
 #### Note Lifecycle
 
 ```
-Raw thought → NOTE (to be refined)
-                ├── actionable work? → TASK
-                ├── decision/exploration record? → ADR
-                ├── domain knowledge? → REFE
-                ├── external material? → RESO
-                ├── not worth keeping? → delete
-                └── still fuzzy? → stays NOTE
+Raw thought → NOTE (status: inbox)
+                │
+                ├── Process the NOTE
+                │     ├── spawns TASK(s) for actionable work
+                │     ├── spawns ADR for decisions made
+                │     ├── spawns REFE for domain knowledge extracted
+                │     ├── spawns RESO for external material discovered
+                │     └── (can spawn multiple artifacts of any combination)
+                │
+                └── Archive the NOTE (status: processed)
+                      └── Move to archive/ with spawned: links
+```
+
+#### Key Principles
+
+1. **NOTEs spawn, not convert** — The NOTE remains as the historical record of the original thought. Spawned artifacts are new documents that may reference back to the NOTE.
+
+2. **Never delete NOTEs** — Even if a NOTE spawns nothing useful, archive it with `status: processed`. The thought process has value as historical context.
+
+3. **One NOTE can spawn many** — A single NOTE might spawn 3 TASKs, 1 REFE, and an ADR. Or it might spawn nothing but still get archived.
+
+4. **Archive after processing** — Once all useful artifacts have been spawned, update `status: processed`, add `spawned:` links, and move to `archive/`.
+
+#### Processed NOTE Example
+
+```yaml
+---
+type: note
+status: processed
+created: 2026-01-15
+spawned:
+  - "[[TASK-0012]]"
+  - "[[TASK-0013]]"
+  - "[[REFE-0005]]"
+---
+
+# Original Note Title
+
+[Original content preserved...]
 ```
 
 Notes are intentionally lightweight. Don't over-structure them — the point is to capture thoughts quickly and refine later.
@@ -495,7 +529,7 @@ Required fields by type:
 | adr | type, status, context_date, created (spawned items in body) |
 | reference | type, created |
 | resource | type, status, url, created |
-| note | type, created |
+| note | type, status, created (spawned when processed) |
 
 ---
 

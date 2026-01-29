@@ -22,7 +22,7 @@ Some spacecraft are joint missions between multiple countries/agencies (e.g., US
 - [ ] Spacecraft data supports multiple agencies/nations
 - [ ] Multiple flags display for collaborative missions
 - [ ] Display remains readable (consider max 2-3 flags)
-- [ ] Column alignment handled appropriately (coordinate with TASK-0006)
+- [ ] Column alignment handled appropriately
 - [ ] Fallback gracefully if collaboration data not available
 
 ## Implementation Considerations

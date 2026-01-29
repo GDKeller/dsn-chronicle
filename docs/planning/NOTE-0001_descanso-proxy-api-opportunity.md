@@ -1,5 +1,6 @@
 ---
 type: note
+status: inbox
 created: 2026-01-24
 tags: [idea, api, descanso, accessibility, ai]
 ---
