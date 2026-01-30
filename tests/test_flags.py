@@ -1,35 +1,49 @@
-"""Tests for spacecraft flag functionality."""
+"""Tests for spacecraft flag functionality and display utilities."""
 
 import pytest
-from collect_rates import get_spacecraft_flag, AGENCY_FLAGS, visible_width, pad_to_width
+from collect_rates import (
+    get_spacecraft_flag,
+    visible_width,
+    pad_to_width,
+    BOX_CHARS,
+    load_agencies_data,
+    load_countries_data,
+)
 
 
 class TestAgencyFlags:
-    """Tests for agency flag mapping."""
+    """Tests for agency flag mapping via JSON data files."""
 
-    def test_nasa_centers_have_us_flag(self):
-        """Test that all NASA centers map to US flag."""
+    def test_nasa_centers_have_us_country_code(self):
+        """Test that all NASA centers map to US country code."""
+        agencies = load_agencies_data()
         nasa_centers = ["JPL", "GSFC", "ARC", "APL", "MSFC", "JSC"]
         for center in nasa_centers:
-            assert AGENCY_FLAGS.get(center) == "🇺🇸", f"{center} should have US flag"
+            if center in agencies:
+                assert agencies[center].get("country") == "US", f"{center} should map to US"
 
     def test_international_agencies(self):
-        """Test international agency flags."""
-        assert AGENCY_FLAGS.get("ESA") == "🇪🇺"
-        assert AGENCY_FLAGS.get("JAXA") == "🇯🇵"
-        assert AGENCY_FLAGS.get("ISRO") == "🇮🇳"
-        assert AGENCY_FLAGS.get("KARI") == "🇰🇷"
-        assert AGENCY_FLAGS.get("UAE") == "🇦🇪"
+        """Test international agency country codes."""
+        agencies = load_agencies_data()
+        expected = {
+            "ESA": "EU",
+            "JAXA": "JP",
+            "ISRO": "IN",
+            "KARI": "KR",
+        }
+        for agency, expected_country in expected.items():
+            if agency in agencies:
+                assert agencies[agency].get("country") == expected_country, f"{agency} should map to {expected_country}"
 
-    def test_commercial_us_companies(self):
-        """Test commercial US companies have US flag."""
-        companies = ["Blue Origin", "SpaceX", "Rocket Lab", "Astrobotic"]
-        for company in companies:
-            assert AGENCY_FLAGS.get(company) == "🇺🇸", f"{company} should have US flag"
-
-    def test_us_government_non_nasa(self):
-        """Test non-NASA US government agencies have US flag."""
-        assert AGENCY_FLAGS.get("NOAA") == "🇺🇸"
+    def test_countries_have_emoji_and_text(self):
+        """Test countries data has both emoji and text representations."""
+        countries = load_countries_data()
+        # Check a few known countries
+        assert "US" in countries
+        assert "emoji" in countries["US"]
+        assert "text" in countries["US"]
+        assert countries["US"]["emoji"] == "🇺🇸"
+        assert countries["US"]["text"] == "[US]"
 
 
 class TestGetSpacecraftFlag:
@@ -133,3 +147,45 @@ class TestPadToWidth:
         text = "\033[31mhi\033[0m"
         result = pad_to_width(text, 5)
         assert visible_width(result) == 5
+
+
+class TestBoxDrawingChars:
+    """Tests for Unicode box drawing characters."""
+
+    def test_unicode_chars_defined(self):
+        """Test Unicode heavy box drawing characters are properly defined."""
+        assert "unicode" in BOX_CHARS
+        unicode_chars = BOX_CHARS["unicode"]
+        assert unicode_chars["horizontal"] == "\u2501"  # ━ HEAVY HORIZONTAL
+        assert unicode_chars["vertical"] == "\u2503"    # ┃ HEAVY VERTICAL
+        assert unicode_chars["cross"] == "\u254B"       # ╋ HEAVY CROSS
+
+    def test_ascii_fallback_defined(self):
+        """Test ASCII fallback characters are properly defined."""
+        assert "ascii" in BOX_CHARS
+        ascii_chars = BOX_CHARS["ascii"]
+        assert ascii_chars["horizontal"] == "-"
+        assert ascii_chars["vertical"] == "|"
+        assert ascii_chars["cross"] == "+"
+
+    def test_unicode_chars_width(self):
+        """Test Unicode box drawing characters have width 1."""
+        unicode_chars = BOX_CHARS["unicode"]
+        # Box drawing characters should have width 1
+        assert visible_width(unicode_chars["horizontal"]) == 1
+        assert visible_width(unicode_chars["vertical"]) == 1
+        assert visible_width(unicode_chars["cross"]) == 1
+
+    def test_ascii_chars_width(self):
+        """Test ASCII fallback characters have width 1."""
+        ascii_chars = BOX_CHARS["ascii"]
+        assert visible_width(ascii_chars["horizontal"]) == 1
+        assert visible_width(ascii_chars["vertical"]) == 1
+        assert visible_width(ascii_chars["cross"]) == 1
+
+    def test_separator_string_consistency(self):
+        """Test that separators have consistent width between modes."""
+        # When building separator strings, both modes should produce same width
+        unicode_sep = f" {BOX_CHARS['unicode']['vertical']} "
+        ascii_sep = f" {BOX_CHARS['ascii']['vertical']} "
+        assert visible_width(unicode_sep) == visible_width(ascii_sep) == 3

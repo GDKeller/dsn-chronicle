@@ -51,6 +51,21 @@ SYMBOLS = {
     "dish": ">",
 }
 
+# Box drawing characters for table display
+# Uses HEAVY box drawing characters for consistent weight across all terminals
+BOX_CHARS = {
+    "unicode": {
+        "horizontal": "\u2501",      # ━ BOX DRAWINGS HEAVY HORIZONTAL
+        "vertical": "\u2503",        # ┃ BOX DRAWINGS HEAVY VERTICAL
+        "cross": "\u254B",           # ╋ BOX DRAWINGS HEAVY VERTICAL AND HORIZONTAL
+    },
+    "ascii": {
+        "horizontal": "-",
+        "vertical": "|",
+        "cross": "+",
+    },
+}
+
 # ANSI color codes
 COLORS = {
     "reset": "\033[0m",
@@ -772,12 +787,14 @@ def display_dsn_data_horizontal(
     show_all: bool = False,
     color: bool = False,
     spacecraft_data: dict[str, dict] = None,
-    text_flags: bool = False
+    text_flags: bool = False,
+    ascii_mode: bool = False
 ) -> None:
     """Display DSN data with stations side-by-side."""
     if spacecraft_data is None:
         spacecraft_data = {}
     c = COLORS if color else {k: "" for k in COLORS}
+    box = BOX_CHARS["ascii"] if ascii_mode else BOX_CHARS["unicode"]
 
     try:
         root = ET.fromstring(content)
@@ -809,9 +826,12 @@ def display_dsn_data_horizontal(
         return
 
     # Calculate column width
+    # Separator is " ┃ " (space + vertical + space = 3 visible chars)
+    # Vertical line uses dim color to match the horizontal separator
+    sep = f" {c['dim']}{box['vertical']}{c['reset']} "
     term_width = get_terminal_width()
     num_stations = len(stations)
-    col_width = (term_width - (num_stations - 1) * 3) // num_stations  # 3 chars for " | " separator
+    col_width = (term_width - (num_stations - 1) * 3) // num_stations
     col_width = max(col_width, 25)  # Minimum width
 
     station_names = list(stations.keys())
@@ -823,8 +843,17 @@ def display_dsn_data_horizontal(
         short_name = name.replace("Goldstone", "GDSCC").replace("Canberra", "CDSCC").replace("Madrid", "MDSCC")
         header = f"{c['bold']}{c['cyan']}{SYMBOLS['location']} {short_name}{c['reset']}"
         headers.append(header.center(col_width + len(c['bold']) + len(c['cyan']) + len(c['reset'])))
-    print(" | ".join(headers))
-    print(f"{c['dim']}{'-' * term_width}{c['reset']}")
+    print(sep.join(headers))
+
+    # Build separator line with cross intersections where vertical lines pass through
+    # The column separator is " │ " (3 chars), so junction must be "─┼─" (3 chars) to align
+    # Format: ─────────────────────────────┼──────────────────────────────┼─────────────────────────────
+    h = box['horizontal']
+    cross = box['cross']
+    junction = h + cross + h  # ─┼─ (3 chars to match " │ ")
+    sep_line_parts = [h * col_width for _ in range(num_stations)]
+    sep_line = junction.join(sep_line_parts)
+    print(f"{c['dim']}{sep_line}{c['reset']}")
 
     # Format each station's dishes into columns
     station_columns = []
@@ -855,7 +884,7 @@ def display_dsn_data_horizontal(
             # Pad to column width (accounting for color codes and emoji width)
             cell = pad_to_width(cell, col_width)
             row_parts.append(cell)
-        print(" | ".join(row_parts))
+        print(sep.join(row_parts))
 
 
 def display_dsn_data(
@@ -865,7 +894,8 @@ def display_dsn_data(
     show_all: bool = False,
     color: bool = False,
     spacecraft_data: dict[str, dict] = None,
-    text_flags: bool = False
+    text_flags: bool = False,
+    ascii_mode: bool = False
 ) -> None:
     """Display DSN data in human-readable format."""
     if spacecraft_data is None:
@@ -873,10 +903,11 @@ def display_dsn_data(
     if horizontal:
         # Always use text flags in horizontal mode - emoji flags have rendering
         # bugs in Terminal.app that cause blank lines and alignment issues
-        display_dsn_data_horizontal(content, spacecraft_names, show_all, color, spacecraft_data, text_flags=True)
+        display_dsn_data_horizontal(content, spacecraft_names, show_all, color, spacecraft_data, text_flags=True, ascii_mode=ascii_mode)
         return
 
     c = COLORS if color else {k: "" for k in COLORS}
+    box = BOX_CHARS["ascii"] if ascii_mode else BOX_CHARS["unicode"]
 
     try:
         root = ET.fromstring(content)
@@ -892,7 +923,7 @@ def display_dsn_data(
         print(f"{c['dim']}Timestamp: {dt.strftime('%Y-%m-%d %H:%M:%S')} UTC{c['reset']}")
     print()
 
-    line_char = "\u2501"
+    line_char = box["horizontal"]
     for child in root:
         if child.tag == "station":
             print()
@@ -1088,7 +1119,8 @@ def collect_live(
     color: bool = False,
     db_conn: sqlite3.Connection = None,
     spacecraft_data: dict[str, dict] = None,
-    text_flags: bool = False
+    text_flags: bool = False,
+    ascii_mode: bool = False
 ) -> None:
     """
     Collect live DSN data to SQLite database.
@@ -1105,6 +1137,7 @@ def collect_live(
         db_conn: SQLite connection for storing observations
         spacecraft_data: Full spacecraft metadata including agency info for flags
         text_flags: If True, use text country codes instead of emoji flags
+        ascii_mode: If True, use ASCII characters for table borders
     """
     if spacecraft_data is None:
         spacecraft_data = {}
@@ -1171,7 +1204,7 @@ def collect_live(
                         print(f"Archiving to: {archive_dir}")
 
                     print()
-                    display_dsn_data(content, spacecraft_names, horizontal, show_all, color, spacecraft_data, text_flags)
+                    display_dsn_data(content, spacecraft_names, horizontal, show_all, color, spacecraft_data, text_flags, ascii_mode)
 
                 # Archive XML
                 if archive_dir:
@@ -1347,7 +1380,8 @@ def cmd_live(args, spacecraft_names: dict[str, str], spacecraft_data: dict[str, 
             color=args.color,
             db_conn=db_conn,
             spacecraft_data=spacecraft_data,
-            text_flags=args.text_flags
+            text_flags=args.text_flags,
+            ascii_mode=args.ascii
         )
     finally:
         db_conn.close()
@@ -1547,6 +1581,11 @@ Examples:
         "--text-flags",
         action="store_true",
         help="Use text country codes (US, EU, JP) instead of emoji flags"
+    )
+    live_parser.add_argument(
+        "--ascii",
+        action="store_true",
+        help="Use ASCII characters for table borders (for limited terminals)"
     )
 
     # Export rates subcommand
