@@ -45,10 +45,17 @@ POLL_INTERVAL = 5.0  # seconds between API requests
 # =============================================================================
 
 SYMBOLS = {
-    "location": "\u06DE",
-    "arrow_down": "\u2193",
-    "arrow_up": "\u2191",
-    "dish": ">",
+    # Station/location marker
+    "location": "\u25C9",       # ◉ FISHEYE
+    # Dish indicators
+    "dish_active": "\u25B8",    # ▸ BLACK RIGHT-POINTING SMALL TRIANGLE
+    "dish_inactive": "\u25B9",  # ▹ WHITE RIGHT-POINTING SMALL TRIANGLE
+    # Data direction (filled triangles for visual weight)
+    "down": "\u25BC",           # ▼ BLACK DOWN-POINTING TRIANGLE
+    "up": "\u25B2",             # ▲ BLACK UP-POINTING TRIANGLE
+    # Separators and indicators
+    "bullet": "\u2022",         # • BULLET
+    "idle": "\u00B7",           # · MIDDLE DOT
 }
 
 # Box drawing characters for table display
@@ -58,11 +65,13 @@ BOX_CHARS = {
         "horizontal": "\u2501",      # ━ BOX DRAWINGS HEAVY HORIZONTAL
         "vertical": "\u2503",        # ┃ BOX DRAWINGS HEAVY VERTICAL
         "cross": "\u254B",           # ╋ BOX DRAWINGS HEAVY VERTICAL AND HORIZONTAL
+        "down_t": "\u2533",          # ┳ BOX DRAWINGS HEAVY DOWN AND HORIZONTAL
     },
     "ascii": {
         "horizontal": "-",
         "vertical": "|",
         "cross": "+",
+        "down_t": "+",
     },
 }
 
@@ -634,11 +643,11 @@ def format_dish_block(
                 except ValueError:
                     pass
 
-    # Dim dish name if no displayable signals
+    # Use different symbols for active vs inactive dishes
     if has_displayable:
-        lines.append(f"{c['bright_cyan']}{SYMBOLS['dish']} {dish_name}{c['reset']}")
+        lines.append(f"{c['bright_cyan']}{SYMBOLS['dish_active']} {dish_name}{c['reset']}")
     else:
-        lines.append(f"{c['dim']}{SYMBOLS['dish']} {dish_name}{c['reset']}")
+        lines.append(f"{c['dim']}{SYMBOLS['dish_inactive']} {dish_name}{c['reset']}")
 
     # Collect all signals grouped by spacecraft
     down_signals = dish.findall("downSignal")
@@ -649,7 +658,8 @@ def format_dish_block(
     target_ids = [t.attrib.get("name", "") for t in targets]
 
     if not targets and not down_signals and not up_signals:
-        lines.append(f"  {c['dim']}(no target){c['reset']}")
+        idle = SYMBOLS['idle']
+        lines.append(f"  {c['dim']}{idle} {idle} {idle}{c['reset']}")
         return lines
 
     # Group signals by spacecraft ID
@@ -673,7 +683,8 @@ def format_dish_block(
             signals_by_craft[tid] = {"down": [], "up": []}
 
     if not signals_by_craft:
-        lines.append(f"  {c['dim']}(no target){c['reset']}")
+        idle = SYMBOLS['idle']
+        lines.append(f"  {c['dim']}{idle} {idle} {idle}{c['reset']}")
         return lines
 
     has_any_data = False
@@ -718,16 +729,12 @@ def format_dish_block(
             if not rate_str and not show_all:
                 continue
 
-            arrow = f"{c['green']}{SYMBOLS['arrow_down']}{c['reset']}"
-            if is_data:
-                type_tag = f"{c['bright_green']}[data]{c['reset']}"
-            else:
-                type_tag = f"{c['dim']}[{signal_type[:4]}]{c['reset']}"
-
+            arrow = f"{c['green']}{SYMBOLS['down']}{c['reset']}"
             if rate_str:
-                craft_lines.append(f"    {arrow}{type_tag} {c['bright_yellow']}{rate_str}{c['reset']}")
-            else:
-                craft_lines.append(f"    {arrow}{type_tag}")
+                craft_lines.append(f"    {arrow} {c['bright_yellow']}{rate_str}{c['reset']}")
+            elif show_all:
+                type_tag = f"{c['dim']}[{signal_type[:4]}]{c['reset']}"
+                craft_lines.append(f"    {arrow} {type_tag}")
 
         # Process up signals for this craft
         for signal in signals["up"]:
@@ -753,30 +760,25 @@ def format_dish_block(
             if not rate_str and not show_all:
                 continue
 
-            arrow = f"{c['magenta']}{SYMBOLS['arrow_up']}{c['reset']}"
-            if is_data:
-                type_tag = f"{c['bright_green']}[data]{c['reset']}"
-            else:
-                type_tag = f"{c['dim']}[{signal_type[:4]}]{c['reset']}"
-
+            arrow = f"{c['magenta']}{SYMBOLS['up']}{c['reset']}"
             if rate_str:
-                craft_lines.append(f"    {arrow}{type_tag} {c['bright_yellow']}{rate_str}{c['reset']}")
-            else:
-                craft_lines.append(f"    {arrow}{type_tag}")
+                craft_lines.append(f"    {arrow} {c['bright_yellow']}{rate_str}{c['reset']}")
+            elif show_all:
+                type_tag = f"{c['dim']}[{signal_type[:4]}]{c['reset']}"
+                craft_lines.append(f"    {arrow} {type_tag}")
 
         # Only show spacecraft if it has signals to display (or show_all)
         if craft_lines or show_all:
             lines.append(f"  {c['white']}{display_name}{c['reset']}")
             lines.extend(craft_lines)
             if not craft_lines:
-                lines.append(f"    {c['dim']}(no signals){c['reset']}")
+                idle = SYMBOLS['idle']
+                lines.append(f"    {c['dim']}{idle} {idle} {idle}{c['reset']}")
 
     # If nothing was shown
     if len(lines) == 1:  # Only dish name
-        if not show_all and not has_any_data:
-            lines.append(f"  {c['dim']}(no data signals){c['reset']}")
-        else:
-            lines.append(f"  {c['dim']}(no signals){c['reset']}")
+        idle = SYMBOLS['idle']
+        lines.append(f"  {c['dim']}{idle} {idle} {idle}{c['reset']}")
 
     return lines
 
@@ -801,14 +803,6 @@ def display_dsn_data_horizontal(
     except ET.ParseError:
         print("Failed to parse XML")
         return
-
-    # Get timestamp
-    timestamp_elem = root.find("timestamp")
-    if timestamp_elem is not None and timestamp_elem.text:
-        ts = int(timestamp_elem.text) // 1000
-        dt = datetime.fromtimestamp(ts, tz=timezone.utc)
-        print(f"{c['dim']}Timestamp: {dt.strftime('%Y-%m-%d %H:%M:%S')} UTC{c['reset']}")
-    print()
 
     # Collect station data
     stations = {}
@@ -843,6 +837,15 @@ def display_dsn_data_horizontal(
         short_name = name.replace("Goldstone", "GDSCC").replace("Canberra", "CDSCC").replace("Madrid", "MDSCC")
         header = f"{c['bold']}{c['cyan']}{SYMBOLS['location']} {short_name}{c['reset']}"
         headers.append(header.center(col_width + len(c['bold']) + len(c['cyan']) + len(c['reset'])))
+
+    # Top border line with T-junctions where vertical lines will be
+    h = box['horizontal']
+    down_t = box['down_t']
+    top_junction = h + down_t + h  # ━┳━ (3 chars to match " ┃ ")
+    top_line_parts = [h * col_width for _ in range(num_stations)]
+    top_line = top_junction.join(top_line_parts)
+    print(f"{c['dim']}{top_line}{c['reset']}")
+
     print(sep.join(headers))
 
     # Build separator line with cross intersections where vertical lines pass through
@@ -915,14 +918,6 @@ def display_dsn_data(
         print("Failed to parse XML")
         return
 
-    # Get timestamp
-    timestamp_elem = root.find("timestamp")
-    if timestamp_elem is not None and timestamp_elem.text:
-        ts = int(timestamp_elem.text) // 1000
-        dt = datetime.fromtimestamp(ts, tz=timezone.utc)
-        print(f"{c['dim']}Timestamp: {dt.strftime('%Y-%m-%d %H:%M:%S')} UTC{c['reset']}")
-    print()
-
     line_char = box["horizontal"]
     for child in root:
         if child.tag == "station":
@@ -959,12 +954,13 @@ def display_dsn_data(
             # Dim dish name if no displayable signals
             dish_name = child.attrib.get('name', 'Unknown')
             if has_displayable:
-                print(f"{c['bright_cyan']}{SYMBOLS['dish']} Dish: {dish_name}{c['reset']}")
+                print(f"{c['bright_cyan']}{SYMBOLS['dish_active']} {dish_name}{c['reset']}")
             else:
-                print(f"{c['dim']}{SYMBOLS['dish']} Dish: {dish_name}{c['reset']}")
+                print(f"{c['dim']}{SYMBOLS['dish_inactive']} {dish_name}{c['reset']}")
 
             if not targets and not down_signals and not up_signals:
-                print(f"   {c['dim']}(no target){c['reset']}")
+                idle = SYMBOLS['idle']
+                print(f"   {c['dim']}{idle} {idle} {idle}{c['reset']}")
                 continue
 
             # Group signals by spacecraft ID
@@ -1025,16 +1021,12 @@ def display_dsn_data(
                     if not rate_str and not show_all:
                         continue
 
-                    arrow = f"{c['green']}{SYMBOLS['arrow_down']}{c['reset']}"
-                    if is_data:
-                        type_tag = f"{c['bright_green']}[{signal_type}]{c['reset']}"
-                    else:
-                        type_tag = f"{c['dim']}[{signal_type}]{c['reset']}"
-
+                    arrow = f"{c['green']}{SYMBOLS['down']}{c['reset']}"
                     if rate_str:
-                        craft_output.append(f"      {arrow}{type_tag} {c['bright_yellow']}{rate_str}{c['reset']}")
-                    else:
-                        craft_output.append(f"      {arrow}{type_tag}")
+                        craft_output.append(f"      {arrow} {c['bright_yellow']}{rate_str}{c['reset']}")
+                    elif show_all:
+                        type_tag = f"{c['dim']}[{signal_type}]{c['reset']}"
+                        craft_output.append(f"      {arrow} {type_tag}")
 
                 # Process up signals
                 for signal in signals["up"]:
@@ -1060,16 +1052,12 @@ def display_dsn_data(
                     if not rate_str and not show_all:
                         continue
 
-                    arrow = f"{c['magenta']}{SYMBOLS['arrow_up']}{c['reset']}"
-                    if is_data:
-                        type_tag = f"{c['bright_green']}[{signal_type}]{c['reset']}"
-                    else:
-                        type_tag = f"{c['dim']}[{signal_type}]{c['reset']}"
-
+                    arrow = f"{c['magenta']}{SYMBOLS['up']}{c['reset']}"
                     if rate_str:
-                        craft_output.append(f"      {arrow}{type_tag} {c['bright_yellow']}{rate_str}{c['reset']}")
-                    else:
-                        craft_output.append(f"      {arrow}{type_tag}")
+                        craft_output.append(f"      {arrow} {c['bright_yellow']}{rate_str}{c['reset']}")
+                    elif show_all:
+                        type_tag = f"{c['dim']}[{signal_type}]{c['reset']}"
+                        craft_output.append(f"      {arrow} {type_tag}")
 
                 # Only show spacecraft if it has signals to display
                 if craft_output or show_all:
@@ -1120,7 +1108,8 @@ def collect_live(
     db_conn: sqlite3.Connection = None,
     spacecraft_data: dict[str, dict] = None,
     text_flags: bool = False,
-    ascii_mode: bool = False
+    ascii_mode: bool = False,
+    utc_time: bool = False
 ) -> None:
     """
     Collect live DSN data to SQLite database.
@@ -1138,6 +1127,7 @@ def collect_live(
         spacecraft_data: Full spacecraft metadata including agency info for flags
         text_flags: If True, use text country codes instead of emoji flags
         ascii_mode: If True, use ASCII characters for table borders
+        utc_time: If True, display timestamps in UTC (default: local time)
     """
     if spacecraft_data is None:
         spacecraft_data = {}
@@ -1188,20 +1178,64 @@ def collect_live(
                 # Display real-time data (non-quiet mode)
                 if not quiet:
                     clear_screen()
-                    print("=" * 60)
-                    print("DSN Rate Collector - Live Mode")
-                    print("=" * 60)
-                    print(f"Request #{request_count} | Polling every {POLL_INTERVAL}s | Ctrl+C to stop")
+                    bull = SYMBOLS['bullet']
+                    term_width = get_terminal_width()
 
+                    # Parse timestamp from content
+                    time_str = ""
+                    try:
+                        xml_root = ET.fromstring(content)
+                        ts_elem = xml_root.find("timestamp")
+                        if ts_elem is not None and ts_elem.text:
+                            ts = int(ts_elem.text) // 1000
+                            if utc_time:
+                                # UTC: 24-hour format with UTC label
+                                dt = datetime.fromtimestamp(ts, tz=timezone.utc)
+                                time_str = dt.strftime('%b %d %H:%M:%S') + ' UTC'
+                            else:
+                                # Local: 12-hour format with am/pm
+                                dt = datetime.fromtimestamp(ts)  # Local timezone
+                                time_str = dt.strftime('%b %d %-I:%M:%S%p').replace('AM', 'am').replace('PM', 'pm')
+                    except ET.ParseError:
+                        pass
+
+                    # Get stats
+                    stats = get_db_stats(db_conn)
+                    total_known = len(spacecraft_data) if spacecraft_data else 0
+
+                    # Build TUI header: Title left, stats center, time right
+                    title = "DSN Rate Collector"
+                    if total_known > 0:
+                        stats_str = f"{stats['spacecraft']}/{total_known} spacecraft seen {bull} {stats['snapshots']:,} snapshots"
+                    else:
+                        stats_str = f"{stats['spacecraft']} spacecraft seen {bull} {stats['snapshots']:,} snapshots"
+
+                    # Calculate padding for centered stats
+                    title_len = len(title)
+                    time_len = len(time_str)
+                    stats_len = len(stats_str)
+
+                    # Single-line header if it fits
+                    total_content = title_len + stats_len + time_len + 4  # 4 for spacing
+                    if total_content <= term_width:
+                        # Distribute space evenly
+                        left_pad = (term_width - stats_len) // 2 - title_len
+                        right_pad = term_width - title_len - left_pad - stats_len - time_len
+                        print(f"{title}{' ' * max(left_pad, 2)}{stats_str}{' ' * max(right_pad, 2)}{time_str}")
+                    else:
+                        # Two lines if too narrow
+                        print(f"{title}{' ' * (term_width - title_len - time_len)}{time_str}")
+                        print(stats_str.center(term_width))
+
+                    # Status line (dimmer)
+                    status_parts = [f"Request #{request_count}", f"{POLL_INTERVAL}s poll", "Ctrl+C stop"]
                     if end_time:
                         remaining = int((end_time - time.time()) / 60)
-                        print(f"Time remaining: ~{remaining} min")
-
-                    stats = get_db_stats(db_conn)
-                    print(f"Database: {stats['snapshots']} snapshots, {stats['spacecraft']} spacecraft, {stats['total']} observations")
-
+                        status_parts.insert(1, f"~{remaining}m left")
                     if archive_dir:
-                        print(f"Archiving to: {archive_dir}")
+                        status_parts.append("archiving")
+                    status_line = f" {bull} ".join(status_parts)
+                    print(f"\033[2m{status_line}\033[0m")
 
                     print()
                     display_dsn_data(content, spacecraft_names, horizontal, show_all, color, spacecraft_data, text_flags, ascii_mode)
@@ -1381,7 +1415,8 @@ def cmd_live(args, spacecraft_names: dict[str, str], spacecraft_data: dict[str, 
             db_conn=db_conn,
             spacecraft_data=spacecraft_data,
             text_flags=args.text_flags,
-            ascii_mode=args.ascii
+            ascii_mode=args.ascii,
+            utc_time=args.utc
         )
     finally:
         db_conn.close()
@@ -1586,6 +1621,11 @@ Examples:
         "--ascii",
         action="store_true",
         help="Use ASCII characters for table borders (for limited terminals)"
+    )
+    live_parser.add_argument(
+        "--utc",
+        action="store_true",
+        help="Display timestamps in UTC (default: local time)"
     )
 
     # Export rates subcommand
