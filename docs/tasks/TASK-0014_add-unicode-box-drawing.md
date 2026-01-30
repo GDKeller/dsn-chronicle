@@ -1,6 +1,6 @@
 ---
 type: task
-status: in-progress
+status: done
 priority: 2
 created: 2026-01-26
 tags: [display, ui, polish]
@@ -58,12 +58,14 @@ Or with proper box drawing:
 
 **2026-01-30**: Implemented Unicode box drawing characters in `collect_rates.py`:
 - Added `BOX_CHARS` config dict with unicode/ascii variants
-- Using consistent light-weight characters throughout:
-  - `─` (U+2500) - horizontal lines
-  - `│` (U+2502) - vertical column separators
-  - `┬` (U+252C) - T-junction where header separator meets column dividers
-- Header separator now properly intersects: `───────────┬───────────┬───────────`
+- Using consistent HEAVY-weight characters for visual clarity:
+  - `━` (U+2501) - heavy horizontal lines
+  - `┃` (U+2503) - heavy vertical column separators
+  - `┳` (U+2533) - T-junction for top border
+  - `╋` (U+254B) - cross for header/data separator
+- Connected table borders with proper intersections
 - Added `--ascii` flag to live subparser for fallback mode (uses `-`, `|`, `+`)
+- Dim color styling on all border elements for visual hierarchy
 - Added tests in `tests/test_flags.py::TestBoxDrawingChars`
 
 ## Related
