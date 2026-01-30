@@ -708,6 +708,39 @@ spawned_tasks: []
 ## Tasks Created
 ```
 
+## Claude Code Workflow Guidelines
+
+### Use Plan Mode for Significant Work
+
+When working on tasks that involve:
+- **Architectural changes** (new modules, restructuring)
+- **Multi-file refactoring**
+- **New features requiring design decisions**
+- **Complex implementations** spanning multiple components
+
+Claude Code SHOULD enter plan mode (`EnterPlanMode` tool) to:
+1. Thoroughly explore the codebase using Explore agents
+2. Understand existing patterns and dependencies
+3. Design an informed implementation approach
+4. Present the plan for user approval before executing
+
+### When Plan Mode is NOT Needed
+
+Skip plan mode for:
+- Simple bug fixes with obvious solutions
+- Single-file changes
+- Documentation updates
+- Small, well-defined tasks
+
+### Task Planning
+
+When creating TASKs that describe significant work:
+- Use plan mode to analyze the codebase BEFORE writing detailed implementation steps
+- Ground the task details in actual code analysis, not assumptions
+- Reference specific files, line numbers, and functions
+
+---
+
 ## Programmatic Access
 
 This system is designed for human-AI collaboration where Claude Code performs much of the actual work. Efficient programmatic access is essential.

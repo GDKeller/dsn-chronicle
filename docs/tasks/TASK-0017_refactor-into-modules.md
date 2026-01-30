@@ -10,117 +10,123 @@ tags: [refactor, architecture, cleanup]
 
 ## Problem
 
-The codebase is currently a loose collection of scripts in the project root. There are two distinct programs with different purposes:
+The codebase is a loose collection of scripts in the project root. There are two distinct programs:
 
-1. **DSN Viewer/Logger** - Live display and data collection from DSN API
-2. **Spacecraft Data Pipeline** - Extract and format mission data from NASA PDFs
+1. **DSN Viewer/Logger** - `collect_rates.py` (57KB, 1626 lines monolith)
+2. **Spacecraft Data Pipeline** - 4 standalone scripts with duplicated code
 
-Current state:
-```
-/
-├── collect_rates.py      # 57KB monolith - viewer, logger, API, DB, display
-├── spacecraft_extract.py # PDF extraction
-├── spacecraft_build.py   # Build spacecraft.json
-├── spacecraft_master.py  # Build master reference
-├── archive_diff.py       # Compare archives
-└── data/                 # JSON data files
-```
+## Current State Analysis
+
+### collect_rates.py Structure (from code analysis)
+
+| Section | Lines | Purpose |
+|---------|-------|---------|
+| Config & Constants | 1-76 | API_URL, colors, symbols, global caches |
+| Data Classes | 77-152 | SpacecraftRates, TimeSeriesObservation |
+| Data Loading | 158-254 | Spacecraft/agencies/countries loading, flag lookup |
+| Formatting Utils | 256-334 | format_rate, visible_width, pad_to_width |
+| SQLite Layer | 340-432 | init_database, insert_observations, get_db_stats |
+| XML Parsing | 436-575 | parse_xml_content, parse_xml_timeseries |
+| Display/Rendering | 577-1059 | format_dish_block, display_dsn_data |
+| Live Collection | 1061-1228 | collect_live, fetch_dsn_data |
+| Output Generation | 1235-1315 | save_json, save_timeseries_csv, generate_cpp_header |
+| CLI & Commands | 1318-1626 | main(), cmd_live, cmd_export_rates, cmd_archive |
+
+**Issues:**
+- Code duplication between `display_dsn_data()` (198 lines) and `format_dish_block()` (181 lines)
+- Global state via `_agencies_cache` and `_countries_cache`
+- `collect_live()` has 11 parameters
+
+### Pipeline Tools (duplicated code)
+
+| Script | Lines | Purpose |
+|--------|-------|---------|
+| spacecraft_extract.py | 292 | PDF extraction with Camelot |
+| spacecraft_build.py | 280 | Build spacecraft.json |
+| spacecraft_master.py | 292 | Build master reference |
+| archive_diff.py | 115 | Compare archives |
+
+**Duplicated functions:**
+- `derive_display_name()` - spacecraft_build.py:89-127, spacecraft_master.py:226-244
+- `parse_agencies()` - spacecraft_build.py:16-27, spacecraft_master.py:80-92
+- `load_json()` - similar patterns in all 4 scripts
 
 ## Proposed Structure
 
 ```
-/
-├── dsn_chronicle/              # Main package
+DSN-Chronicle/
+├── dsn_chronicle/                  # Main package
 │   ├── __init__.py
-│   ├── cli.py                  # Entry point, argument parsing
-│   ├── viewer/                 # DSN viewer module
-│   │   ├── __init__.py
-│   │   ├── display.py          # Terminal display formatting
-│   │   ├── api.py              # DSN API client
-│   │   └── db.py               # SQLite storage
-│   ├── models/                 # Shared data models
-│   │   ├── __init__.py
-│   │   ├── spacecraft.py       # Spacecraft data classes
-│   │   └── signal.py           # Signal/rate data classes
-│   └── data/                   # Data loading utilities
-│       ├── __init__.py
-│       └── loaders.py          # JSON data loaders with caching
+│   ├── cli.py                      # Entry point, argparse
+│   ├── core/                       # Data structures & config
+│   │   ├── models.py               # SpacecraftRates, TimeSeriesObservation
+│   │   └── config.py               # API_URL, COLORS, constants
+│   ├── data/                       # Data loading
+│   │   ├── loaders.py              # load_spacecraft, load_agencies, load_countries
+│   │   └── flags.py                # get_spacecraft_flag
+│   ├── api/                        # DSN API
+│   │   ├── client.py               # fetch_dsn_data
+│   │   └── parser.py               # XML parsing
+│   ├── storage/                    # SQLite
+│   │   └── database.py
+│   ├── display/                    # Terminal output
+│   │   ├── formatting.py           # format_rate, visible_width
+│   │   ├── colors.py               # ANSI codes
+│   │   └── renderer.py             # display_dsn_data, format_dish_block
+│   ├── collector/
+│   │   └── live.py                 # collect_live
+│   └── export/
+│       └── writers.py              # save_json, save_csv, generate_cpp_header
 │
-├── tools/                      # Standalone pipeline tools
-│   ├── spacecraft_extract.py   # PDF extraction
-│   ├── spacecraft_build.py     # Build spacecraft.json
-│   ├── spacecraft_master.py    # Build master reference
-│   └── archive_diff.py         # Compare archives
+├── tools/                          # Pipeline tools
+│   ├── common.py                   # Shared: derive_display_name, parse_agencies
+│   ├── spacecraft_extract.py
+│   ├── spacecraft_build.py
+│   ├── spacecraft_master.py
+│   └── archive_diff.py
 │
-├── data/                       # JSON data files (unchanged)
-│   ├── spacecraft.json
-│   ├── agencies.json
-│   ├── countries.json
-│   └── ...
-│
-└── archive/                    # Mission archives (unchanged)
+├── data/                           # JSON data (unchanged)
+├── archive/                        # Mission archives (unchanged)
+└── collect_rates.py                # Backwards-compatible wrapper
 ```
 
-## Key Refactoring Goals
+## Implementation Phases
 
-### 1. Split collect_rates.py (~57KB)
-
-Current monolith contains:
-- CLI argument parsing
-- DSN API client and XML parsing
-- Signal/rate data processing
-- SQLite database operations
-- Terminal display formatting (colors, layout, alignment)
-- Spacecraft data loading
-- Flag emoji handling
-
-Split into focused modules:
-- `viewer/api.py` - DSN API client, XML parsing
-- `viewer/display.py` - Terminal formatting, colors, layout
-- `viewer/db.py` - SQLite operations
-- `data/loaders.py` - JSON loading with caching
-- `cli.py` - Entry point and argument parsing
-
-### 2. Move pipeline tools to /tools
-
-These are standalone CLI tools, not part of the main application:
-- `spacecraft_extract.py`
-- `spacecraft_build.py`
-- `spacecraft_master.py`
-- `archive_diff.py`
-
-### 3. Create shared data models
-
-Type-safe data classes for:
-- Spacecraft (callsign, fullName, displayName, agencies)
-- Signal (type, rate, direction)
-- Antenna/Station data
+1. **Create package structure** - directories and `__init__.py` files
+2. **Extract core** - models.py, config.py
+3. **Extract data layer** - loaders.py, flags.py
+4. **Extract API layer** - client.py, parser.py
+5. **Extract storage** - database.py
+6. **Extract display** - formatting.py, colors.py, renderer.py
+7. **Extract collector/export** - live.py, writers.py
+8. **Build CLI** - cli.py, `__main__.py`
+9. **Extract pipeline utils** - tools/common.py, update pipeline scripts
+10. **Create wrapper** - backwards-compatible collect_rates.py
 
 ## Acceptance Criteria
 
 - [ ] Create `dsn_chronicle/` package structure
-- [ ] Extract display logic from collect_rates.py
-- [ ] Extract API client from collect_rates.py
-- [ ] Extract DB operations from collect_rates.py
-- [ ] Extract data loaders with caching
+- [ ] Extract all sections from collect_rates.py to modules
+- [ ] Create `tools/common.py` with shared pipeline utilities
 - [ ] Move pipeline scripts to `tools/`
-- [ ] Create entry point (dsn-chronicle command or python -m dsn_chronicle)
-- [ ] All existing functionality preserved
-- [ ] Tests pass (if any exist)
+- [ ] Create entry point (`python -m dsn_chronicle`)
+- [ ] Keep `collect_rates.py` as backwards-compatible wrapper
+- [ ] All commands work: live, export-rates, export-csv, archive
 
-## Migration Notes
+## Verification
 
-- Maintain backward compatibility during transition
-- Could keep `collect_rates.py` as a thin wrapper initially
-- Consider pyproject.toml for proper package setup
+After each phase:
+```bash
+python collect_rates.py live -c -H
+```
 
-## Benefits
-
-- Clearer separation of concerns
-- Easier to test individual components
-- Easier to extend (e.g., web UI, different output formats)
-- Professional project structure
-- Potential for packaging/distribution
+Final verification:
+```bash
+python collect_rates.py live -c           # Old entry point
+python -m dsn_chronicle live -c           # New entry point
+python collect_rates.py export-rates      # Export works
+python tools/spacecraft_build.py --dry-run
+```
 
 ## Related
 
