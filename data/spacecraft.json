@@ -21,7 +21,7 @@
     ]
   },
   "AIRS": {
-    "fullName": "AIRS",
+    "fullName": "Atmospheric Infrared Sounder",
     "displayName": "AIRS",
     "agencies": [
       "JPL"
@@ -78,14 +78,14 @@
   },
   "CMA": {
     "fullName": "Caltech Mission to Apophis",
-    "displayName": "Apophis Mission",
+    "displayName": "Caltech Apophis",
     "agencies": [
       "Caltech"
     ]
   },
   "CHDR": {
     "fullName": "Chandra X-Ray Observatory",
-    "displayName": "Chandra",
+    "displayName": "Chandra X-Ray",
     "agencies": [
       "MSFC"
     ]
@@ -164,7 +164,7 @@
   },
   "TGO": {
     "fullName": "ExoMars Trace Gas Orbiter",
-    "displayName": "Trace Gas Orbiter",
+    "displayName": "ExoMars Orbiter",
     "agencies": [
       "ESA"
     ]
@@ -178,7 +178,7 @@
   },
   "GWP": {
     "fullName": "Lunar Gateway",
-    "displayName": "Gateway",
+    "displayName": "Lunar Gateway",
     "agencies": [
       "JSC"
     ]
@@ -213,21 +213,21 @@
   },
   "HST": {
     "fullName": "Hubble",
-    "displayName": "Hubble",
+    "displayName": "Hubble Telescope",
     "agencies": [
       "GSFC"
     ]
   },
   "SX01": {
     "fullName": "SpaceX Starship Lander - Uncrewed",
-    "displayName": "Starship HLS",
+    "displayName": "Starship HLS (Uncrewed)",
     "agencies": [
       "SpaceX"
     ]
   },
   "SX02": {
     "fullName": "SpaceX Starship Lander - Crewed",
-    "displayName": "Starship HLS Crewed",
+    "displayName": "Starship HLS (Crewed)",
     "agencies": [
       "SpaceX"
     ]
@@ -241,7 +241,7 @@
   },
   "IM3": {
     "fullName": "Intuitive Machines 3",
-    "displayName": "PRISM",
+    "displayName": "IM-3 (PRISM)",
     "agencies": [
       "Commercial"
     ]
@@ -255,7 +255,7 @@
   },
   "JWST": {
     "fullName": "James Webb Space Telescope",
-    "displayName": "Webb",
+    "displayName": "James Webb Space Telescope",
     "agencies": [
       "GSFC"
     ]
@@ -444,13 +444,13 @@
   },
   "RST": {
     "fullName": "Nancy Grace Roman Space Telescope",
-    "displayName": "Roman",
+    "displayName": "Roman Space Telescope",
     "agencies": [
       "GSFC"
     ]
   },
   "RFM": {
-    "fullName": "Rosalind Franklin",
+    "fullName": "Rosalind Franklin Mars Rover",
     "displayName": "Rosalind Franklin",
     "agencies": [
       "ESA"
@@ -570,7 +570,7 @@
   },
   "DSSR": {
     "fullName": "DSN Solar System Radar",
-    "displayName": "DSSR",
+    "displayName": "DSN SSR",
     "agencies": [
       "JPL"
     ]
@@ -584,90 +584,90 @@
   },
   "HCRA": {
     "fullName": "Host Country Radio Astronomy",
-    "displayName": "HCRA",
+    "displayName": "Host Country Astronomy",
     "agencies": [
       "JPL"
     ]
   },
   "GBRA": {
     "fullName": "Ground Based Radio Astronomy",
-    "displayName": "GBRA",
+    "displayName": "Ground Based Astronomy",
     "agencies": [
       "JPL"
     ]
   },
   "GSSR": {
-    "fullName": "GSSR",
-    "displayName": "GSSR",
+    "fullName": "Goldstone Solar System Radar",
+    "displayName": "Goldstone SSR",
     "agencies": [
       "JPL"
     ]
   },
   "RFC": {
-    "fullName": "Reference Frame Calib. RFC",
+    "fullName": "Reference Frame Calibration",
     "displayName": "Ref Frame Calib",
     "agencies": [
       "JPL"
     ]
   },
   "SGP": {
-    "fullName": "Space Geodesy Program SGP",
+    "fullName": "Space Geodesy Program",
     "displayName": "Space Geodesy",
     "agencies": [
       "GSFC"
     ]
   },
   "TDR6": {
-    "fullName": "TDRS 6",
+    "fullName": "Tracking and Data Relay Satellite 6",
     "displayName": "TDRS 6",
     "agencies": [
       "GSFC"
     ]
   },
   "TDR7": {
-    "fullName": "TDRS 7",
+    "fullName": "Tracking and Data Relay Satellite 7",
     "displayName": "TDRS 7",
     "agencies": [
       "GSFC"
     ]
   },
   "TDR8": {
-    "fullName": "TDRS 8",
+    "fullName": "Tracking and Data Relay Satellite 8",
     "displayName": "TDRS 8",
     "agencies": [
       "GSFC"
     ]
   },
   "TDR9": {
-    "fullName": "TDRS 9",
+    "fullName": "Tracking and Data Relay Satellite 9",
     "displayName": "TDRS 9",
     "agencies": [
       "GSFC"
     ]
   },
   "TD10": {
-    "fullName": "TDRS 10",
+    "fullName": "Tracking and Data Relay Satellite 10",
     "displayName": "TDRS 10",
     "agencies": [
       "GSFC"
     ]
   },
   "TD11": {
-    "fullName": "TDRS 11",
+    "fullName": "Tracking and Data Relay Satellite 11",
     "displayName": "TDRS 11",
     "agencies": [
       "GSFC"
     ]
   },
   "TD12": {
-    "fullName": "TDRS 12",
+    "fullName": "Tracking and Data Relay Satellite 12",
     "displayName": "TDRS 12",
     "agencies": [
       "GSFC"
     ]
   },
   "TD13": {
-    "fullName": "TDRS 13",
+    "fullName": "Tracking and Data Relay Satellite 13",
     "displayName": "TDRS 13",
     "agencies": [
       "GSFC"
@@ -681,8 +681,8 @@
     ]
   },
   "JUICE": {
-    "fullName": "JUICE",
-    "displayName": "JUICE",
+    "fullName": "Jupiter Icy Moons Explorer",
+    "displayName": "Juice",
     "agencies": [
       "ESA"
     ]
@@ -696,7 +696,7 @@
   },
   "MOM": {
     "fullName": "Mars Orbiter Mission",
-    "displayName": "MOM",
+    "displayName": "Mars Orbiter",
     "agencies": [
       "ISRO"
     ]
@@ -718,7 +718,7 @@
   },
   "VPR": {
     "fullName": "VIPER Lunar Volatiles Science",
-    "displayName": "LVS",
+    "displayName": "VIPER LVS",
     "agencies": [
       "ARC"
     ]
