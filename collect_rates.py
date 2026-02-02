@@ -863,7 +863,7 @@ def display_dsn_data_horizontal(
         else:
             country = station_countries.get(name, "")
             display_name = f"{name}, {country}" if country else name
-        header = f"{c['bold']}{c['cyan']}{SYMBOLS['location']} {display_name}{c['reset']}"
+        header = f"{c['bold']}{c['cyan']}{display_name}{c['reset']}"
         headers.append(header.center(col_widths[i] + len(c['bold']) + len(c['cyan']) + len(c['reset'])))
 
     # Top border line with corners and T-junctions
