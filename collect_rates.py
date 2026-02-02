@@ -59,19 +59,29 @@ SYMBOLS = {
 }
 
 # Box drawing characters for table display
-# Uses HEAVY box drawing characters for consistent weight across all terminals
+# Uses LIGHT box drawing characters for a cleaner look
 BOX_CHARS = {
     "unicode": {
-        "horizontal": "\u2501",      # ━ BOX DRAWINGS HEAVY HORIZONTAL
-        "vertical": "\u2503",        # ┃ BOX DRAWINGS HEAVY VERTICAL
-        "cross": "\u254B",           # ╋ BOX DRAWINGS HEAVY VERTICAL AND HORIZONTAL
-        "down_t": "\u2533",          # ┳ BOX DRAWINGS HEAVY DOWN AND HORIZONTAL
+        "horizontal": "\u2500",      # ─ BOX DRAWINGS LIGHT HORIZONTAL
+        "vertical": "\u2502",        # │ BOX DRAWINGS LIGHT VERTICAL
+        "cross": "\u253C",           # ┼ BOX DRAWINGS LIGHT VERTICAL AND HORIZONTAL
+        "down_t": "\u252C",          # ┬ BOX DRAWINGS LIGHT DOWN AND HORIZONTAL
+        "top_left": "\u250C",        # ┌ BOX DRAWINGS LIGHT DOWN AND RIGHT
+        "top_right": "\u2510",       # ┐ BOX DRAWINGS LIGHT DOWN AND LEFT
+        "up_t": "\u2534",            # ┴ BOX DRAWINGS LIGHT UP AND HORIZONTAL
+        "bottom_left": "\u2514",     # └ BOX DRAWINGS LIGHT UP AND RIGHT
+        "bottom_right": "\u2518",    # ┘ BOX DRAWINGS LIGHT UP AND LEFT
     },
     "ascii": {
         "horizontal": "-",
         "vertical": "|",
         "cross": "+",
         "down_t": "+",
+        "top_left": "+",
+        "top_right": "+",
+        "up_t": "+",
+        "bottom_left": "+",
+        "bottom_right": "+",
     },
 }
 
@@ -819,52 +829,65 @@ def display_dsn_data_horizontal(
         print("No station data available")
         return
 
-    # Calculate column width
-    # Separator is " ┃ " (space + vertical + space = 3 visible chars)
+    # Calculate column widths
+    # Separator is " │ " (space + vertical + space = 3 visible chars)
+    # Edge verticals with padding: "│ " on left (2 chars), " │" on right (2 chars)
     # Vertical line uses dim color to match the horizontal separator
     sep = f" {c['dim']}{box['vertical']}{c['reset']} "
+    edge_left = f"{c['dim']}{box['vertical']}{c['reset']} "
+    edge_right = f" {c['dim']}{box['vertical']}{c['reset']}"
     term_width = get_terminal_width()
     num_stations = len(stations)
-    col_width = (term_width - (num_stations - 1) * 3) // num_stations
-    col_width = max(col_width, 25)  # Minimum width
+    # Account for edge verticals with padding (4 chars total) and column separators (3 chars each)
+    available_width = term_width - 4 - (num_stations - 1) * 3
+    base_col_width = available_width // num_stations
+    remainder = available_width % num_stations
+    # Distribute remainder across first N columns (each gets 1 extra char)
+    col_widths = [max(base_col_width + (1 if i < remainder else 0), 25) for i in range(num_stations)]
 
     station_names = list(stations.keys())
 
     # Print station headers
     headers = []
-    for name in station_names:
+    for i, name in enumerate(station_names):
         # Shorten station names
         short_name = name.replace("Goldstone", "GDSCC").replace("Canberra", "CDSCC").replace("Madrid", "MDSCC")
         header = f"{c['bold']}{c['cyan']}{SYMBOLS['location']} {short_name}{c['reset']}"
-        headers.append(header.center(col_width + len(c['bold']) + len(c['cyan']) + len(c['reset'])))
+        headers.append(header.center(col_widths[i] + len(c['bold']) + len(c['cyan']) + len(c['reset'])))
 
-    # Top border line with T-junctions where vertical lines will be
+    # Top border line with corners and T-junctions
     h = box['horizontal']
     down_t = box['down_t']
-    top_junction = h + down_t + h  # ━┳━ (3 chars to match " ┃ ")
-    top_line_parts = [h * col_width for _ in range(num_stations)]
-    top_line = top_junction.join(top_line_parts)
+    top_left = box['top_left']
+    top_right = box['top_right']
+    top_junction = h + down_t + h  # ─┬─ (3 chars to match " │ ")
+    top_line_parts = [h * col_widths[i] for i in range(num_stations)]
+    # Add extra ─ after corner and before corner to account for edge padding
+    top_line = top_left + h + top_junction.join(top_line_parts) + h + top_right
     print(f"{c['dim']}{top_line}{c['reset']}")
 
-    print(sep.join(headers))
+    print(f"{edge_left}{sep.join(headers)}{edge_right}")
 
     # Build separator line with cross intersections where vertical lines pass through
     # The column separator is " │ " (3 chars), so junction must be "─┼─" (3 chars) to align
-    # Format: ─────────────────────────────┼──────────────────────────────┼─────────────────────────────
     h = box['horizontal']
     cross = box['cross']
+    # Use T-junctions at the edges where horizontal meets vertical
+    left_t = "\u251C" if not ascii_mode else "+"   # ├ BOX DRAWINGS LIGHT VERTICAL AND RIGHT
+    right_t = "\u2524" if not ascii_mode else "+"  # ┤ BOX DRAWINGS LIGHT VERTICAL AND LEFT
     junction = h + cross + h  # ─┼─ (3 chars to match " │ ")
-    sep_line_parts = [h * col_width for _ in range(num_stations)]
-    sep_line = junction.join(sep_line_parts)
+    sep_line_parts = [h * col_widths[i] for i in range(num_stations)]
+    # Add extra ─ after left T and before right T to account for edge padding
+    sep_line = left_t + h + junction.join(sep_line_parts) + h + right_t
     print(f"{c['dim']}{sep_line}{c['reset']}")
 
     # Format each station's dishes into columns
     station_columns = []
-    for name in station_names:
+    for station_idx, name in enumerate(station_names):
         column_lines = []
         dishes = stations[name]
         for i, dish in enumerate(dishes):
-            dish_lines = format_dish_block(dish, spacecraft_names, col_width, show_all, color, spacecraft_data, text_flags)
+            dish_lines = format_dish_block(dish, spacecraft_names, col_widths[station_idx], show_all, color, spacecraft_data, text_flags)
             column_lines.extend(dish_lines)
             # Add empty line between dishes (but not after last dish)
             if i < len(dishes) - 1:
@@ -879,15 +902,25 @@ def display_dsn_data_horizontal(
         while len(col) < max_lines:
             col.append("")
 
-    # Print side by side
+    # Print side by side with edge verticals
     for i in range(max_lines):
         row_parts = []
-        for col in station_columns:
+        for col_idx, col in enumerate(station_columns):
             cell = col[i] if i < len(col) else ""
             # Pad to column width (accounting for color codes and emoji width)
-            cell = pad_to_width(cell, col_width)
+            cell = pad_to_width(cell, col_widths[col_idx])
             row_parts.append(cell)
-        print(sep.join(row_parts))
+        print(f"{edge_left}{sep.join(row_parts)}{edge_right}")
+
+    # Bottom border line with corners
+    bottom_left = box['bottom_left']
+    bottom_right = box['bottom_right']
+    up_t = box['up_t']
+    bottom_junction = h + up_t + h  # ─┴─ (3 chars to match " │ ")
+    bottom_line_parts = [h * col_widths[i] for i in range(num_stations)]
+    # Add extra ─ after corner and before corner to account for edge padding
+    bottom_line = bottom_left + h + bottom_junction.join(bottom_line_parts) + h + bottom_right
+    print(f"{c['dim']}{bottom_line}{c['reset']}")
 
 
 def display_dsn_data(
@@ -1180,6 +1213,9 @@ def collect_live(
                     clear_screen()
                     bull = SYMBOLS['bullet']
                     term_width = get_terminal_width()
+                    # Padding to align header with table content (1 space on each side)
+                    pad = " "
+                    content_width = term_width - 2  # Account for left/right padding
 
                     # Parse timestamp from content
                     time_str = ""
@@ -1217,15 +1253,15 @@ def collect_live(
 
                     # Single-line header if it fits
                     total_content = title_len + stats_len + time_len + 4  # 4 for spacing
-                    if total_content <= term_width:
+                    if total_content <= content_width:
                         # Distribute space evenly
-                        left_pad = (term_width - stats_len) // 2 - title_len
-                        right_pad = term_width - title_len - left_pad - stats_len - time_len
-                        print(f"{title}{' ' * max(left_pad, 2)}{stats_str}{' ' * max(right_pad, 2)}{time_str}")
+                        left_pad = (content_width - stats_len) // 2 - title_len
+                        right_pad = content_width - title_len - left_pad - stats_len - time_len
+                        print(f"{pad}{title}{' ' * max(left_pad, 2)}{stats_str}{' ' * max(right_pad, 2)}{time_str}{pad}")
                     else:
                         # Two lines if too narrow
-                        print(f"{title}{' ' * (term_width - title_len - time_len)}{time_str}")
-                        print(stats_str.center(term_width))
+                        print(f"{pad}{title}{' ' * (content_width - title_len - time_len)}{time_str}{pad}")
+                        print(f"{pad}{stats_str.center(content_width)}{pad}")
 
                     # Status line (dimmer)
                     status_parts = [f"Request #{request_count}", f"{POLL_INTERVAL}s poll", "Ctrl+C stop"]
@@ -1235,7 +1271,7 @@ def collect_live(
                     if archive_dir:
                         status_parts.append("archiving")
                     status_line = f" {bull} ".join(status_parts)
-                    print(f"\033[2m{status_line}\033[0m")
+                    print(f"{pad}\033[2m{status_line}\033[0m")
 
                     print()
                     display_dsn_data(content, spacecraft_names, horizontal, show_all, color, spacecraft_data, text_flags, ascii_mode)
