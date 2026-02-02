@@ -33,4 +33,5 @@ Transform the DSN live view from a basic text output into a polished TUI (Termin
 - Dim styling for table borders and status line
 - Progress indicator showing X/Y spacecraft seen
 - Column width distribution for pixel-perfect terminal fill
-- Full station names by default (Goldstone, Madrid, Canberra) with --short-names flag
+- Full station names with country (Goldstone, USA / Madrid, Spain / Canberra, Australia)
+- `--short-names` flag for abbreviated station names (GDSCC, MDSCC, CDSCC)
