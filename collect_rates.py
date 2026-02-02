@@ -800,7 +800,8 @@ def display_dsn_data_horizontal(
     color: bool = False,
     spacecraft_data: dict[str, dict] = None,
     text_flags: bool = False,
-    ascii_mode: bool = False
+    ascii_mode: bool = False,
+    short_names: bool = False
 ) -> None:
     """Display DSN data with stations side-by-side."""
     if spacecraft_data is None:
@@ -850,9 +851,12 @@ def display_dsn_data_horizontal(
     # Print station headers
     headers = []
     for i, name in enumerate(station_names):
-        # Shorten station names
-        short_name = name.replace("Goldstone", "GDSCC").replace("Canberra", "CDSCC").replace("Madrid", "MDSCC")
-        header = f"{c['bold']}{c['cyan']}{SYMBOLS['location']} {short_name}{c['reset']}"
+        # Use short names (GDSCC/MDSCC/CDSCC) if flag is set, otherwise full names
+        if short_names:
+            display_name = name.replace("Goldstone", "GDSCC").replace("Canberra", "CDSCC").replace("Madrid", "MDSCC")
+        else:
+            display_name = name
+        header = f"{c['bold']}{c['cyan']}{SYMBOLS['location']} {display_name}{c['reset']}"
         headers.append(header.center(col_widths[i] + len(c['bold']) + len(c['cyan']) + len(c['reset'])))
 
     # Top border line with corners and T-junctions
@@ -931,7 +935,8 @@ def display_dsn_data(
     color: bool = False,
     spacecraft_data: dict[str, dict] = None,
     text_flags: bool = False,
-    ascii_mode: bool = False
+    ascii_mode: bool = False,
+    short_names: bool = False
 ) -> None:
     """Display DSN data in human-readable format."""
     if spacecraft_data is None:
@@ -939,7 +944,7 @@ def display_dsn_data(
     if horizontal:
         # Always use text flags in horizontal mode - emoji flags have rendering
         # bugs in Terminal.app that cause blank lines and alignment issues
-        display_dsn_data_horizontal(content, spacecraft_names, show_all, color, spacecraft_data, text_flags=True, ascii_mode=ascii_mode)
+        display_dsn_data_horizontal(content, spacecraft_names, show_all, color, spacecraft_data, text_flags=True, ascii_mode=ascii_mode, short_names=short_names)
         return
 
     c = COLORS if color else {k: "" for k in COLORS}
@@ -1142,7 +1147,8 @@ def collect_live(
     spacecraft_data: dict[str, dict] = None,
     text_flags: bool = False,
     ascii_mode: bool = False,
-    utc_time: bool = False
+    utc_time: bool = False,
+    short_names: bool = False
 ) -> None:
     """
     Collect live DSN data to SQLite database.
@@ -1274,7 +1280,7 @@ def collect_live(
                     print(f"{pad}\033[2m{status_line}\033[0m")
 
                     print()
-                    display_dsn_data(content, spacecraft_names, horizontal, show_all, color, spacecraft_data, text_flags, ascii_mode)
+                    display_dsn_data(content, spacecraft_names, horizontal, show_all, color, spacecraft_data, text_flags, ascii_mode, short_names)
 
                 # Archive XML
                 if archive_dir:
@@ -1452,7 +1458,8 @@ def cmd_live(args, spacecraft_names: dict[str, str], spacecraft_data: dict[str, 
             spacecraft_data=spacecraft_data,
             text_flags=args.text_flags,
             ascii_mode=args.ascii,
-            utc_time=args.utc
+            utc_time=args.utc,
+            short_names=args.short_names
         )
     finally:
         db_conn.close()
@@ -1662,6 +1669,11 @@ Examples:
         "--utc",
         action="store_true",
         help="Display timestamps in UTC (default: local time)"
+    )
+    live_parser.add_argument(
+        "--short-names",
+        action="store_true",
+        help="Use short station names (GDSCC, MDSCC, CDSCC) instead of full names"
     )
 
     # Export rates subcommand

@@ -16,8 +16,8 @@ Transform the DSN live view from a basic text output into a polished TUI (Termin
 ## Tasks
 
 - [x] [[TASK-0014]] - Add Unicode box drawing characters for table display
-- [ ] [[TASK-0018]] - Fix spacecraft names not displaying (only callsigns show)
-- [ ] [[TASK-0019]] - Display full station names instead of shortnames
+- [x] [[TASK-0018]] - Fix spacecraft names not displaying (only callsigns show)
+- [x] [[TASK-0019]] - Display full station names instead of shortnames
 - [ ] [[TASK-0020]] - Add compact display mode
 - [ ] [[TASK-0013]] - Add CLI flag for callsign display options
 - [ ] [[TASK-0016]] - Add CLI flag for friendly/short spacecraft names
@@ -33,3 +33,4 @@ Transform the DSN live view from a basic text output into a polished TUI (Termin
 - Dim styling for table borders and status line
 - Progress indicator showing X/Y spacecraft seen
 - Column width distribution for pixel-perfect terminal fill
+- Full station names by default (Goldstone, Madrid, Canberra) with --short-names flag
