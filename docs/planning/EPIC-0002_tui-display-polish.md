@@ -24,14 +24,12 @@ Transform the DSN live view from a basic text output into a polished TUI (Termin
 
 ## Completed Work
 
-- Heavy Unicode box drawing characters (━┃╋┳) for consistent visual weight
-- Proper T-junctions and cross intersections for connected table borders
+- Light Unicode box drawing characters (─│┼┬┌┐└┘├┤┴) for clean visual appearance
+- Fully enclosed box with corners and proper T-junctions at all intersections
+- Vertical edge lines on left/right borders with padded content alignment
 - New symbol set: ▸/▹ (dish active/inactive), ▼/▲ (data direction), • (bullet), · (idle)
 - TUI-style header: title left, stats center, timestamp right
 - Local time display (12-hour AM/PM) with --utc flag for UTC
 - Dim styling for table borders and status line
 - Progress indicator showing X/Y spacecraft seen
-
-## Branch
-
-`feat/unicode-box-drawing`
+- Column width distribution for pixel-perfect terminal fill

@@ -1,7 +1,8 @@
 ---
 type: epic
-status: current
+status: done
 created: 2026-01-24
+completed: 2026-01-30
 tags: [ui, emoji, spacecraft]
 ---
 
@@ -18,7 +19,7 @@ Make it immediately visible which country/agency operates each spacecraft commun
 - [x] [[TASK-0005]] - Add nation flag emojis to DSN live view
 - [x] [[TASK-0006]] - Fix column alignment when flag emojis are displayed
 - [x] [[TASK-0007]] - Add placeholder flag for unmapped agencies
-- [ ] [[TASK-0008]] - Support multi-nation collaboration flags
+- [x] [[TASK-0008]] - Support multi-nation collaboration flags
 - [x] [[TASK-0009]] - Investigate SWFO callsign mapping
 
 ## Completed Work

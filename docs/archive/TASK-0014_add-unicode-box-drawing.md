@@ -58,15 +58,18 @@ Or with proper box drawing:
 
 **2026-01-30**: Implemented Unicode box drawing characters in `collect_rates.py`:
 - Added `BOX_CHARS` config dict with unicode/ascii variants
-- Using consistent HEAVY-weight characters for visual clarity:
-  - `━` (U+2501) - heavy horizontal lines
-  - `┃` (U+2503) - heavy vertical column separators
-  - `┳` (U+2533) - T-junction for top border
-  - `╋` (U+254B) - cross for header/data separator
+- Using consistent HEAVY-weight characters for visual clarity
 - Connected table borders with proper intersections
 - Added `--ascii` flag to live subparser for fallback mode (uses `-`, `|`, `+`)
 - Dim color styling on all border elements for visual hierarchy
 - Added tests in `tests/test_flags.py::TestBoxDrawingChars`
+
+**2026-02-01**: Refined to LIGHT-weight characters with full border:
+- Changed from heavy (━┃╋┳) to light (─│┼┬) box drawing characters
+- Added vertical edge lines on left and right borders
+- Added corners (┌┐└┘) and T-junctions (├┤┬┴) for fully enclosed box
+- Distributed column width remainder for pixel-perfect terminal fill
+- Header text padding aligned with table content
 
 ## Related
 
