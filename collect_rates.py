@@ -849,13 +849,20 @@ def display_dsn_data_horizontal(
     station_names = list(stations.keys())
 
     # Print station headers
+    # Station country names
+    station_countries = {
+        "Goldstone": "USA",
+        "Madrid": "Spain",
+        "Canberra": "Australia",
+    }
     headers = []
     for i, name in enumerate(station_names):
-        # Use short names (GDSCC/MDSCC/CDSCC) if flag is set, otherwise full names
+        # Use short names (GDSCC/MDSCC/CDSCC) if flag is set, otherwise full names with country
         if short_names:
             display_name = name.replace("Goldstone", "GDSCC").replace("Canberra", "CDSCC").replace("Madrid", "MDSCC")
         else:
-            display_name = name
+            country = station_countries.get(name, "")
+            display_name = f"{name}, {country}" if country else name
         header = f"{c['bold']}{c['cyan']}{SYMBOLS['location']} {display_name}{c['reset']}"
         headers.append(header.center(col_widths[i] + len(c['bold']) + len(c['cyan']) + len(c['reset'])))
 
