@@ -1,8 +1,12 @@
 ---
 type: note
-status: active
+status: processed
 created: 2026-02-01
 tags: [dsn, antennas, naming, cli]
+spawned:
+  - "[[TASK-0025]]"
+  - "[[TASK-0026]]"
+  - "[[TASK-0027]]"
 ---
 
 # Antenna Identifier Names

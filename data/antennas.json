@@ -14,7 +14,7 @@
     "DSS65": { "size": 34, "type": "HEF" }
   },
   "Canberra": {
-    "DSS43": { "size": 70, "type": "main" },
+    "DSS43": { "name": "Ballima", "size": 70, "type": "main" },
     "DSS34": { "size": 34, "type": "BWG" },
     "DSS35": { "size": 34, "type": "BWG" },
     "DSS36": { "size": 34, "type": "BWG" }

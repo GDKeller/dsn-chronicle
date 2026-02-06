@@ -4,6 +4,7 @@ status: done
 priority: 3
 created: 2026-02-05
 tags: [dsn, antennas, display, ui]
+parent: "[[EPIC-0003]]"
 ---
 
 # TASK-0024: Add visual indicator for main antenna at each complex
@@ -32,23 +33,24 @@ Differentiate the main (70m) antenna at each DSN complex with a visual indicator
 **2026-02-05**: Implemented main antenna indicator.
 
 ### Approach
-Main antennas use **diamond symbols** (◆/◇) as prefix instead of triangles (▸/▹).
+Main antennas use **star symbols** while regular antennas use **circles**.
 
 | Antenna Type | Active | Inactive | Idle |
 |--------------|--------|----------|------|
-| Main (70m) | ◆ | ◇ | ◇ |
-| Regular (34m) | ▸ | ▹ | ○ |
+| Main (70m) | ★ | ☆ | ◇ |
+| Regular (34m) | ● | ○ | ◌ |
 
-Example: `◆ DSS43` (active main) vs `▸ DSS34` (active regular)
+Example: `★ DSS43` (active main) vs `● DSS34` (active regular)
 
 ### Files Changed
 - `data/antennas.json`: Added `"type": "main"` for 70m dishes
 - `collect_rates.py`:
-  - Added `main_active`, `main_inactive`, `main_idle` diamond symbols
+  - Added `main_active`, `main_inactive`, `main_idle` symbols (★ ☆ ◇)
+  - Added `dish_active`, `dish_inactive`, `dish_idle` symbols (● ○ ◌)
   - Added `get_sorted_antenna_ids()` to sort main antennas first
-  - Modified `format_dish_block()` to use diamond for main antennas
-  - Modified `format_idle_dish()` to use diamond for idle main antennas
-  - Modified vertical mode display to use diamond indicator
+  - Modified `format_dish_block()` to use stars for main, circles for regular
+  - Modified `format_idle_dish()` to handle main vs regular idle states
+  - Modified vertical mode display to use appropriate indicators
 
 ### Antenna Type Values
 - `"main"` - 70m primary antenna (DSS14, DSS43, DSS63)

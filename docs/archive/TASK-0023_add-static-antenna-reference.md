@@ -4,6 +4,7 @@ status: done
 priority: 2
 created: 2026-02-05
 tags: [dsn, antennas, data-source, display]
+parent: "[[EPIC-0003]]"
 ---
 
 # TASK-0023: Add static reference list of all DSN antennas
@@ -47,9 +48,8 @@ Maintain a reference data file with all known DSN antennas. Always render all an
   - Passed `antenna_data` through call chain
 
 ### Antenna States
-- `▸` (dish_active) - Active with data signals
-- `▹` (dish_inactive) - In API but no data signals
-- `○` (dish_idle) - Not in API response (completely idle)
+- Regular (34m): ● active, ○ inactive, ◌ idle
+- Main (70m): ★ active, ☆ inactive, ◇ idle
 
 ### Schema
 ```json
