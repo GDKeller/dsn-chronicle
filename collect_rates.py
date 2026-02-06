@@ -695,13 +695,13 @@ def format_dish_block(
                     pass
 
     # Use different symbols for active vs inactive dishes
-    # Main antennas (70m) use diamonds, regular use triangles
+    # Main antennas (70m) use stars, regular use circles
     if has_displayable:
         symbol = SYMBOLS['main_active'] if is_main else SYMBOLS['dish_active']
-        lines.append(f"{c['bright_cyan']}{symbol} {dish_name}{c['reset']}")
+        lines.append(f"{c['bright_cyan']}{symbol} Dish: {dish_name}{c['reset']}")
     else:
         symbol = SYMBOLS['main_inactive'] if is_main else SYMBOLS['dish_inactive']
-        lines.append(f"{c['dim']}{symbol} {dish_name}{c['reset']}")
+        lines.append(f"{c['dim']}{symbol} Dish: {dish_name}{c['reset']}")
 
     # Collect all signals grouped by spacecraft
     down_signals = dish.findall("downSignal")
@@ -850,7 +850,7 @@ def format_idle_dish(
     idle = SYMBOLS['idle']
 
     return [
-        f"{c['dim']}{symbol} {dish_name}{c['reset']}",
+        f"{c['dim']}{symbol} Dish: {dish_name}{c['reset']}",
         f"  {c['dim']}{idle} {idle} {idle}{c['reset']}"
     ]
 
@@ -1102,13 +1102,13 @@ def display_dsn_data(
             # Check if this is a main antenna
             antenna_info = antenna_data.get(current_station_name, {}).get(dish_name) if current_station_name else None
             is_main = antenna_info and antenna_info.get("type") == "main"
-            # Main antennas use diamonds, regular use triangles
+            # Main antennas use stars, regular use circles
             if has_displayable:
                 symbol = SYMBOLS['main_active'] if is_main else SYMBOLS['dish_active']
-                print(f"{c['bright_cyan']}{symbol} {dish_name}{c['reset']}")
+                print(f"{c['bright_cyan']}{symbol} Dish: {dish_name}{c['reset']}")
             else:
                 symbol = SYMBOLS['main_inactive'] if is_main else SYMBOLS['dish_inactive']
-                print(f"{c['dim']}{symbol} {dish_name}{c['reset']}")
+                print(f"{c['dim']}{symbol} Dish: {dish_name}{c['reset']}")
 
             if not targets and not down_signals and not up_signals:
                 idle = SYMBOLS['idle']
