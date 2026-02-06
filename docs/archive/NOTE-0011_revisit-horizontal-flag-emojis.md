@@ -1,8 +1,10 @@
 ---
 type: note
-status: inbox
+status: processed
 created: 2026-01-26
 tags: [display, ui, flags, emoji, horizontal]
+spawned:
+  - "[[TASK-0022]]"
 ---
 
 # Revisit Flag Emojis in Horizontal Mode

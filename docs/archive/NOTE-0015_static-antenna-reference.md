@@ -1,8 +1,10 @@
 ---
 type: note
-status: active
+status: processed
 created: 2026-02-01
 tags: [dsn, antennas, data-source, display]
+spawned:
+  - "[[TASK-0023]]"
 ---
 
 # Static Antenna Reference List

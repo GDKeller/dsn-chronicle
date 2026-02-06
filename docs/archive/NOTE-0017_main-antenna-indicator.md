@@ -1,8 +1,10 @@
 ---
 type: note
-status: active
+status: processed
 created: 2026-02-01
 tags: [dsn, antennas, display, ui]
+spawned:
+  - "[[TASK-0024]]"
 ---
 
 # Main Antenna Indicator

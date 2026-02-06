@@ -36,6 +36,7 @@ DEFAULT_OUTPUT_DIR = "./data"
 DEFAULT_SPACECRAFT_DATA = "./data/spacecraft.json"
 DEFAULT_AGENCIES_DATA = "./data/agencies.json"
 DEFAULT_COUNTRIES_DATA = "./data/countries.json"
+DEFAULT_ANTENNA_DATA = "./data/antennas.json"
 DEFAULT_DB_PATH = "./data/dsn_timeseries.db"
 POLL_INTERVAL = 5.0  # seconds between API requests
 
@@ -47,9 +48,14 @@ POLL_INTERVAL = 5.0  # seconds between API requests
 SYMBOLS = {
     # Station/location marker
     "location": "\u25C9",       # ◉ FISHEYE
-    # Dish indicators
-    "dish_active": "\u25B8",    # ▸ BLACK RIGHT-POINTING SMALL TRIANGLE
-    "dish_inactive": "\u25B9",  # ▹ WHITE RIGHT-POINTING SMALL TRIANGLE
+    # Regular antenna indicators (34m dishes use circles)
+    "dish_active": "\u25CF",    # ● BLACK CIRCLE
+    "dish_inactive": "\u25CB",  # ○ WHITE CIRCLE
+    "dish_idle": "\u25CC",      # ◌ DOTTED CIRCLE (completely idle, not in API)
+    # Main antenna indicators (70m dishes use stars, diamond when idle)
+    "main_active": "\u2605",    # ★ BLACK STAR
+    "main_inactive": "\u2606",  # ☆ WHITE STAR
+    "main_idle": "\u25C7",      # ◇ WHITE DIAMOND (not in API)
     # Data direction (filled triangles for visual weight)
     "down": "\u25BC",           # ▼ BLACK DOWN-POINTING TRIANGLE
     "up": "\u25B2",             # ▲ BLACK UP-POINTING TRIANGLE
@@ -233,6 +239,32 @@ def load_countries_data(filepath: str = DEFAULT_COUNTRIES_DATA) -> dict[str, dic
             _countries_cache = json.load(f)
             return _countries_cache
     return {}
+
+
+def load_antenna_data(filepath: str = DEFAULT_ANTENNA_DATA) -> dict[str, dict]:
+    """Load antenna reference data (station -> antenna -> metadata)."""
+    if os.path.exists(filepath):
+        with open(filepath, "r", encoding="utf-8") as f:
+            return json.load(f)
+    return {}
+
+
+def get_sorted_antenna_ids(station_antennas: dict[str, dict]) -> list[str]:
+    """Get antenna IDs sorted with main antennas first, then by ID.
+
+    Args:
+        station_antennas: Dict of antenna_id -> antenna_info for a station
+
+    Returns:
+        List of antenna IDs sorted: main first, then alphabetically by ID
+    """
+    def sort_key(antenna_id: str) -> tuple:
+        info = station_antennas.get(antenna_id, {})
+        is_main = info.get("type") == "main"
+        # Main antennas sort first (0), others second (1), then by ID
+        return (0 if is_main else 1, antenna_id)
+
+    return sorted(station_antennas.keys(), key=sort_key)
 
 
 def get_spacecraft_flag(spacecraft_id: str, spacecraft_data: dict[str, dict], use_text: bool = False, max_flags: int = 3) -> str:
@@ -624,15 +656,24 @@ def format_dish_block(
     show_all: bool = False,
     color: bool = False,
     spacecraft_data: dict[str, dict] = None,
-    text_flags: bool = False
+    text_flags: bool = False,
+    antenna_info: dict = None
 ) -> list[str]:
-    """Format a single dish's data as a list of lines."""
+    """Format a single dish's data as a list of lines.
+
+    Args:
+        antenna_info: Optional dict with antenna metadata (size, type, name).
+                      If type == "main", uses diamond symbols instead of triangles.
+    """
     if spacecraft_data is None:
         spacecraft_data = {}
     lines = []
     c = COLORS if color else {k: "" for k in COLORS}  # Empty strings if no color
 
     dish_name = dish.attrib.get("name", "Unknown")
+
+    # Check if this is a main antenna (70m dish)
+    is_main = antenna_info and antenna_info.get("type") == "main"
 
     # Check ahead if this dish has any displayable signals
     down_signals = dish.findall("downSignal")
@@ -654,10 +695,13 @@ def format_dish_block(
                     pass
 
     # Use different symbols for active vs inactive dishes
+    # Main antennas (70m) use diamonds, regular use triangles
     if has_displayable:
-        lines.append(f"{c['bright_cyan']}{SYMBOLS['dish_active']} {dish_name}{c['reset']}")
+        symbol = SYMBOLS['main_active'] if is_main else SYMBOLS['dish_active']
+        lines.append(f"{c['bright_cyan']}{symbol} {dish_name}{c['reset']}")
     else:
-        lines.append(f"{c['dim']}{SYMBOLS['dish_inactive']} {dish_name}{c['reset']}")
+        symbol = SYMBOLS['main_inactive'] if is_main else SYMBOLS['dish_inactive']
+        lines.append(f"{c['dim']}{symbol} {dish_name}{c['reset']}")
 
     # Collect all signals grouped by spacecraft
     down_signals = dish.findall("downSignal")
@@ -793,6 +837,24 @@ def format_dish_block(
     return lines
 
 
+def format_idle_dish(
+    dish_name: str,
+    color: bool = False,
+    antenna_info: dict = None
+) -> list[str]:
+    """Format an idle dish (not in API response) as a list of lines."""
+    c = COLORS if color else {k: "" for k in COLORS}
+    is_main = antenna_info and antenna_info.get("type") == "main"
+    # Main antennas use diamond, regular use circle
+    symbol = SYMBOLS['main_idle'] if is_main else SYMBOLS['dish_idle']
+    idle = SYMBOLS['idle']
+
+    return [
+        f"{c['dim']}{symbol} {dish_name}{c['reset']}",
+        f"  {c['dim']}{idle} {idle} {idle}{c['reset']}"
+    ]
+
+
 def display_dsn_data_horizontal(
     content: bytes,
     spacecraft_names: dict[str, str],
@@ -801,11 +863,14 @@ def display_dsn_data_horizontal(
     spacecraft_data: dict[str, dict] = None,
     text_flags: bool = False,
     ascii_mode: bool = False,
-    short_names: bool = False
+    short_names: bool = False,
+    antenna_data: dict[str, dict] = None
 ) -> None:
     """Display DSN data with stations side-by-side."""
     if spacecraft_data is None:
         spacecraft_data = {}
+    if antenna_data is None:
+        antenna_data = {}
     c = COLORS if color else {k: "" for k in COLORS}
     box = BOX_CHARS["ascii"] if ascii_mode else BOX_CHARS["unicode"]
 
@@ -815,20 +880,29 @@ def display_dsn_data_horizontal(
         print("Failed to parse XML")
         return
 
-    # Collect station data
-    stations = {}
+    # Collect station data from API - build dict of dishes by name for lookup
+    api_stations = {}
     current_station = None
 
     for child in root:
         if child.tag == "station":
             current_station = child.attrib.get("friendlyName", "Unknown")
-            stations[current_station] = []
+            api_stations[current_station] = {}
         elif child.tag == "dish" and current_station:
-            stations[current_station].append(child)
+            dish_name = child.attrib.get("name", "Unknown")
+            api_stations[current_station][dish_name] = child
 
-    if not stations:
+    # Use static antenna list if available, otherwise fall back to API stations
+    # Canonical station order: Goldstone, Madrid, Canberra
+    station_order = ["Goldstone", "Madrid", "Canberra"]
+    if antenna_data:
+        available = set(antenna_data.keys())
+    elif api_stations:
+        available = set(api_stations.keys())
+    else:
         print("No station data available")
         return
+    station_names = [s for s in station_order if s in available]
 
     # Calculate column widths
     # Separator is " │ " (space + vertical + space = 3 visible chars)
@@ -838,15 +912,13 @@ def display_dsn_data_horizontal(
     edge_left = f"{c['dim']}{box['vertical']}{c['reset']} "
     edge_right = f" {c['dim']}{box['vertical']}{c['reset']}"
     term_width = get_terminal_width()
-    num_stations = len(stations)
+    num_stations = len(station_names)
     # Account for edge verticals with padding (4 chars total) and column separators (3 chars each)
     available_width = term_width - 4 - (num_stations - 1) * 3
     base_col_width = available_width // num_stations
     remainder = available_width % num_stations
     # Distribute remainder across first N columns (each gets 1 extra char)
     col_widths = [max(base_col_width + (1 if i < remainder else 0), 25) for i in range(num_stations)]
-
-    station_names = list(stations.keys())
 
     # Print station headers
     # Station country names
@@ -896,12 +968,36 @@ def display_dsn_data_horizontal(
     station_columns = []
     for station_idx, name in enumerate(station_names):
         column_lines = []
-        dishes = stations[name]
-        for i, dish in enumerate(dishes):
-            dish_lines = format_dish_block(dish, spacecraft_names, col_widths[station_idx], show_all, color, spacecraft_data, text_flags)
+
+        # Get antenna list: static list if available, otherwise from API
+        # Sort with main antennas first, then by ID for consistent ordering
+        if antenna_data and name in antenna_data:
+            antenna_ids = get_sorted_antenna_ids(antenna_data[name])
+        elif name in api_stations:
+            antenna_ids = sorted(api_stations[name].keys())
+        else:
+            antenna_ids = []
+
+        for i, antenna_id in enumerate(antenna_ids):
+            # Get antenna metadata from static data
+            antenna_info = antenna_data.get(name, {}).get(antenna_id) if antenna_data else None
+
+            # Check if antenna is in API response
+            api_dish = api_stations.get(name, {}).get(antenna_id)
+
+            if api_dish is not None:
+                # Antenna is in API - format with signals
+                dish_lines = format_dish_block(
+                    api_dish, spacecraft_names, col_widths[station_idx],
+                    show_all, color, spacecraft_data, text_flags, antenna_info
+                )
+            else:
+                # Antenna not in API - completely idle
+                dish_lines = format_idle_dish(antenna_id, color, antenna_info)
+
             column_lines.extend(dish_lines)
             # Add empty line between dishes (but not after last dish)
-            if i < len(dishes) - 1:
+            if i < len(antenna_ids) - 1:
                 column_lines.append("")
         station_columns.append(column_lines)
 
@@ -943,15 +1039,18 @@ def display_dsn_data(
     spacecraft_data: dict[str, dict] = None,
     text_flags: bool = False,
     ascii_mode: bool = False,
-    short_names: bool = False
+    short_names: bool = False,
+    antenna_data: dict[str, dict] = None
 ) -> None:
     """Display DSN data in human-readable format."""
     if spacecraft_data is None:
         spacecraft_data = {}
+    if antenna_data is None:
+        antenna_data = {}
     if horizontal:
         # Always use text flags in horizontal mode - emoji flags have rendering
         # bugs in Terminal.app that cause blank lines and alignment issues
-        display_dsn_data_horizontal(content, spacecraft_names, show_all, color, spacecraft_data, text_flags=True, ascii_mode=ascii_mode, short_names=short_names)
+        display_dsn_data_horizontal(content, spacecraft_names, show_all, color, spacecraft_data, text_flags=True, ascii_mode=ascii_mode, short_names=short_names, antenna_data=antenna_data)
         return
 
     c = COLORS if color else {k: "" for k in COLORS}
@@ -964,11 +1063,13 @@ def display_dsn_data(
         return
 
     line_char = box["horizontal"]
+    current_station_name = None
     for child in root:
         if child.tag == "station":
+            current_station_name = child.attrib.get('friendlyName', 'Unknown')
             print()
             print(f"{c['dim']}{line_char * 50}{c['reset']}")
-            print(f"{c['bold']}{c['cyan']}{SYMBOLS['location']} STATION: {child.attrib.get('friendlyName', 'Unknown')}{c['reset']}")
+            print(f"{c['bold']}{c['cyan']}{SYMBOLS['location']} STATION: {current_station_name}{c['reset']}")
             print(f"{c['dim']}{line_char * 50}{c['reset']}")
 
         elif child.tag == "dish":
@@ -998,10 +1099,16 @@ def display_dsn_data(
 
             # Dim dish name if no displayable signals
             dish_name = child.attrib.get('name', 'Unknown')
+            # Check if this is a main antenna
+            antenna_info = antenna_data.get(current_station_name, {}).get(dish_name) if current_station_name else None
+            is_main = antenna_info and antenna_info.get("type") == "main"
+            # Main antennas use diamonds, regular use triangles
             if has_displayable:
-                print(f"{c['bright_cyan']}{SYMBOLS['dish_active']} {dish_name}{c['reset']}")
+                symbol = SYMBOLS['main_active'] if is_main else SYMBOLS['dish_active']
+                print(f"{c['bright_cyan']}{symbol} {dish_name}{c['reset']}")
             else:
-                print(f"{c['dim']}{SYMBOLS['dish_inactive']} {dish_name}{c['reset']}")
+                symbol = SYMBOLS['main_inactive'] if is_main else SYMBOLS['dish_inactive']
+                print(f"{c['dim']}{symbol} {dish_name}{c['reset']}")
 
             if not targets and not down_signals and not up_signals:
                 idle = SYMBOLS['idle']
@@ -1155,7 +1262,8 @@ def collect_live(
     text_flags: bool = False,
     ascii_mode: bool = False,
     utc_time: bool = False,
-    short_names: bool = False
+    short_names: bool = False,
+    antenna_data: dict[str, dict] = None
 ) -> None:
     """
     Collect live DSN data to SQLite database.
@@ -1287,7 +1395,7 @@ def collect_live(
                     print(f"{pad}\033[2m{status_line}\033[0m")
 
                     print()
-                    display_dsn_data(content, spacecraft_names, horizontal, show_all, color, spacecraft_data, text_flags, ascii_mode, short_names)
+                    display_dsn_data(content, spacecraft_names, horizontal, show_all, color, spacecraft_data, text_flags, ascii_mode, short_names, antenna_data)
 
                 # Archive XML
                 if archive_dir:
@@ -1435,10 +1543,12 @@ def generate_cpp_header(rates: SpacecraftRates, output_path: str) -> None:
 # CLI
 # =============================================================================
 
-def cmd_live(args, spacecraft_names: dict[str, str], spacecraft_data: dict[str, dict] = None) -> None:
+def cmd_live(args, spacecraft_names: dict[str, str], spacecraft_data: dict[str, dict] = None, antenna_data: dict[str, dict] = None) -> None:
     """Handle the 'live' subcommand."""
     if spacecraft_data is None:
         spacecraft_data = {}
+    if antenna_data is None:
+        antenna_data = {}
     archive_dir = args.archive_dir if args.save_xml else None
 
     # Always use SQLite
@@ -1466,7 +1576,8 @@ def cmd_live(args, spacecraft_names: dict[str, str], spacecraft_data: dict[str, 
             text_flags=args.text_flags,
             ascii_mode=args.ascii,
             utc_time=args.utc,
-            short_names=args.short_names
+            short_names=args.short_names,
+            antenna_data=antenna_data
         )
     finally:
         db_conn.close()
@@ -1747,7 +1858,8 @@ Examples:
     if args.command == "live":
         spacecraft_data = load_spacecraft_data(args.spacecraft_data)
         spacecraft_names = load_spacecraft_names(args.spacecraft_data)
-        cmd_live(args, spacecraft_names, spacecraft_data)
+        antenna_data = load_antenna_data()
+        cmd_live(args, spacecraft_names, spacecraft_data, antenna_data)
     elif args.command == "export-rates":
         cmd_export_rates(args)
     elif args.command == "export-csv":

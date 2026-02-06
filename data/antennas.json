@@ -1,0 +1,22 @@
+{
+  "Goldstone": {
+    "DSS14": { "name": "Mars Antenna", "size": 70, "type": "main" },
+    "DSS24": { "size": 34, "type": "BWG" },
+    "DSS25": { "size": 34, "type": "BWG" },
+    "DSS26": { "size": 34, "type": "BWG" }
+  },
+  "Madrid": {
+    "DSS63": { "size": 70, "type": "main" },
+    "DSS53": { "size": 34, "type": "BWG" },
+    "DSS54": { "size": 34, "type": "BWG" },
+    "DSS55": { "size": 34, "type": "BWG" },
+    "DSS56": { "size": 34, "type": "BWG" },
+    "DSS65": { "size": 34, "type": "HEF" }
+  },
+  "Canberra": {
+    "DSS43": { "size": 70, "type": "main" },
+    "DSS34": { "size": 34, "type": "BWG" },
+    "DSS35": { "size": 34, "type": "BWG" },
+    "DSS36": { "size": 34, "type": "BWG" }
+  }
+}

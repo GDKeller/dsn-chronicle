@@ -1,8 +1,10 @@
 ---
 type: note
-status: active
+status: processed
 created: 2026-02-01
 tags: [dsn, data-source, edge-cases, reference]
+spawned:
+  - "[[REFE-0006]]"
 ---
 
 # DSN Now Data Quirks

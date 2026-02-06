@@ -153,12 +153,12 @@ class TestBoxDrawingChars:
     """Tests for Unicode box drawing characters."""
 
     def test_unicode_chars_defined(self):
-        """Test Unicode heavy box drawing characters are properly defined."""
+        """Test Unicode light box drawing characters are properly defined."""
         assert "unicode" in BOX_CHARS
         unicode_chars = BOX_CHARS["unicode"]
-        assert unicode_chars["horizontal"] == "\u2501"  # ━ HEAVY HORIZONTAL
-        assert unicode_chars["vertical"] == "\u2503"    # ┃ HEAVY VERTICAL
-        assert unicode_chars["cross"] == "\u254B"       # ╋ HEAVY CROSS
+        assert unicode_chars["horizontal"] == "\u2500"  # ─ LIGHT HORIZONTAL
+        assert unicode_chars["vertical"] == "\u2502"    # │ LIGHT VERTICAL
+        assert unicode_chars["cross"] == "\u253C"       # ┼ LIGHT CROSS
 
     def test_ascii_fallback_defined(self):
         """Test ASCII fallback characters are properly defined."""
