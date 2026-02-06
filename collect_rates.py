@@ -1263,7 +1263,8 @@ def collect_live(
     ascii_mode: bool = False,
     utc_time: bool = False,
     short_names: bool = False,
-    antenna_data: dict[str, dict] = None
+    antenna_data: dict[str, dict] = None,
+    poll_interval: int = int(POLL_INTERVAL)
 ) -> None:
     """
     Collect live DSN data to SQLite database.
@@ -1290,7 +1291,7 @@ def collect_live(
     else:
         print("Collecting indefinitely (Ctrl+C to stop)...")
 
-    print(f"Polling every {POLL_INTERVAL} seconds")
+    print(f"Polling every {poll_interval} seconds")
 
     if archive_dir:
         os.makedirs(archive_dir, exist_ok=True)
@@ -1385,7 +1386,7 @@ def collect_live(
                         print(f"{pad}{stats_str.center(content_width)}{pad}")
 
                     # Status line (dimmer)
-                    status_parts = [f"Request #{request_count}", f"{POLL_INTERVAL}s poll", "Ctrl+C stop"]
+                    status_parts = [f"Request #{request_count}", f"{poll_interval}s poll", "Ctrl+C stop"]
                     if end_time:
                         remaining = int((end_time - time.time()) / 60)
                         status_parts.insert(1, f"~{remaining}m left")
@@ -1435,7 +1436,7 @@ def collect_live(
             # Wait for next poll interval
             if running:
                 elapsed = time.time() - loop_start
-                sleep_time = max(0, POLL_INTERVAL - elapsed)
+                sleep_time = max(0, poll_interval - elapsed)
 
                 if end_time:
                     sleep_time = min(sleep_time, max(0, end_time - time.time()))
@@ -1551,6 +1552,8 @@ def cmd_live(args, spacecraft_names: dict[str, str], spacecraft_data: dict[str, 
         antenna_data = {}
     archive_dir = args.archive_dir if args.save_xml else None
 
+    poll_interval = args.interval
+
     # Always use SQLite
     db_conn = init_database(args.db)
 
@@ -1577,7 +1580,8 @@ def cmd_live(args, spacecraft_names: dict[str, str], spacecraft_data: dict[str, 
             ascii_mode=args.ascii,
             utc_time=args.utc,
             short_names=args.short_names,
-            antenna_data=antenna_data
+            antenna_data=antenna_data,
+            poll_interval=poll_interval
         )
     finally:
         db_conn.close()
@@ -1707,6 +1711,7 @@ Examples:
   %(prog)s live                           # Collect to SQLite (Ctrl+C to stop)
   %(prog)s live -q                        # Quiet mode (progress only)
   %(prog)s live --duration 60             # Collect for 60 minutes
+  %(prog)s live -i 10                     # Poll every 10 seconds
   %(prog)s live -H -c                     # Horizontal display + color
   %(prog)s live --save-xml                # Also archive raw XML files
 
@@ -1792,6 +1797,31 @@ Examples:
         "--short-names",
         action="store_true",
         help="Use short station names (GDSCC, MDSCC, CDSCC) instead of full names"
+    )
+    def poll_interval_type(value: str) -> int:
+        """Parse and validate poll interval argument."""
+        # Check if user tried to use a float
+        if '.' in value:
+            raise argparse.ArgumentTypeError(
+                f"'{value}' is not valid - only whole seconds are accepted (e.g., 5, 10, 30)"
+            )
+        try:
+            interval = int(value)
+        except ValueError:
+            raise argparse.ArgumentTypeError(
+                f"'{value}' is not a valid integer"
+            )
+        if interval < 1:
+            raise argparse.ArgumentTypeError(
+                f"interval must be at least 1 second (got {interval})"
+            )
+        return interval
+
+    live_parser.add_argument(
+        "--interval", "-i",
+        type=poll_interval_type,
+        default=int(POLL_INTERVAL),
+        help=f"Poll interval in whole seconds (default: {int(POLL_INTERVAL)}, minimum: 1)"
     )
 
     # Export rates subcommand

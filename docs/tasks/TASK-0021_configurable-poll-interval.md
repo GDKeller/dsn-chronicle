@@ -1,8 +1,9 @@
 ---
 type: task
-status: backlog
+status: done
 priority: 2
 created: 2026-01-30
+completed: 2026-02-06
 tags: [cli, feature]
 ---
 
@@ -23,8 +24,8 @@ python collect_rates.py live          # Default: 5 seconds
 
 ## Acceptance Criteria
 
-- [ ] Add `--interval` / `-i` flag accepting seconds (float)
-- [ ] Default to 5.0 seconds
-- [ ] Minimum interval of 1 second (to avoid hammering the API)
-- [ ] Update status line to show configured interval
-- [ ] Update POLL_INTERVAL constant usage to use the argument value
+- [x] Add `--interval` / `-i` flag accepting seconds (float)
+- [x] Default to 5.0 seconds
+- [x] Minimum interval of 1 second (to avoid hammering the API)
+- [x] Update status line to show configured interval
+- [x] Update POLL_INTERVAL constant usage to use the argument value
