@@ -24,8 +24,9 @@ python collect_rates.py live          # Default: 5 seconds
 
 ## Acceptance Criteria
 
-- [x] Add `--interval` / `-i` flag accepting seconds (float)
-- [x] Default to 5.0 seconds
+- [x] Add `--interval` / `-i` flag accepting whole seconds (int)
+- [x] Default to 5 seconds
 - [x] Minimum interval of 1 second (to avoid hammering the API)
 - [x] Update status line to show configured interval
 - [x] Update POLL_INTERVAL constant usage to use the argument value
+- [x] Provide helpful error messages for invalid values (floats, zero, negative)
