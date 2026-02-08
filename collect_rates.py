@@ -1352,8 +1352,8 @@ def collect_live(
                                 time_str = dt.strftime('%b %d %H:%M:%S') + ' UTC'
                             else:
                                 # Local: 12-hour format with am/pm
-                                dt = datetime.fromtimestamp(ts)  # Local timezone
-                                time_str = dt.strftime('%b %d %-I:%M:%S%p').replace('AM', 'am').replace('PM', 'pm')
+                                dt = datetime.fromtimestamp(ts).astimezone()  # Local timezone
+                                time_str = dt.strftime('%b %d %-I:%M:%S%p %Z').replace('AM', 'am').replace('PM', 'pm')
                     except ET.ParseError:
                         pass
 
@@ -1385,15 +1385,20 @@ def collect_live(
                         print(f"{pad}{title}{' ' * (content_width - title_len - time_len)}{time_str}{pad}")
                         print(f"{pad}{stats_str.center(content_width)}{pad}")
 
-                    # Status line (dimmer)
-                    status_parts = [f"Request #{request_count}", f"{poll_interval}s poll", "Ctrl+C stop"]
+                    # Status line (dimmer): Ctrl+C left, request center, poll right
+                    status_left = "Ctrl+C stop"
+                    status_center_parts = [f"Request #{request_count}"]
                     if end_time:
                         remaining = int((end_time - time.time()) / 60)
-                        status_parts.insert(1, f"~{remaining}m left")
+                        status_center_parts.append(f"~{remaining}m left")
                     if archive_dir:
-                        status_parts.append("archiving")
-                    status_line = f" {bull} ".join(status_parts)
-                    print(f"{pad}\033[2m{status_line}\033[0m")
+                        status_center_parts.append("archiving")
+                    status_center = f" {bull} ".join(status_center_parts)
+                    status_right = f"Updating every {poll_interval}s"
+
+                    center_left_pad = (content_width - len(status_center)) // 2 - len(status_left)
+                    center_right_pad = content_width - len(status_left) - max(center_left_pad, 2) - len(status_center) - len(status_right)
+                    print(f"{pad}\033[2m{status_left}{' ' * max(center_left_pad, 2)}{status_center}{' ' * max(center_right_pad, 2)}{status_right}\033[0m")
 
                     print()
                     display_dsn_data(content, spacecraft_names, horizontal, show_all, color, spacecraft_data, text_flags, ascii_mode, short_names, antenna_data)
