@@ -222,7 +222,7 @@ Examples:
         """
     )
 
-    subparsers = parser.add_subparsers(dest="command", required=True)
+    subparsers = parser.add_subparsers(dest="command")
 
     # Live subcommand
     live_parser = subparsers.add_parser("live", help="Collect live DSN data to SQLite")
@@ -363,6 +363,10 @@ Examples:
     )
 
     args = parser.parse_args()
+
+    # Default to "live -H -c" when no command is given
+    if args.command is None:
+        args = parser.parse_args(["live", "-H", "-c"])
 
     # Dispatch to command handlers
     if args.command == "live":
