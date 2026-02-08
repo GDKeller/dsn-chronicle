@@ -51,6 +51,10 @@ Recommendation: TOML with `tomllib` (Python 3.11+) or fallback to `toml` package
 - [ ] Document config file options
 - [ ] Support multiple config locations with precedence
 
+## Notes
+
+- As of 2026-02-08, running without args defaults to `live -H -c`, reducing the most common use case for a config file.
+
 ## Priority
 
-Low - nice to have for power users, but CLI flags work fine for now.
+Low - nice to have for power users, but CLI flags work fine for now. Default args further reduce urgency.

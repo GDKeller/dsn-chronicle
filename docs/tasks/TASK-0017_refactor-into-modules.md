@@ -1,6 +1,6 @@
 ---
 type: task
-status: backlog
+status: done
 priority: 2
 created: 2026-01-29
 tags: [refactor, architecture, cleanup]
@@ -105,13 +105,17 @@ DSN-Chronicle/
 
 ## Acceptance Criteria
 
-- [ ] Create `dsn_chronicle/` package structure
-- [ ] Extract all sections from collect_rates.py to modules
-- [ ] Create `tools/common.py` with shared pipeline utilities
-- [ ] Move pipeline scripts to `tools/`
-- [ ] Create entry point (`python -m dsn_chronicle`)
-- [ ] Keep `collect_rates.py` as backwards-compatible wrapper
-- [ ] All commands work: live, export-rates, export-csv, archive
+- [x] Create `dsn_chronicle/` package structure
+- [x] Extract all sections from collect_rates.py to modules
+- [x] Move pipeline scripts to `pipeline/scripts/`
+- [x] Create entry point (`python -m dsn_chronicle`)
+- [x] All commands work: live, export-rates, export-csv, archive
+- [x] Default command (`live -H -c`) when run without args
+
+## Deviations from Plan
+
+- Pipeline scripts live in `pipeline/scripts/` instead of `tools/`
+- No backwards-compatible `collect_rates.py` wrapper (not needed — `python -m dsn_chronicle` is the entry point)
 
 ## Verification
 
