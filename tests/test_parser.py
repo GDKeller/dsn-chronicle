@@ -2,13 +2,12 @@
 
 import pytest
 from datetime import datetime, timezone
-from collect_rates import (
+from dsn_chronicle.client.parser import (
     parse_xml_content,
     parse_xml_timeseries,
     extract_data_signals,
-    SpacecraftRates,
-    TimeSeriesObservation,
 )
+from dsn_chronicle.core.models import SpacecraftRates, TimeSeriesObservation
 import defusedxml.ElementTree as ET
 
 

@@ -1,7 +1,7 @@
 """Tests for SpacecraftRates data class."""
 
 import pytest
-from collect_rates import SpacecraftRates
+from dsn_chronicle.core.models import SpacecraftRates
 
 
 class TestSpacecraftRates:

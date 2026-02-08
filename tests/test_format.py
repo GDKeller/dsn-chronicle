@@ -1,7 +1,7 @@
 """Tests for format_rate utility function."""
 
 import pytest
-from collect_rates import format_rate
+from dsn_chronicle.display.formatting import format_rate
 
 
 class TestFormatRate:

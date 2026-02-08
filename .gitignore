@@ -3,6 +3,9 @@ __pycache__/
 *.py[cod]
 *$py.class
 *.so
+*.egg-info/
+build/
+dist/
 .Python
 .venv/
 venv/
@@ -23,10 +26,9 @@ ENV/
 .cache/
 
 # Database (large, generated from collected data)
-data/dsn_timeseries.db
 *.db
 
-# Timestamped exports and backups (ephemeral/generated)
+# Generated exports and backups
 data/backup/
 data/spacecraft_rates_2026*.json
 data/spacecraft_rates_2026*.h
@@ -34,11 +36,7 @@ data/spacecraft_rates.json
 data/spacecraft_rates.h
 data/timeseries_*.csv
 data/*_backup_*.json
-
-# PDF extraction output (can be regenerated)
-data/mission_pdf-to-json*.json
-data/mission_set/
-
-# Collected signal data
 data/xml_archive.json
-data/MissionSet_source/
+
+# Pipeline intermediate output (can be regenerated)
+pipeline/mission_set/

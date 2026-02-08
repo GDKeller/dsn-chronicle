@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dsn-chronicle"
+version = "0.1.0"
+description = "NASA Deep Space Network data collector and viewer"
+requires-python = ">=3.10"
+dependencies = [
+    "defusedxml>=0.7.1",
+    "wcwidth>=0.2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+]
+tools = [
+    "camelot-py[cv]>=0.11.0",
+]
+
+[project.scripts]
+dsn-chronicle = "dsn_chronicle.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["dsn_chronicle*"]

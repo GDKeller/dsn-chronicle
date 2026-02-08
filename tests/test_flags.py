@@ -1,14 +1,10 @@
 """Tests for spacecraft flag functionality and display utilities."""
 
 import pytest
-from collect_rates import (
-    get_spacecraft_flag,
-    visible_width,
-    pad_to_width,
-    BOX_CHARS,
-    load_agencies_data,
-    load_countries_data,
-)
+from dsn_chronicle.data.flags import get_spacecraft_flag
+from dsn_chronicle.display.formatting import visible_width, pad_to_width
+from dsn_chronicle.core.config import BOX_CHARS
+from dsn_chronicle.data.loaders import load_agencies_data, load_countries_data
 
 
 class TestAgencyFlags:
