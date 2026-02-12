@@ -41,5 +41,8 @@ data/timeseries_*.csv
 data/*_backup_*.json
 data/xml_archive.json
 
+# Extracted fallback data (generated, consumed by external projects)
+fallback_rates.json
+
 # Pipeline intermediate output (can be regenerated)
 pipeline/mission_set/
