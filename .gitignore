@@ -25,6 +25,9 @@ ENV/
 .claude/
 .cache/
 
+# Firebase
+firebase-debug.log
+
 # Database (large, generated from collected data)
 *.db
 
