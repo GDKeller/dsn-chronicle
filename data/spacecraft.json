@@ -1,726 +1,753 @@
 {
-  "THB": {
-    "fullName": "Acceleration, Reconnection, Turbulence and Electrodynamics of Moon's Interaction with the Sun B",
-    "displayName": "ARTEMIS B",
-    "agencies": [
-      "GSFC"
-    ]
-  },
-  "THC": {
-    "fullName": "Acceleration, Reconnection, Turbulence and Electrodynamics of Moon's Interaction with the Sun C",
-    "displayName": "ARTEMIS C",
-    "agencies": [
-      "GSFC"
-    ]
-  },
   "ACE": {
-    "fullName": "Advanced Composition Explorer",
+    "agencies": [
+      "GSFC",
+      "NASA"
+    ],
     "displayName": "ACE",
-    "agencies": [
-      "GSFC"
-    ]
-  },
-  "AIRS": {
-    "fullName": "Atmospheric Infrared Sounder",
-    "displayName": "AIRS",
-    "agencies": [
-      "JPL"
-    ]
-  },
-  "PLC": {
-    "fullName": "Akatsuki",
-    "displayName": "Akatsuki",
-    "agencies": [
-      "JAXA"
-    ]
-  },
-  "B101": {
-    "fullName": "Blue Moon Mark 1 SN1",
-    "displayName": "Blue Moon 1",
-    "agencies": [
-      "Blue Origin"
-    ]
-  },
-  "B102": {
-    "fullName": "Blue Moon Mark 1 SN2",
-    "displayName": "Blue Moon 2",
-    "agencies": [
-      "Blue Origin"
-    ]
-  },
-  "EM2": {
-    "fullName": "Orion 2",
-    "displayName": "Orion 2",
-    "agencies": [
-      "JSC"
-    ]
-  },
-  "EM3": {
-    "fullName": "Orion 3",
-    "displayName": "Orion 3",
-    "agencies": [
-      "JSC"
-    ]
-  },
-  "BEPI": {
-    "fullName": "Bepi-Columbo",
-    "displayName": "Bepi-Columbo",
-    "agencies": [
-      "ESA"
-    ]
-  },
-  "BIOS": {
-    "fullName": "BioSentinel",
-    "displayName": "BioSentinel",
-    "agencies": [
-      "ARC"
-    ]
-  },
-  "CMA": {
-    "fullName": "Caltech Mission to Apophis",
-    "displayName": "Caltech Apophis",
-    "agencies": [
-      "Caltech"
-    ]
-  },
-  "CHDR": {
-    "fullName": "Chandra X-Ray Observatory",
-    "displayName": "Chandra X-Ray",
-    "agencies": [
-      "MSFC"
-    ]
-  },
-  "CAPS": {
-    "fullName": "Cislunar Autonomous Positioning System Technology Operations and Navigation Experiment",
-    "displayName": "CAPSTONE",
-    "agencies": [
-      "Commercial"
-    ]
-  },
-  "DAVINCI": {
-    "fullName": "DAVINCI",
-    "displayName": "DAVINCI",
-    "agencies": [
-      "GSFC"
-    ]
-  },
-  "DSCO": {
-    "fullName": "Deep Space Climate Observatory",
-    "displayName": "DSCOVR",
-    "agencies": [
-      "GSFC"
-    ]
-  },
-  "DFLY": {
-    "fullName": "Dragonfly",
-    "displayName": "Dragonfly",
-    "agencies": [
-      "APL"
-    ]
-  },
-  "ERO": {
-    "fullName": "Earth Return Orbiter",
-    "displayName": "Earth Return Orbiter",
-    "agencies": [
-      "ESA"
-    ]
-  },
-  "EMM": {
-    "fullName": "Emirates Mars Mission",
-    "displayName": "Hope Mars",
-    "agencies": [
-      "UAE"
-    ]
-  },
-  "ESCB": {
-    "fullName": "Escape and Plasma Acceleration and Dynamics Explorers Blue",
-    "displayName": "EscaPADE Blue",
-    "agencies": [
-      "MSFC",
-      "UCB"
-    ]
-  },
-  "ESCG": {
-    "fullName": "Escape and Plasma Acceleration and Dynamics Explorers Gold",
-    "displayName": "EscaPADE Gold",
-    "agencies": [
-      "MSFC",
-      "UCB"
-    ]
-  },
-  "EUCL": {
-    "fullName": "Euclid",
-    "displayName": "Euclid",
-    "agencies": [
-      "ESA"
-    ]
-  },
-  "EURC": {
-    "fullName": "Europa Clipper",
-    "displayName": "Europa Clipper",
-    "agencies": [
-      "JPL"
-    ]
-  },
-  "TGO": {
-    "fullName": "ExoMars Trace Gas Orbiter",
-    "displayName": "ExoMars Orbiter",
-    "agencies": [
-      "ESA"
-    ]
-  },
-  "EUS1": {
-    "fullName": "Exploration Upper Stage 1",
-    "displayName": "EUS 1",
-    "agencies": [
-      "JSC"
-    ]
-  },
-  "GWP": {
-    "fullName": "Lunar Gateway",
-    "displayName": "Lunar Gateway",
-    "agencies": [
-      "JSC"
-    ]
-  },
-  "CGO": {
-    "fullName": "Global Lyman-alpha Imagers of the Dynamic Exosphere",
-    "displayName": "GLIDE",
-    "agencies": [
-      "UCB"
-    ]
+    "fullName": "Advanced Composition Explorer"
   },
   "AGM1": {
-    "fullName": "Griffin Lander",
-    "displayName": "Griffin Lander",
     "agencies": [
       "Astrobotic"
-    ]
+    ],
+    "displayName": "Griffin Lander",
+    "fullName": "Griffin Lander"
   },
-  "HYB2": {
-    "fullName": "Hayabusa 2",
-    "displayName": "Hayabusa 2",
+  "AIRS": {
     "agencies": [
+      "JPL"
+    ],
+    "displayName": "AIRS",
+    "fullName": "Atmospheric Infrared Sounder"
+  },
+  "ARGO": {
+    "agencies": [
+      "ASI"
+    ],
+    "displayName": "ArgoMoon",
+    "fullName": "ArgoMoon",
+    "status": "ended"
+  },
+  "B101": {
+    "agencies": [
+      "Blue Origin"
+    ],
+    "displayName": "Blue Moon 1",
+    "fullName": "Blue Moon Mark 1 SN1"
+  },
+  "B102": {
+    "agencies": [
+      "Blue Origin"
+    ],
+    "displayName": "Blue Moon 2",
+    "fullName": "Blue Moon Mark 1 SN2"
+  },
+  "BEPI": {
+    "agencies": [
+      "ESA",
       "JAXA"
-    ]
+    ],
+    "displayName": "BepiColumbo",
+    "fullName": "Bepi-Columbo"
   },
-  "HERA": {
-    "fullName": "Hera",
-    "displayName": "Hera",
+  "BIOS": {
     "agencies": [
-      "ESA"
-    ]
+      "ARC",
+      "NASA"
+    ],
+    "displayName": "BioSentinel",
+    "fullName": "BioSentinel"
   },
-  "HST": {
-    "fullName": "Hubble",
-    "displayName": "Hubble Telescope",
-    "agencies": [
-      "GSFC"
-    ]
-  },
-  "SX01": {
-    "fullName": "SpaceX Starship Lander - Uncrewed",
-    "displayName": "Starship HLS (Uncrewed)",
-    "agencies": [
-      "SpaceX"
-    ]
-  },
-  "SX02": {
-    "fullName": "SpaceX Starship Lander - Crewed",
-    "displayName": "Starship HLS (Crewed)",
-    "agencies": [
-      "SpaceX"
-    ]
-  },
-  "IMAP": {
-    "fullName": "Interstellar Mapping and Acceleration Probe",
-    "displayName": "IMAP",
-    "agencies": [
-      "APL"
-    ]
-  },
-  "IM3": {
-    "fullName": "Intuitive Machines 3",
-    "displayName": "IM-3 (PRISM)",
+  "CAPS": {
     "agencies": [
       "Commercial"
-    ]
+    ],
+    "displayName": "CAPSTONE",
+    "fullName": "Cislunar Autonomous Positioning System Technology Operations and Navigation Experiment"
   },
-  "IM4": {
-    "fullName": "Intuitive Machines 4",
-    "displayName": "IM-4",
+  "CGO": {
     "agencies": [
-      "Commercial"
-    ]
+      "UCB"
+    ],
+    "displayName": "GLIDE",
+    "fullName": "Global Lyman-alpha Imagers of the Dynamic Exosphere"
   },
-  "JWST": {
-    "fullName": "James Webb Space Telescope",
-    "displayName": "James Webb Space Telescope",
-    "agencies": [
-      "GSFC"
-    ]
-  },
-  "JNO": {
-    "fullName": "Juno",
-    "displayName": "Juno",
-    "agencies": [
-      "JPL"
-    ]
-  },
-  "KPLO": {
-    "fullName": "Korea Pathfinder Lunar Orbiter",
-    "displayName": "Danuri",
-    "agencies": [
-      "KARI"
-    ]
-  },
-  "LEMS": {
-    "fullName": "Lunar Exploration Monitoring Station",
-    "displayName": "LEMS",
-    "agencies": [
-      "GSFC"
-    ]
-  },
-  "LUCY": {
-    "fullName": "Lucy",
-    "displayName": "Lucy",
-    "agencies": [
-      "GSFC"
-    ]
-  },
-  "LEV1": {
-    "fullName": "Lunar Excursion Vehicle 1",
-    "displayName": "LEV-1",
-    "agencies": [
-      "JAXA"
-    ]
-  },
-  "LUPX": {
-    "fullName": "Lunar Polar Exploration Mission",
-    "displayName": "LUPEX",
-    "agencies": [
-      "JAXA"
-    ]
-  },
-  "LRO": {
-    "fullName": "Lunar Reconnaissance Orbiter",
-    "displayName": "Lunar Recon Orbiter",
-    "agencies": [
-      "GSFC"
-    ]
-  },
-  "LTV": {
-    "fullName": "Lunar Terrain Vehicle",
-    "displayName": "Lunar Rover",
-    "agencies": [
-      "CLPS"
-    ]
-  },
-  "MMS1": {
-    "fullName": "Magnetospheric MultiScale 1",
-    "displayName": "MMS 1",
-    "agencies": [
-      "GSFC"
-    ]
-  },
-  "MMS2": {
-    "fullName": "Magnetospheric MultiScale 2",
-    "displayName": "MMS 2",
-    "agencies": [
-      "GSFC"
-    ]
-  },
-  "MMS3": {
-    "fullName": "Magnetospheric MultiScale 3",
-    "displayName": "MMS 3",
-    "agencies": [
-      "GSFC"
-    ]
-  },
-  "MMS4": {
-    "fullName": "Magnetospheric MultiScale 4",
-    "displayName": "MMS 4",
-    "agencies": [
-      "GSFC"
-    ]
-  },
-  "M01O": {
-    "fullName": "Mars '01 Odyssey",
-    "displayName": "Mars '01 Odyssey",
-    "agencies": [
-      "JPL"
-    ]
-  },
-  "M20": {
-    "fullName": "Mars 2020",
-    "displayName": "Mars 2020",
-    "agencies": [
-      "JPL"
-    ]
-  },
-  "MVN": {
-    "fullName": "Mars Atmosphere and Volatile EvolutioN",
-    "displayName": "MAVEN",
-    "agencies": [
-      "GSFC"
-    ]
-  },
-  "MEX": {
-    "fullName": "Mars Express Orbiter",
-    "displayName": "Mars Express",
-    "agencies": [
-      "ESA"
-    ]
-  },
-  "MRO": {
-    "fullName": "Mars Reconnaissance Orbiter",
-    "displayName": "Mars Recon Orbiter",
-    "agencies": [
-      "JPL"
-    ]
-  },
-  "MSL": {
-    "fullName": "Mars Science Laboratory Curiosity",
-    "displayName": "MSL Curiosity",
-    "agencies": [
-      "JPL"
-    ]
-  },
-  "MMX": {
-    "fullName": "Martian Moons eXploration",
-    "displayName": "MMX",
-    "agencies": [
-      "JAXA"
-    ]
-  },
-  "MAX": {
-    "fullName": "Multi Asteroid Explorer",
-    "displayName": "MAX",
-    "agencies": [
-      "UAE"
-    ]
-  },
-  "NEOS": {
-    "fullName": "Near Earth Object Surveyor",
-    "displayName": "NEO Surveyor",
-    "agencies": [
-      "JPL"
-    ]
-  },
-  "NHPC": {
-    "fullName": "New Horizons",
-    "displayName": "New Horizons",
-    "agencies": [
-      "APL"
-    ]
-  },
-  "ORX": {
-    "fullName": "Origins, Spectral Interpretation, Resource Identification, Security, Regolith Explorer",
-    "displayName": "OSIRIS-APEX",
-    "agencies": [
-      "GSFC"
-    ]
-  },
-  "SPP": {
-    "fullName": "Parker Solar Probe",
-    "displayName": "Parker Probe",
-    "agencies": [
-      "APL"
-    ]
-  },
-  "PSYC": {
-    "fullName": "Psyche",
-    "displayName": "Psyche",
-    "agencies": [
-      "JPL"
-    ]
-  },
-  "RLVM": {
-    "fullName": "Rocket Lab Venus Mission",
-    "displayName": "Rocket Lab Venus",
-    "agencies": [
-      "Rocket Lab"
-    ]
-  },
-  "RST": {
-    "fullName": "Nancy Grace Roman Space Telescope",
-    "displayName": "Roman Space Telescope",
-    "agencies": [
-      "GSFC"
-    ]
-  },
-  "RFM": {
-    "fullName": "Rosalind Franklin Mars Rover",
-    "displayName": "Rosalind Franklin",
-    "agencies": [
-      "ESA"
-    ]
-  },
-  "SRL": {
-    "fullName": "Sample Return Lander",
-    "displayName": "Sample Return Lander",
-    "agencies": [
-      "JPL"
-    ]
-  },
-  "SMAP": {
-    "fullName": "Soil Moisture Active Passive",
-    "displayName": "SMAP",
-    "agencies": [
-      "JPL"
-    ]
-  },
-  "SOHO": {
-    "fullName": "Solar and Heliospheric Observatory",
-    "displayName": "SOHO",
-    "agencies": [
-      "GSFC"
-    ]
-  },
-  "STA": {
-    "fullName": "Solar Terrestrial Relations Observatory Ahead",
-    "displayName": "STEREO-A",
-    "agencies": [
-      "APL"
-    ]
-  },
-  "SRBB": {
-    "fullName": "Sun Radio Interferometer Space Experiment Bebop",
-    "displayName": "SunRISE Bebop",
-    "agencies": [
-      "JPL"
-    ]
-  },
-  "SRED": {
-    "fullName": "Sun Radio Interferometer Space Experiment Edward",
-    "displayName": "SunRISE Edward",
-    "agencies": [
-      "JPL"
-    ]
-  },
-  "SREI": {
-    "fullName": "Sun Radio Interferometer Space Experiment Ein",
-    "displayName": "SunRISE Ein",
-    "agencies": [
-      "JPL"
-    ]
-  },
-  "SRFY": {
-    "fullName": "Sun Radio Interferometer Space Experiment Faye",
-    "displayName": "SunRISE Faye",
-    "agencies": [
-      "JPL"
-    ]
-  },
-  "SRJT": {
-    "fullName": "Sun Radio Interferometer Space Experiment Jet",
-    "displayName": "SunRISE Jet",
-    "agencies": [
-      "JPL"
-    ]
-  },
-  "SRSP": {
-    "fullName": "Sun Radio Interferometer Space Experiment Spike",
-    "displayName": "SunRISE Spike",
-    "agencies": [
-      "JPL"
-    ]
-  },
-  "TESS": {
-    "fullName": "Transiting Exoplanet Survey Satellite",
-    "displayName": "TESS",
-    "agencies": [
-      "GSFC"
-    ]
-  },
-  "VERITAS": {
-    "fullName": "VERITAS",
-    "displayName": "VERITAS",
-    "agencies": [
-      "JPL"
-    ]
-  },
-  "VGR1": {
-    "fullName": "Voyager 1",
-    "displayName": "Voyager 1",
-    "agencies": [
-      "JPL"
-    ]
-  },
-  "VGR2": {
-    "fullName": "Voyager 2",
-    "displayName": "Voyager 2",
-    "agencies": [
-      "JPL"
-    ]
-  },
-  "WIND": {
-    "fullName": "Wind",
-    "displayName": "Wind",
-    "agencies": [
-      "GSFC"
-    ]
-  },
-  "XMM": {
-    "fullName": "X-ray Multi-Mirror Mission Newton",
-    "displayName": "XMM-Newton",
-    "agencies": [
-      "ESA"
-    ]
-  },
-  "DSSR": {
-    "fullName": "DSN Solar System Radar",
-    "displayName": "DSN SSR",
-    "agencies": [
-      "JPL"
-    ]
-  },
-  "EGS": {
-    "fullName": "European and Global VLBI Systems",
-    "displayName": "EGS",
-    "agencies": [
-      "JPL"
-    ]
-  },
-  "HCRA": {
-    "fullName": "Host Country Radio Astronomy",
-    "displayName": "Host Country Astronomy",
-    "agencies": [
-      "JPL"
-    ]
-  },
-  "GBRA": {
-    "fullName": "Ground Based Radio Astronomy",
-    "displayName": "Ground Based Astronomy",
-    "agencies": [
-      "JPL"
-    ]
-  },
-  "GSSR": {
-    "fullName": "Goldstone Solar System Radar",
-    "displayName": "Goldstone SSR",
-    "agencies": [
-      "JPL"
-    ]
-  },
-  "RFC": {
-    "fullName": "Reference Frame Calibration",
-    "displayName": "Ref Frame Calib",
-    "agencies": [
-      "JPL"
-    ]
-  },
-  "SGP": {
-    "fullName": "Space Geodesy Program",
-    "displayName": "Space Geodesy",
-    "agencies": [
-      "GSFC"
-    ]
-  },
-  "TDR6": {
-    "fullName": "Tracking and Data Relay Satellite 6",
-    "displayName": "TDRS 6",
-    "agencies": [
-      "GSFC"
-    ]
-  },
-  "TDR7": {
-    "fullName": "Tracking and Data Relay Satellite 7",
-    "displayName": "TDRS 7",
-    "agencies": [
-      "GSFC"
-    ]
-  },
-  "TDR8": {
-    "fullName": "Tracking and Data Relay Satellite 8",
-    "displayName": "TDRS 8",
-    "agencies": [
-      "GSFC"
-    ]
-  },
-  "TDR9": {
-    "fullName": "Tracking and Data Relay Satellite 9",
-    "displayName": "TDRS 9",
-    "agencies": [
-      "GSFC"
-    ]
-  },
-  "TD10": {
-    "fullName": "Tracking and Data Relay Satellite 10",
-    "displayName": "TDRS 10",
-    "agencies": [
-      "GSFC"
-    ]
-  },
-  "TD11": {
-    "fullName": "Tracking and Data Relay Satellite 11",
-    "displayName": "TDRS 11",
-    "agencies": [
-      "GSFC"
-    ]
-  },
-  "TD12": {
-    "fullName": "Tracking and Data Relay Satellite 12",
-    "displayName": "TDRS 12",
-    "agencies": [
-      "GSFC"
-    ]
-  },
-  "TD13": {
-    "fullName": "Tracking and Data Relay Satellite 13",
-    "displayName": "TDRS 13",
-    "agencies": [
-      "GSFC"
-    ]
-  },
-  "INTG": {
-    "fullName": "International Gamma-Ray Astrophysics Laboratory",
-    "displayName": "INTEGRAL",
-    "agencies": [
-      "ESA"
-    ]
-  },
-  "JUICE": {
-    "fullName": "Jupiter Icy Moons Explorer",
-    "displayName": "Juice",
-    "agencies": [
-      "ESA"
-    ]
-  },
-  "SOLO": {
-    "fullName": "Solar Orbiter",
-    "displayName": "Solar Orbiter",
-    "agencies": [
-      "ESA"
-    ]
-  },
-  "MOM": {
-    "fullName": "Mars Orbiter Mission",
-    "displayName": "Mars Orbiter",
+  "CH2": {
     "agencies": [
       "ISRO"
-    ]
+    ],
+    "displayName": "Chandrayaan 2",
+    "fullName": "Chandrayaan 2",
+    "status": "ended"
+  },
+  "CHDR": {
+    "agencies": [
+      "MSFC"
+    ],
+    "displayName": "Chandra X-Ray",
+    "fullName": "Chandra X-Ray Observatory"
+  },
+  "CMA": {
+    "agencies": [
+      "Caltech"
+    ],
+    "displayName": "Caltech Apophis",
+    "fullName": "Caltech Mission to Apophis"
+  },
+  "DAVINCI": {
+    "agencies": [
+      "GSFC"
+    ],
+    "displayName": "DAVINCI",
+    "fullName": "DAVINCI"
+  },
+  "DFLY": {
+    "agencies": [
+      "APL"
+    ],
+    "displayName": "Dragonfly",
+    "fullName": "Dragonfly"
+  },
+  "DSCO": {
+    "agencies": [
+      "GSFC"
+    ],
+    "displayName": "DSCOVR",
+    "fullName": "Deep Space Climate Observatory"
+  },
+  "DSSR": {
+    "agencies": [
+      "JPL"
+    ],
+    "displayName": "DSN SSR",
+    "fullName": "DSN Solar System Radar"
+  },
+  "EGS": {
+    "agencies": [
+      "JPL"
+    ],
+    "displayName": "EGS",
+    "fullName": "European and Global VLBI Systems"
+  },
+  "EM2": {
+    "agencies": [
+      "JSC"
+    ],
+    "displayName": "Orion 2",
+    "fullName": "Orion 2"
+  },
+  "EM3": {
+    "agencies": [
+      "JSC"
+    ],
+    "displayName": "Orion 3",
+    "fullName": "Orion 3"
+  },
+  "EMM": {
+    "agencies": [
+      "UAE"
+    ],
+    "displayName": "Hope Mars",
+    "fullName": "Emirates Mars Mission"
+  },
+  "ERO": {
+    "agencies": [
+      "ESA"
+    ],
+    "displayName": "Earth Return Orbiter",
+    "fullName": "Earth Return Orbiter"
+  },
+  "ESCB": {
+    "agencies": [
+      "MSFC",
+      "UCB"
+    ],
+    "displayName": "EscaPADE Blue",
+    "fullName": "Escape and Plasma Acceleration and Dynamics Explorers Blue"
+  },
+  "ESCG": {
+    "agencies": [
+      "MSFC",
+      "UCB"
+    ],
+    "displayName": "EscaPADE Gold",
+    "fullName": "Escape and Plasma Acceleration and Dynamics Explorers Gold"
+  },
+  "EUCL": {
+    "agencies": [
+      "ESA"
+    ],
+    "displayName": "Euclid",
+    "fullName": "Euclid"
+  },
+  "EURC": {
+    "agencies": [
+      "JPL"
+    ],
+    "displayName": "Europa Clipper",
+    "fullName": "Europa Clipper"
+  },
+  "EUS1": {
+    "agencies": [
+      "JSC"
+    ],
+    "displayName": "EUS 1",
+    "fullName": "Exploration Upper Stage 1"
+  },
+  "GBRA": {
+    "agencies": [
+      "JPL"
+    ],
+    "displayName": "Ground Based Astronomy",
+    "fullName": "Ground Based Radio Astronomy"
+  },
+  "GSSR": {
+    "agencies": [
+      "JPL"
+    ],
+    "displayName": "Goldstone SSR",
+    "fullName": "Goldstone Solar System Radar"
+  },
+  "GWP": {
+    "agencies": [
+      "JSC"
+    ],
+    "displayName": "Lunar Gateway",
+    "fullName": "Lunar Gateway"
+  },
+  "HCRA": {
+    "agencies": [
+      "JPL"
+    ],
+    "displayName": "Host Country Astronomy",
+    "fullName": "Host Country Radio Astronomy"
+  },
+  "HERA": {
+    "agencies": [
+      "ESA"
+    ],
+    "displayName": "Hera",
+    "fullName": "Hera"
+  },
+  "HST": {
+    "agencies": [
+      "GSFC"
+    ],
+    "displayName": "Hubble Telescope",
+    "fullName": "Hubble"
+  },
+  "HYB2": {
+    "agencies": [
+      "JAXA"
+    ],
+    "displayName": "Hayabusa 2",
+    "fullName": "Hayabusa 2"
+  },
+  "IM3": {
+    "agencies": [
+      "Commercial"
+    ],
+    "displayName": "IM-3 (PRISM)",
+    "fullName": "Intuitive Machines 3"
+  },
+  "IM4": {
+    "agencies": [
+      "Commercial"
+    ],
+    "displayName": "IM-4",
+    "fullName": "Intuitive Machines 4"
+  },
+  "IMAP": {
+    "agencies": [
+      "APL"
+    ],
+    "displayName": "IMAP",
+    "fullName": "Interstellar Mapping and Acceleration Probe"
+  },
+  "INTG": {
+    "agencies": [
+      "ESA"
+    ],
+    "displayName": "INTEGRAL",
+    "fullName": "International Gamma-Ray Astrophysics Laboratory"
+  },
+  "JNO": {
+    "agencies": [
+      "JPL"
+    ],
+    "displayName": "Juno",
+    "fullName": "Juno"
+  },
+  "JUICE": {
+    "agencies": [
+      "ESA"
+    ],
+    "displayName": "Juice",
+    "fullName": "Jupiter Icy Moons Explorer"
+  },
+  "JWST": {
+    "agencies": [
+      "GSFC"
+    ],
+    "displayName": "James Webb Space Telescope",
+    "fullName": "James Webb Space Telescope"
+  },
+  "KPLO": {
+    "agencies": [
+      "KARI"
+    ],
+    "displayName": "Danuri",
+    "fullName": "Korea Pathfinder Lunar Orbiter"
+  },
+  "LEMS": {
+    "agencies": [
+      "GSFC"
+    ],
+    "displayName": "LEMS",
+    "fullName": "Lunar Exploration Monitoring Station"
+  },
+  "LEV1": {
+    "agencies": [
+      "JAXA"
+    ],
+    "displayName": "LEV-1",
+    "fullName": "Lunar Excursion Vehicle 1"
+  },
+  "LRO": {
+    "agencies": [
+      "GSFC"
+    ],
+    "displayName": "Lunar Recon Orbiter",
+    "fullName": "Lunar Reconnaissance Orbiter"
+  },
+  "LTV": {
+    "agencies": [
+      "CLPS"
+    ],
+    "displayName": "Lunar Rover",
+    "fullName": "Lunar Terrain Vehicle"
+  },
+  "LUCY": {
+    "agencies": [
+      "GSFC"
+    ],
+    "displayName": "Lucy",
+    "fullName": "Lucy"
+  },
+  "LUPX": {
+    "agencies": [
+      "JAXA"
+    ],
+    "displayName": "LUPEX",
+    "fullName": "Lunar Polar Exploration Mission"
+  },
+  "M01O": {
+    "agencies": [
+      "JPL"
+    ],
+    "displayName": "Mars Odyssey",
+    "fullName": "Mars '01 Odyssey"
+  },
+  "M20": {
+    "agencies": [
+      "JPL"
+    ],
+    "displayName": "Mars 2020 Perseverance Rover",
+    "fullName": "Perseverance Rover"
+  },
+  "MAX": {
+    "agencies": [
+      "UAE"
+    ],
+    "displayName": "MAX",
+    "fullName": "Multi Asteroid Explorer"
+  },
+  "MEX": {
+    "agencies": [
+      "ESA"
+    ],
+    "displayName": "Mars Express",
+    "fullName": "Mars Express Orbiter"
+  },
+  "MMS1": {
+    "agencies": [
+      "GSFC"
+    ],
+    "displayName": "MMS 1",
+    "fullName": "Magnetospheric MultiScale 1"
+  },
+  "MMS2": {
+    "agencies": [
+      "GSFC"
+    ],
+    "displayName": "MMS 2",
+    "fullName": "Magnetospheric MultiScale 2"
+  },
+  "MMS3": {
+    "agencies": [
+      "GSFC"
+    ],
+    "displayName": "MMS 3",
+    "fullName": "Magnetospheric MultiScale 3"
+  },
+  "MMS4": {
+    "agencies": [
+      "GSFC"
+    ],
+    "displayName": "MMS 4",
+    "fullName": "Magnetospheric MultiScale 4"
+  },
+  "MMX": {
+    "agencies": [
+      "JAXA"
+    ],
+    "displayName": "MMX",
+    "fullName": "Martian Moons eXploration"
+  },
+  "MOM": {
+    "agencies": [
+      "ISRO"
+    ],
+    "displayName": "Mars Orbiter",
+    "fullName": "Mars Orbiter Mission"
+  },
+  "MRO": {
+    "agencies": [
+      "JPL"
+    ],
+    "displayName": "Mars Recon Orbiter",
+    "fullName": "Mars Reconnaissance Orbiter"
+  },
+  "MSL": {
+    "agencies": [
+      "JPL"
+    ],
+    "displayName": "Curiosity",
+    "fullName": "Mars Science Laboratory Curiosity (MSL Curiosity)"
+  },
+  "MVN": {
+    "agencies": [
+      "GSFC"
+    ],
+    "displayName": "MAVEN",
+    "fullName": "Mars Atmosphere and Volatile EvolutioN"
+  },
+  "NEOS": {
+    "agencies": [
+      "JPL"
+    ],
+    "displayName": "NEO Surveyor",
+    "fullName": "Near Earth Object Surveyor"
+  },
+  "NHPC": {
+    "agencies": [
+      "APL"
+    ],
+    "displayName": "New Horizons",
+    "fullName": "New Horizon Pluto Charon"
+  },
+  "ORACLE-P": {
+    "agencies": [
+      "AFRL"
+    ],
+    "displayName": "Oracle P",
+    "fullName": "Oracle P"
+  },
+  "ORX": {
+    "agencies": [
+      "GSFC"
+    ],
+    "displayName": "OSIRIS APEX",
+    "fullName": "Origins, Spectral Interpretation, Resource Identification, Security, Regolith Explorer"
+  },
+  "PLC": {
+    "agencies": [
+      "JAXA"
+    ],
+    "displayName": "Akatsuki",
+    "fullName": "Akatsuki/Planet C"
+  },
+  "PSYC": {
+    "agencies": [
+      "JPL"
+    ],
+    "displayName": "Psyche",
+    "fullName": "Psyche"
+  },
+  "RFC": {
+    "agencies": [
+      "JPL"
+    ],
+    "displayName": "Ref Frame Calib",
+    "fullName": "Reference Frame Calibration"
+  },
+  "RFM": {
+    "agencies": [
+      "ESA"
+    ],
+    "displayName": "Rosalind Franklin",
+    "fullName": "Rosalind Franklin Mars Rover"
+  },
+  "RLVM": {
+    "agencies": [
+      "Rocket Lab"
+    ],
+    "displayName": "Rocket Lab Venus",
+    "fullName": "Rocket Lab Venus Mission"
+  },
+  "RST": {
+    "agencies": [
+      "GSFC"
+    ],
+    "displayName": "Roman Space Telescope",
+    "fullName": "Nancy Grace Roman Space Telescope"
+  },
+  "SGP": {
+    "agencies": [
+      "GSFC"
+    ],
+    "displayName": "Space Geodesy",
+    "fullName": "Space Geodesy Program"
+  },
+  "SMAP": {
+    "agencies": [
+      "JPL"
+    ],
+    "displayName": "SMAP",
+    "fullName": "Soil Moisture Active Passive"
+  },
+  "SOHO": {
+    "agencies": [
+      "GSFC"
+    ],
+    "displayName": "SOHO",
+    "fullName": "Solar and Heliospheric Observatory"
   },
   "SOLAR": {
-    "fullName": "Space Weather Observations at L1 to Advance Readiness",
-    "displayName": "SOLAR",
     "agencies": [
       "GSFC",
       "NOAA"
-    ]
+    ],
+    "displayName": "SOLAR",
+    "fullName": "Space Weather Observations at L1 to Advance Readiness"
   },
-  "ORACLE-P": {
-    "fullName": "Oracle P",
-    "displayName": "Oracle P",
+  "SOLO": {
     "agencies": [
-      "AFRL"
-    ]
+      "ESA"
+    ],
+    "displayName": "Solar Orbiter",
+    "fullName": "Solar Orbiter"
+  },
+  "SPP": {
+    "agencies": [
+      "APL"
+    ],
+    "displayName": "Parker Probe",
+    "fullName": "Parker Solar Probe"
+  },
+  "SRBB": {
+    "agencies": [
+      "JPL"
+    ],
+    "displayName": "SunRISE Bebop",
+    "fullName": "Sun Radio Interferometer Space Experiment Bebop"
+  },
+  "SRED": {
+    "agencies": [
+      "JPL"
+    ],
+    "displayName": "SunRISE Edward",
+    "fullName": "Sun Radio Interferometer Space Experiment Edward"
+  },
+  "SREI": {
+    "agencies": [
+      "JPL"
+    ],
+    "displayName": "SunRISE Ein",
+    "fullName": "Sun Radio Interferometer Space Experiment Ein"
+  },
+  "SRFY": {
+    "agencies": [
+      "JPL"
+    ],
+    "displayName": "SunRISE Faye",
+    "fullName": "Sun Radio Interferometer Space Experiment Faye"
+  },
+  "SRJT": {
+    "agencies": [
+      "JPL"
+    ],
+    "displayName": "SunRISE Jet",
+    "fullName": "Sun Radio Interferometer Space Experiment Jet"
+  },
+  "SRL": {
+    "agencies": [
+      "JPL"
+    ],
+    "displayName": "Sample Return Lander",
+    "fullName": "Sample Return Lander"
+  },
+  "SRSP": {
+    "agencies": [
+      "JPL"
+    ],
+    "displayName": "SunRISE Spike",
+    "fullName": "Sun Radio Interferometer Space Experiment Spike"
+  },
+  "STA": {
+    "agencies": [
+      "APL"
+    ],
+    "displayName": "STEREO-A",
+    "fullName": "Solar Terrestrial Relations Observatory Ahead"
+  },
+  "SWFO-L1": {
+    "agencies": [
+      "GSFC",
+      "NOAA"
+    ],
+    "displayName": "SWFO",
+    "fullName": "Space Weather Follow On–Lagrange 1"
+  },
+  "SX01": {
+    "agencies": [
+      "SpaceX"
+    ],
+    "displayName": "Starship HLS (Uncrewed)",
+    "fullName": "SpaceX Starship Lander - Uncrewed"
+  },
+  "SX02": {
+    "agencies": [
+      "SpaceX"
+    ],
+    "displayName": "Starship HLS (Crewed)",
+    "fullName": "SpaceX Starship Lander - Crewed"
+  },
+  "TD10": {
+    "agencies": [
+      "GSFC"
+    ],
+    "displayName": "TDRS 10",
+    "fullName": "Tracking and Data Relay Satellite 10"
+  },
+  "TD11": {
+    "agencies": [
+      "GSFC"
+    ],
+    "displayName": "TDRS 11",
+    "fullName": "Tracking and Data Relay Satellite 11"
+  },
+  "TD12": {
+    "agencies": [
+      "GSFC"
+    ],
+    "displayName": "TDRS 12",
+    "fullName": "Tracking and Data Relay Satellite 12"
+  },
+  "TD13": {
+    "agencies": [
+      "GSFC"
+    ],
+    "displayName": "TDRS 13",
+    "fullName": "Tracking and Data Relay Satellite 13"
+  },
+  "TDR6": {
+    "agencies": [
+      "GSFC"
+    ],
+    "displayName": "TDRS 6",
+    "fullName": "Tracking and Data Relay Satellite 6"
+  },
+  "TDR7": {
+    "agencies": [
+      "GSFC"
+    ],
+    "displayName": "TDRS 7",
+    "fullName": "Tracking and Data Relay Satellite 7"
+  },
+  "TDR8": {
+    "agencies": [
+      "GSFC"
+    ],
+    "displayName": "TDRS 8",
+    "fullName": "Tracking and Data Relay Satellite 8"
+  },
+  "TDR9": {
+    "agencies": [
+      "GSFC"
+    ],
+    "displayName": "TDRS 9",
+    "fullName": "Tracking and Data Relay Satellite 9"
+  },
+  "TESS": {
+    "agencies": [
+      "GSFC"
+    ],
+    "displayName": "TESS",
+    "fullName": "Transiting Exoplanet Survey Satellite"
+  },
+  "TGO": {
+    "agencies": [
+      "ESA"
+    ],
+    "displayName": "ExoMars Orbiter",
+    "fullName": "ExoMars Trace Gas Orbiter"
+  },
+  "THB": {
+    "agencies": [
+      "GSFC"
+    ],
+    "displayName": "ARTEMIS B",
+    "fullName": "Acceleration, Reconnection, Turbulence and Electrodynamics of Moon's Interaction with the Sun B"
+  },
+  "THC": {
+    "agencies": [
+      "GSFC"
+    ],
+    "displayName": "ARTEMIS C",
+    "fullName": "Acceleration, Reconnection, Turbulence and Electrodynamics of Moon's Interaction with the Sun C"
+  },
+  "VERITAS": {
+    "agencies": [
+      "JPL"
+    ],
+    "displayName": "VERITAS",
+    "fullName": "VERITAS"
+  },
+  "VGR1": {
+    "agencies": [
+      "JPL"
+    ],
+    "displayName": "Voyager 1",
+    "fullName": "Voyager 1"
+  },
+  "VGR2": {
+    "agencies": [
+      "JPL"
+    ],
+    "displayName": "Voyager 2",
+    "fullName": "Voyager 2"
   },
   "VPR": {
-    "fullName": "VIPER Lunar Volatiles Science",
-    "displayName": "VIPER LVS",
     "agencies": [
       "ARC"
-    ]
+    ],
+    "displayName": "VIPER LVS",
+    "fullName": "VIPER Lunar Volatiles Science"
+  },
+  "WIND": {
+    "agencies": [
+      "GSFC"
+    ],
+    "displayName": "Wind",
+    "fullName": "Wind"
+  },
+  "XMM": {
+    "agencies": [
+      "ESA"
+    ],
+    "displayName": "XMM-Newton",
+    "fullName": "X-ray Multi-Mirror Mission Newton"
   }
 }

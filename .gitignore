@@ -25,6 +25,9 @@ ENV/
 .claude/
 .cache/
 
+# SpecStory
+.specstory/
+
 # Firebase
 firebase-debug.log
 
