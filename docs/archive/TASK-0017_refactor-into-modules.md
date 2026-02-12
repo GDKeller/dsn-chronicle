@@ -134,4 +134,5 @@ python tools/spacecraft_build.py --dry-run
 
 ## Related
 
+- [[ADR-0002]] - Package & module structure decision record
 - [[TASK-0015]] - CLI config file (could be part of this refactor)
